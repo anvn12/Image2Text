@@ -200,26 +200,36 @@
 \@writefile{toc}{\contentsline {subsubsection}{\numberline {3.3.2}Dữ liệu huấn luyện và quy trình huấn luyện 2 giai đoạn}{7}{subsubsection.3.3.2}\protected@file@percent }
 \citation{sharma2018cc3m}
 \citation{liu2023llava}
+\citation{lin2014coco}
 \citation{sidorov2020textcaps}
 \citation{liu2024llava15}
+\citation{li2022blip}
+\citation{li2022blip}
+\citation{lin2014coco}
+\citation{liu2023llava}
+\citation{liu2023llava}
+\citation{sidorov2020textcaps}
+\citation{li2022blip}
+\citation{liu2023llava}
+\citation{li2022blip}
+\citation{liu2023llava}
 \citation{li2023blip2}
 \citation{liu2023llava,liu2024llava15}
 \@writefile{toc}{\contentsline {paragraph}{Giai đoạn 1 -- Tiền huấn luyện căn chỉnh đặc trưng (Feature Alignment).}{8}{section*.20}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Giai đoạn 2 -- Tinh chỉnh toàn trình theo chỉ dẫn thị giác (End-to-End Visual Instruction Tuning).}{8}{section*.21}\protected@file@percent }
-\newlabel{eq:llava-loss}{{6}{8}{Giai đoạn 2 -- Tinh chỉnh toàn trình theo chỉ dẫn thị giác (End-to-End Visual Instruction Tuning)}{equation.6}{}}
 \@writefile{loa}{\contentsline {algorithm}{\numberline {2}{\ignorespaces Tiến trình suy luận sinh chú thích ảnh của LLaVA / LLaVA-1.5}}{8}{algorithm.2}\protected@file@percent }
 \newlabel{alg:llava-infer}{{2}{8}{Tiến trình suy luận sinh chú thích ảnh của LLaVA / LLaVA-1.5}{algorithm.2}{}}
+\newlabel{eq:llava-loss}{{6}{8}{Giai đoạn 2 -- Tinh chỉnh toàn trình theo chỉ dẫn thị giác (End-to-End Visual Instruction Tuning)}{equation.6}{}}
 \@writefile{toc}{\contentsline {subsubsection}{\numberline {3.3.3}Quy trình thực hiện Image Captioning khi suy luận với LLaVA}{8}{subsubsection.3.3.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}Chiến lược huấn luyện thích nghi sang miền dữ liệu khác (Domain Adaptation)}{8}{subsection.3.4}\protected@file@percent }
-\newlabel{sec:method-domain}{{3.4}{8}{Chiến lược huấn luyện thích nghi sang miền dữ liệu khác (Domain Adaptation)}{subsection.3.4}{}}
-\@writefile{toc}{\contentsline {paragraph}{Bước 1 -- Chuẩn bị và định dạng dữ liệu miền đích.}{8}{section*.24}\protected@file@percent }
 \citation{li2023llavamed}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Minh họa trực quan dữ liệu huấn luyện trích nguyên bản từ các tập dữ liệu gốc trong bài báo BLIP~\citep  {li2022blip} và LLaVA~\citep  {liu2023llava}. Quy ước màu: \textcolor {red!70!black}{màu đỏ} = nhãn web nhiễu bị loại; \textcolor {black!55}{màu xám} = phần điều kiện/đánh mặt nạ (không tính loss); \textcolor {blue!75!black}{màu xanh} = nhãn xác thực dùng tính hàm mất mát. Lưu ý: tọa độ \texttt  {bbox} của MS-COCO (\texttt  {instances}) chỉ dùng ngoại tuyến cho text-only GPT-4 sinh nhãn ở LLaVA, không đưa vào mạng khi huấn luyện hay suy luận.}}{9}{figure.caption.22}\protected@file@percent }
+\newlabel{fig:data-examples}{{3}{9}{Minh họa trực quan dữ liệu huấn luyện trích nguyên bản từ các tập dữ liệu gốc trong bài báo BLIP~\cite {li2022blip} và LLaVA~\cite {liu2023llava}. Quy ước màu: \textcolor {red!70!black}{màu đỏ} = nhãn web nhiễu bị loại; \textcolor {black!55}{màu xám} = phần điều kiện/đánh mặt nạ (không tính loss); \textcolor {blue!75!black}{màu xanh} = nhãn xác thực dùng tính hàm mất mát. Lưu ý: tọa độ \texttt {bbox} của MS-COCO (\texttt {instances}) chỉ dùng ngoại tuyến cho text-only GPT-4 sinh nhãn ở LLaVA, không đưa vào mạng khi huấn luyện hay suy luận}{figure.caption.22}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Đối chiếu trực diện quy trình huấn luyện, dữ liệu học và thao tác suy luận Image Captioning giữa BLIP-2 và LLaVA / LLaVA-1.5.}}{9}{table.caption.23}\protected@file@percent }
+\newlabel{tab:train-infer-compare}{{4}{9}{Đối chiếu trực diện quy trình huấn luyện, dữ liệu học và thao tác suy luận Image Captioning giữa BLIP-2 và LLaVA / LLaVA-1.5}{table.caption.23}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}Chiến lược huấn luyện thích nghi sang miền dữ liệu khác (Domain Adaptation)}{9}{subsection.3.4}\protected@file@percent }
+\newlabel{sec:method-domain}{{3.4}{9}{Chiến lược huấn luyện thích nghi sang miền dữ liệu khác (Domain Adaptation)}{subsection.3.4}{}}
+\@writefile{toc}{\contentsline {paragraph}{Bước 1 -- Chuẩn bị và định dạng dữ liệu miền đích.}{9}{section*.24}\protected@file@percent }
 \citation{hu2022lora}
-\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Ví dụ minh họa cấu trúc một mẫu dữ liệu huấn luyện trên \textbf  {cùng một ảnh giả định} (\emph  {người đàn ông đạp xe cạnh xe buýt màu vàng trên phố}) qua các giai đoạn của BLIP-2 và LLaVA/LLaVA-1.5. Chữ \textcolor {black!55}{màu xám} là phần điều kiện/đánh mặt nạ (không tính loss); chữ \textcolor {blue!75!black}{màu xanh} là nhãn xác thực dùng tính hàm mất mát.}}{9}{table.caption.22}\protected@file@percent }
-\newlabel{tab:data-examples}{{4}{9}{Ví dụ minh họa cấu trúc một mẫu dữ liệu huấn luyện trên \textbf {cùng một ảnh giả định} (\emph {người đàn ông đạp xe cạnh xe buýt màu vàng trên phố}) qua các giai đoạn của BLIP-2 và LLaVA/LLaVA-1.5. Chữ \textcolor {black!55}{màu xám} là phần điều kiện/đánh mặt nạ (không tính loss); chữ \textcolor {blue!75!black}{màu xanh} là nhãn xác thực dùng tính hàm mất mát}{table.caption.22}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Đối chiếu trực diện quy trình huấn luyện, dữ liệu học và thao tác suy luận Image Captioning giữa BLIP-2 và LLaVA / LLaVA-1.5.}}{9}{table.caption.23}\protected@file@percent }
-\newlabel{tab:train-infer-compare}{{5}{9}{Đối chiếu trực diện quy trình huấn luyện, dữ liệu học và thao tác suy luận Image Captioning giữa BLIP-2 và LLaVA / LLaVA-1.5}{table.caption.23}{}}
-\@writefile{toc}{\contentsline {paragraph}{Bước 2 -- Chọn thành phần cập nhật và PEFT/LoRA theo độ lệch miền.}{9}{section*.25}\protected@file@percent }
 \citation{li2023llavamed}
 \citation{chen2023bitdiffusion}
 \citation{luo2023scdnet}
@@ -230,6 +240,16 @@
 \citation{agrawal2019nocaps}
 \citation{liu2023llava}
 \citation{shekhar2017foil}
+\@writefile{toc}{\contentsline {paragraph}{Bước 2 -- Chọn thành phần cập nhật và PEFT/LoRA theo độ lệch miền.}{10}{section*.25}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Bước 3 -- Kiểm soát quá khớp và ảo giác thuật ngữ chuyên ngành.}{10}{section*.26}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.5}Khung định vị mở rộng cho Mô hình Khuếch tán (Diffusion)}{10}{subsection.3.5}\protected@file@percent }
+\newlabel{sec:method-diffusion}{{3.5}{10}{Khung định vị mở rộng cho Mô hình Khuếch tán (Diffusion)}{subsection.3.5}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Cài đặt và thử nghiệm}{10}{section.4}\protected@file@percent }
+\newlabel{sec:exp}{{4}{10}{Cài đặt và thử nghiệm}{section.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Mục đích thử nghiệm và môi trường cài đặt}{10}{subsection.4.1}\protected@file@percent }
+\newlabel{sec:exp-setup}{{4.1}{10}{Mục đích thử nghiệm và môi trường cài đặt}{subsection.4.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Tập dữ liệu học, tập kiểm thử và các thách thức}{10}{subsection.4.2}\protected@file@percent }
+\newlabel{sec:exp-datasets}{{4.2}{10}{Tập dữ liệu học, tập kiểm thử và các thách thức}{subsection.4.2}{}}
 \citation{papineni2002bleu}
 \citation{banerjee2005meteor}
 \citation{vedantam2015cider}
@@ -240,19 +260,6 @@
 \citation{rohrbach2018chair}
 \citation{petryk2024aloha}
 \citation{sarto2025evaluation}
-\@writefile{toc}{\contentsline {paragraph}{Bước 3 -- Kiểm soát quá khớp và ảo giác thuật ngữ chuyên ngành.}{10}{section*.26}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.5}Khung định vị mở rộng cho Mô hình Khuếch tán (Diffusion)}{10}{subsection.3.5}\protected@file@percent }
-\newlabel{sec:method-diffusion}{{3.5}{10}{Khung định vị mở rộng cho Mô hình Khuếch tán (Diffusion)}{subsection.3.5}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {4}Cài đặt và thử nghiệm}{10}{section.4}\protected@file@percent }
-\newlabel{sec:exp}{{4}{10}{Cài đặt và thử nghiệm}{section.4}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Mục đích thử nghiệm và môi trường cài đặt}{10}{subsection.4.1}\protected@file@percent }
-\newlabel{sec:exp-setup}{{4.1}{10}{Mục đích thử nghiệm và môi trường cài đặt}{subsection.4.1}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Tập dữ liệu học, tập kiểm thử và các thách thức}{10}{subsection.4.2}\protected@file@percent }
-\newlabel{sec:exp-datasets}{{4.2}{10}{Tập dữ liệu học, tập kiểm thử và các thách thức}{subsection.4.2}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Độ đo đánh giá và mối liên hệ với hàm mất mát}{10}{subsection.4.3}\protected@file@percent }
-\newlabel{sec:exp-metrics}{{4.3}{10}{Độ đo đánh giá và mối liên hệ với hàm mất mát}{subsection.4.3}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.3.1}Độ đo chất lượng chú thích và độ phức tạp tính toán}{10}{subsubsection.4.3.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.3.2}Mối liên hệ giữa hàm mất mát và độ đo đánh giá}{10}{subsubsection.4.3.2}\protected@file@percent }
 \citation{sarto2025evaluation}
 \citation{sarto2025evaluation}
 \citation{li2023blip2}
@@ -275,20 +282,24 @@
 \citation{li2022blip}
 \citation{wang2022simvlm}
 \citation{alayrac2022flamingo}
-\citation{sarto2025evaluation}
-\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Ma trận quyết định chiến lược huấn luyện thích nghi sang miền dữ liệu mới (Domain Adaptation) cho bài toán Image Captioning.}}{11}{table.caption.27}\protected@file@percent }
-\newlabel{tab:domain-adapt}{{6}{11}{Ma trận quyết định chiến lược huấn luyện thích nghi sang miền dữ liệu mới (Domain Adaptation) cho bài toán Image Captioning}{table.caption.27}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Đặc tả các tập dữ liệu chuẩn và thách thức đặc thù cho bài toán sinh câu chú thích ảnh (Image Captioning).}}{11}{table.caption.28}\protected@file@percent }
-\newlabel{tab:datasets}{{7}{11}{Đặc tả các tập dữ liệu chuẩn và thách thức đặc thù cho bài toán sinh câu chú thích ảnh (Image Captioning)}{table.caption.28}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Ma trận quyết định chiến lược huấn luyện thích nghi sang miền dữ liệu mới (Domain Adaptation) cho bài toán Image Captioning.}}{11}{table.caption.27}\protected@file@percent }
+\newlabel{tab:domain-adapt}{{5}{11}{Ma trận quyết định chiến lược huấn luyện thích nghi sang miền dữ liệu mới (Domain Adaptation) cho bài toán Image Captioning}{table.caption.27}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Đặc tả các tập dữ liệu chuẩn và thách thức đặc thù cho bài toán sinh câu chú thích ảnh (Image Captioning).}}{11}{table.caption.28}\protected@file@percent }
+\newlabel{tab:datasets}{{6}{11}{Đặc tả các tập dữ liệu chuẩn và thách thức đặc thù cho bài toán sinh câu chú thích ảnh (Image Captioning)}{table.caption.28}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Độ đo đánh giá và mối liên hệ với hàm mất mát}{11}{subsection.4.3}\protected@file@percent }
+\newlabel{sec:exp-metrics}{{4.3}{11}{Độ đo đánh giá và mối liên hệ với hàm mất mát}{subsection.4.3}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.3.1}Độ đo chất lượng chú thích và độ phức tạp tính toán}{11}{subsubsection.4.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.3.2}Mối liên hệ giữa hàm mất mát và độ đo đánh giá}{11}{subsubsection.4.3.2}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Kết quả định lượng, minh họa định tính và thảo luận}{11}{subsection.4.4}\protected@file@percent }
 \newlabel{sec:exp-results}{{4.4}{11}{Kết quả định lượng, minh họa định tính và thảo luận}{subsection.4.4}{}}
 \@writefile{toc}{\contentsline {subsubsection}{\numberline {4.4.1}Hiệu năng định lượng trên MS-COCO, NoCaps và LLaVA-Bench}{11}{subsubsection.4.4.1}\protected@file@percent }
+\citation{sarto2025evaluation}
 \citation{liu2023llava}
 \citation{liu2023llava}
-\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Đánh giá thống nhất trên tập kiểm thử COCO Karpathy qua cả nhóm độ đo $n$-gram có tham chiếu và độ đo ngữ nghĩa đa phương thức hiện đại (nguồn: Sarto và cộng sự, IJCAI 2025~\citep  {sarto2025evaluation}). Cột \emph  {Độ dài} là số từ trung bình/câu chú thích.}}{12}{table.caption.29}\protected@file@percent }
-\newlabel{tab:exp-coco}{{8}{12}{Đánh giá thống nhất trên tập kiểm thử COCO Karpathy qua cả nhóm độ đo $n$-gram có tham chiếu và độ đo ngữ nghĩa đa phương thức hiện đại (nguồn: Sarto và cộng sự, IJCAI 2025~\cite {sarto2025evaluation}). Cột \emph {Độ dài} là số từ trung bình/câu chú thích}{table.caption.29}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Đối chiếu (a) khả năng tổng quát hóa ngoài miền trên NoCaps (zero-shot validation sau fine-tune COCO) cùng chi phí tham số/token thị giác~\citep  {li2023blip2} và (b) chất lượng mô tả chi tiết--suy luận trên LLaVA-Bench (điểm tương đối theo GPT-4, \%)~\citep  {liu2023llava}.}}{12}{table.caption.30}\protected@file@percent }
-\newlabel{tab:exp-nocaps-cost}{{9}{12}{Đối chiếu (a) khả năng tổng quát hóa ngoài miền trên NoCaps (zero-shot validation sau fine-tune COCO) cùng chi phí tham số/token thị giác~\cite {li2023blip2} và (b) chất lượng mô tả chi tiết--suy luận trên LLaVA-Bench (điểm tương đối theo GPT-4, \%)~\cite {liu2023llava}}{table.caption.30}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Đánh giá thống nhất trên tập kiểm thử COCO Karpathy qua cả nhóm độ đo $n$-gram có tham chiếu và độ đo ngữ nghĩa đa phương thức hiện đại (nguồn: Sarto và cộng sự, IJCAI 2025~\citep  {sarto2025evaluation}). Cột \emph  {Độ dài} là số từ trung bình/câu chú thích.}}{12}{table.caption.29}\protected@file@percent }
+\newlabel{tab:exp-coco}{{7}{12}{Đánh giá thống nhất trên tập kiểm thử COCO Karpathy qua cả nhóm độ đo $n$-gram có tham chiếu và độ đo ngữ nghĩa đa phương thức hiện đại (nguồn: Sarto và cộng sự, IJCAI 2025~\cite {sarto2025evaluation}). Cột \emph {Độ dài} là số từ trung bình/câu chú thích}{table.caption.29}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Đối chiếu (a) khả năng tổng quát hóa ngoài miền trên NoCaps (zero-shot validation sau fine-tune COCO) cùng chi phí tham số/token thị giác~\citep  {li2023blip2} và (b) chất lượng mô tả chi tiết--suy luận trên LLaVA-Bench (điểm tương đối theo GPT-4, \%)~\citep  {liu2023llava}.}}{12}{table.caption.30}\protected@file@percent }
+\newlabel{tab:exp-nocaps-cost}{{8}{12}{Đối chiếu (a) khả năng tổng quát hóa ngoài miền trên NoCaps (zero-shot validation sau fine-tune COCO) cùng chi phí tham số/token thị giác~\cite {li2023blip2} và (b) chất lượng mô tả chi tiết--suy luận trên LLaVA-Bench (điểm tương đối theo GPT-4, \%)~\cite {liu2023llava}}{table.caption.30}{}}
 \@writefile{toc}{\contentsline {subsubsection}{\numberline {4.4.2}Phân tích định tính và các ca thất bại điển hình}{12}{subsubsection.4.4.2}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {5}Kết luận và hướng phát triển}{12}{section.5}\protected@file@percent }
 \newlabel{sec:conclusion}{{5}{12}{Kết luận và hướng phát triển}{section.5}{}}
@@ -317,6 +328,8 @@
 \bibcite{huang2019aoanet}{{20}{2019}{{Huang et~al\mbox  {.}}}{{}}}
 \bibcite{karpathy2015deep}{{21}{2015}{{Karpathy and Fei-Fei}}{{}}}
 \bibcite{krishna2017visualgenome}{{22}{2017}{{Krishna et~al\mbox  {.}}}{{}}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Hướng phát triển tiếp theo}{13}{subsection.5.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{Tài liệu tham khảo}{13}{section*.32}\protected@file@percent }
 \bibcite{li2023llavamed}{{23}{2023b}{{Li et~al\mbox  {.}}}{{}}}
 \bibcite{li2023blip2}{{24}{2023a}{{Li et~al\mbox  {.}}}{{}}}
 \bibcite{li2022blip}{{25}{2022}{{Li et~al\mbox  {.}}}{{}}}
@@ -325,8 +338,6 @@
 \bibcite{liu2024llava15}{{28}{2024}{{Liu et~al\mbox  {.}}}{{}}}
 \bibcite{liu2023llava}{{29}{2023}{{Liu et~al\mbox  {.}}}{{}}}
 \bibcite{liu2021cptr}{{30}{2021}{{Liu et~al\mbox  {.}}}{{}}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Hướng phát triển tiếp theo}{13}{subsection.5.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{Tài liệu tham khảo}{13}{section*.32}\protected@file@percent }
 \bibcite{lu2017knowing}{{31}{2017}{{Lu et~al\mbox  {.}}}{{}}}
 \bibcite{lu2018nbt}{{32}{2018}{{Lu et~al\mbox  {.}}}{{}}}
 \bibcite{luo2023scdnet}{{33}{2023}{{Luo et~al\mbox  {.}}}{{}}}

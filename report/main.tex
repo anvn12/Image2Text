@@ -41,7 +41,7 @@
 %% Tinh chỉnh khoảng trống bảng/hình và danh mục tham khảo để cân đối số trang
 \setlength{\textfloatsep}{7pt plus 2pt minus 2pt}
 \setlength{\dbltextfloatsep}{8pt plus 2pt minus 2pt}
-\setlength{\bibsep}{1pt plus 0.5pt}
+\setlength{\bibsep}{0pt plus 0.2pt}
 
 %% Tắt khung copyright mẫu và giữ tiêu đề hội nghị/môn học gọn gàng
 \settopmatter{printacmref=false, printfolios=true}
@@ -62,7 +62,7 @@
   \country{Việt Nam}
 }
 
-\author{Phạm Đình Gia Khánh}
+\author{Phạm Đinh Gia Khánh}
 \authornotemark[1]
 \email{24127420@student.hcmus.edu.vn}
 \affiliation{%
@@ -479,7 +479,7 @@ Hệ thống nối Q-Former vào LLM qua $W_{\text{FC}}$, \textbf{đóng băng c
 Nhờ đóng băng cả hai mạng nền, toàn bộ Stage 1 và Stage 2 cho cấu hình lớn nhất (ViT-g + FlanT5-XXL) chỉ tốn chưa đầy 9 ngày trên một máy 16 GPU A100~\cite{li2023blip2}.
 
 \paragraph{Bước 3 -- Tinh chỉnh chuyên biệt cho Image Captioning (MS-COCO, 5 epoch).}
-Khi chuyển xuống tác vụ chú thích ảnh chuẩn MS-COCO (113.287 ảnh huấn luyện, mỗi ảnh 5 câu ngắn do người gán nhãn), BLIP-2 tăng độ phân giải ảnh lên $364 \times 364$ ($N_v = 677$ mảnh ảnh), thêm tiền tố mồi cố định $P_{\text{init}} = \text{\emph{``a photo of''}}$ và tối ưu thuần túy hàm $\mathcal{L}_{\text{LM}}$ tính trên các token chú thích theo sau $P_{\text{init}}$ (không dùng RL/SCST, tốc độ học $10^{-5}$, batch 256). Một điểm kỹ thuật quan trọng thường bị bỏ sót là ở bước tinh chỉnh này, BLIP-2 \textbf{vẫn giữ đóng băng LLM ($\phi_l$)} nhưng \textbf{mở khóa cập nhật đồng thời cả ViT ($\phi_v$) lẫn Q-Former và $W_{\text{FC}}$} ($\sim$1,1B tham số) nhằm giúp bộ mã hóa thị giác thích ứng với độ phân giải cao $364^2$ và phong cách mô tả chi tiết của COCO~\cite{li2023blip2}. Ví dụ cụ thể về cấu trúc một mẫu dữ liệu huấn luyện qua các bước của BLIP-2 được minh họa ở nửa trên Bảng~\ref{tab:data-examples}.
+Khi chuyển xuống tác vụ chú thích ảnh chuẩn MS-COCO (113.287 ảnh huấn luyện, mỗi ảnh 5 câu ngắn do người gán nhãn), BLIP-2 tăng độ phân giải ảnh lên $364 \times 364$ ($N_v = 677$ mảnh ảnh), thêm tiền tố mồi cố định $P_{\text{init}} = \text{\emph{``a photo of''}}$ và tối ưu thuần túy hàm $\mathcal{L}_{\text{LM}}$ tính trên các token chú thích theo sau $P_{\text{init}}$ (không dùng RL/SCST, tốc độ học $10^{-5}$, batch 256). Một điểm kỹ thuật quan trọng thường bị bỏ sót là ở bước tinh chỉnh này, BLIP-2 \textbf{vẫn giữ đóng băng LLM ($\phi_l$)} nhưng \textbf{mở khóa cập nhật đồng thời cả ViT ($\phi_v$) lẫn Q-Former và $W_{\text{FC}}$} ($\sim$1,1B tham số) nhằm giúp bộ mã hóa thị giác thích ứng với độ phân giải cao $364^2$ và phong cách mô tả chi tiết của COCO~\cite{li2023blip2}. Ví dụ cụ thể kèm ảnh thật về cấu trúc mẫu dữ liệu huấn luyện qua các bước của BLIP-2 được minh họa ở phần (a) của Hình~\ref{fig:data-examples}.
 
 \subsubsection{Quy trình thực hiện Image Captioning khi suy luận với BLIP-2}
 Khi triển khai sinh chú thích cho một ảnh mới, người dùng thực hiện theo Giải thuật~\ref{alg:blip2-infer}. Điểm thuận tiện của BLIP-2 là \textbf{không đòi hỏi kỹ thuật viết prompt phức tạp}: với bản \emph{fine-tune COCO} (như OPT-2.7B-COCO), chỉ cần truyền chuỗi rỗng hoặc tiền tố ngắn \emph{``a photo of''} để LLM tự hoàn thiện câu chú thích ngắn chuẩn mực ($\sim$9--11 từ); với bản \emph{zero-shot} dùng FlanT5, có thể truyền câu lệnh ngắn tiếng Anh (như \emph{``Describe this image:''}) nhưng kết quả vẫn thiên về mô tả ngắn gọn và ít linh hoạt khi đổi yêu cầu cấu trúc so với LLaVA. Quá trình giải mã sử dụng \emph{Beam Search} (độ rộng chùm $B = 5$) để cực đại hóa xác suất cả câu rồi cắt bỏ phần tiền tố mồi.
@@ -537,40 +537,54 @@ Sức mạnh mô tả chi tiết của LLaVA không đến từ bộ nối phứ
 
 \paragraph{Giai đoạn 2 -- Tinh chỉnh toàn trình theo chỉ dẫn thị giác (End-to-End Visual Instruction Tuning).}
 \begin{itemize}
-    \item \emph{Tạo nhãn Ground-truth mô tả chi tiết bằng GPT-4 (\texttt{LLaVA-Instruct-158K}):} Vì GPT-4 thuần văn bản không đọc trực tiếp điểm ảnh, tác giả biểu diễn mỗi ảnh COCO thành \textbf{hai nguồn thông tin ký hiệu xác thực}: (1) 5 câu chú thích của người gán nhãn và (2) danh sách tọa độ khung bao đối tượng chuẩn hóa (\texttt{nhãn: [x1, y1, x2, y2]}). Từ biểu diễn ký hiệu này và một số mẫu hạt giống, GPT-4 sinh ra 158K mẫu chuẩn gồm: \textbf{23K mẫu Mô tả chi tiết (\emph{Detailed Description})} trực tiếp phục vụ sinh chú thích giàu ngữ cảnh (vị trí, thuộc tính, màu sắc, bố cục), kết hợp \textbf{58K Hội thoại (\emph{Conversation})} và \textbf{77K Suy luận phức tạp (\emph{Complex Reasoning})} giúp mô hình học chính xác quan hệ không gian--hành động giữa các vật thể khi diễn giải ảnh.
+    \item \emph{Tạo nhãn Ground-truth mô tả chi tiết bằng GPT-4 (\texttt{LLaVA-Instruct-158K}):} Bộ dữ liệu MS-COCO gốc~\cite{lin2014coco} vốn là chuẩn đa tác vụ cung cấp đồng thời trên cùng một tập ảnh cả tệp chú thích (\texttt{captions}, 5 câu/ảnh) lẫn tệp khung bao đối tượng (\texttt{instances}, 80 lớp). Do tại thời điểm xây dựng LLaVA, GPT-4 chỉ đọc được văn bản (\emph{text-only}) và không nhìn thấy điểm ảnh, tác giả tận dụng cả hai tệp nhãn gốc này để mã hóa mỗi ảnh COCO thành biểu diễn ký hiệu gồm 5 câu chú thích và tọa độ khung bao chuẩn hóa (\texttt{nhãn: [x1, y1, x2, y2]}) nhằm giúp GPT-4 nắm rõ số lượng và vị trí trái--phải của vật thể. Từ đó, GPT-4 sinh 158K mẫu chuẩn gồm \textbf{23K Mô tả chi tiết (\emph{Detailed Description})} trực tiếp phục vụ sinh chú thích giàu ngữ cảnh, kết hợp \textbf{58K Hội thoại} và \textbf{77K Suy luận phức tạp}. \textbf{Lưu ý quan trọng:} tọa độ \texttt{bbox} chỉ dùng ở bước tạo dữ liệu ngoại tuyến cho GPT-4; khi huấn luyện và suy luận LLaVA (cũng như BLIP-2), ảnh đầu vào mạng vẫn là \textbf{ảnh MS-COCO gốc sạch}, không vẽ khung bao và không cần nhãn \texttt{bbox}.
     \item \emph{Bổ sung câu lệnh định dạng ở LLaVA-1.5 (665K mẫu):} LLaVA-1.0 có nhược điểm là luôn trả lời dài dòng ngay cả khi người dùng cần một câu chú thích ngắn. LLaVA-1.5 khắc phục bằng cách trộn thêm dữ liệu học thuật (như 22K mẫu TextCaps~\cite{sidorov2020textcaps} và dữ liệu mô tả vùng RefCOCO/Visual Genome) gắn kèm \textbf{câu lệnh quy định định dạng đầu ra (\emph{response-format prompt})}, tiêu biểu là \emph{``Provide a one-sentence caption for the provided image.''}~\cite{liu2024llava15}.
     \item \emph{Trạng thái tham số và mặt nạ hàm mất mát (Loss Masking):} \textbf{Giữ đóng băng CLIP ViT}, \textbf{mở khóa cập nhật đồng thời cả bộ chiếu $W$/MLP lẫn toàn bộ trọng số LLM Vicuna ($\phi_l$)} (3 epochs ở LLaVA-1.0 / 1 epoch ở LLaVA-1.5, lr $2 \times 10^{-5}$, tốn $\sim$10 giờ trên 8 GPU A100). Với chuỗi đa lượt độ dài $L$, hàm mất mát Cross-Entropy tự hồi quy chỉ tính trên tập chỉ số token thuộc phản hồi của Assistant ($\mathcal{I}_{\text{ans}}$) và token dừng \texttt{\#\#\#}:
     \begin{equation}
         \mathcal{L}_{\text{LLaVA}}(\theta) = -\sum_{i \in \mathcal{I}_{\text{ans}}} \log p_\theta\!\left(x_i \mid X_v, X_{\text{instruct}, <i}, X_{a, <i}\right),
         \label{eq:llava-loss}
     \end{equation}
-    trong đó $\theta = \{W, \phi_l\}$; mọi token ảnh $H_v$ và câu lệnh người dùng $X_q$ đều bị đánh mặt nạ (\texttt{ignore\_index}) để tránh mô hình học dự đoán lại câu hỏi. Nửa dưới Bảng~\ref{tab:data-examples} minh họa trực quan quy trình chuyển đổi cùng một bức ảnh sang các mẫu huấn luyện thực tế của LLaVA và LLaVA-1.5, phân biệt rõ vùng bị đánh mặt nạ với vùng tính hàm mất mát.
+    trong đó $\theta = \{W, \phi_l\}$; mọi token ảnh $H_v$ và câu lệnh người dùng $X_q$ đều bị đánh mặt nạ (\texttt{ignore\_index}) để tránh mô hình học dự đoán lại câu hỏi. Phần (b) của Hình~\ref{fig:data-examples} minh họa trực quan trên một ảnh MS-COCO thật quy trình tạo dữ liệu huấn luyện của LLaVA và LLaVA-1.5, phân biệt rõ vùng đánh mặt nạ với vùng tính hàm mất mát.
 \end{itemize}
 
-\begin{table*}[t]
+\begin{figure*}[t]
 \centering
-\caption{Ví dụ minh họa cấu trúc một mẫu dữ liệu huấn luyện trên \textbf{cùng một ảnh giả định} (\emph{người đàn ông đạp xe cạnh xe buýt màu vàng trên phố}) qua các giai đoạn của BLIP-2 và LLaVA/LLaVA-1.5. Chữ \textcolor{black!55}{màu xám} là phần điều kiện/đánh mặt nạ (không tính loss); chữ \textcolor{blue!75!black}{màu xanh} là nhãn xác thực dùng tính hàm mất mát.}
-\label{tab:data-examples}
 \footnotesize
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.95cm}>{\raggedright\arraybackslash}p{13.85cm}@{}}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}m{3.75cm}>{\raggedright\arraybackslash}m{13.15cm}@{}}
 \toprule
-Giai đoạn / Cơ chế & Ví dụ cụ thể về cấu trúc mẫu dữ liệu huấn luyện (Input $\rightarrow$ Ground-truth) \\
+\multicolumn{2}{@{}l}{\textbf{(a) Mẫu gốc từ tập ảnh web (LAION/CC/SBU) lọc bằng CapFilt~\cite{li2022blip} --- dùng cho tiền huấn luyện BLIP-2 và LLaVA-1.5 Stage 1}} \\
 \midrule
-\multicolumn{2}{@{}l}{\textbf{(a) BLIP-2: Dữ liệu cặp ảnh--chú thích ngắn và lọc nhiễu web}} \\
+\centering
+\includegraphics[width=3.65cm]{sample_capfilt_blip.jpg}\\[2pt]
+{\scriptsize\emph{Ảnh web gốc (trích nguyên bản từ Hình 4 của BLIP~\cite{li2022blip})}} &
+\begin{minipage}[c]{13.1cm}
+\raggedright
+\textbf{1. Làm sạch nhãn web (CapFilt):} Alt-text web gốc bị loại (chỉ ghi vị trí, không mô tả cảnh): \textcolor{red!70!black}{\emph{``from bridge near my house''}}. Câu tổng hợp $\text{BLIP}_{\text{large}}$ được CLIP giữ Top-2: \textcolor{blue!75!black}{$T = \text{\emph{``a flock of birds flying over a lake at sunset''}}$}.\\[2.5pt]
+\textbf{2. BLIP-2 Stage 1 (ITC, ITG, ITM):} Cặp dương ($y=1$): $(I,\; \textcolor{blue!75!black}{T})$ dùng cho $\mathcal{L}_{\text{ITC}}$, sinh $T$ từ \texttt{[DEC]} ở $\mathcal{L}_{\text{ITG}}$ và $\mathcal{L}_{\text{ITM}}$; cặp âm khó ITM ($y=0$) là $(I, T^-)$ với $T^-$ lấy từ câu chú thích của ảnh khác trong batch có điểm ITC cao nhất.\\[2.5pt]
+\textbf{3. BLIP-2 Stage 2 (OPT vs. FlanT5):} \emph{OPT} nhận \textcolor{black!55}{$[H_v]$} $\rightarrow$ \textcolor{blue!75!black}{\textbf{Loss $\mathcal{L}_{\text{LM}}$:} cả câu $T$}. \emph{FlanT5} tách đôi $\rightarrow$ Encoder \textcolor{black!55}{$[H_v; \text{\emph{``a flock of birds''}}]$}, Decoder \textcolor{blue!75!black}{\textbf{Loss $\mathcal{L}_{\text{PrefixLM}}$:} \emph{``flying over a lake at sunset''}}.\\[2.5pt]
+\textbf{4. LLaVA-1.5 Stage 1 (LCS-558K -- dùng chính dữ liệu web có nhãn BLIP):} \textcolor{black!55}{\texttt{Human: <image>\textbackslash n Provide a brief description of the given image. \#\#\#}} \emph{(che mặt nạ)} $\rightarrow$ \textcolor{blue!75!black}{\textbf{Loss $\mathcal{L}_{\text{XE}}$:} \texttt{Assistant: A flock of birds flying over a lake at sunset. \#\#\#}}
+\end{minipage} \\
 \midrule
-Làm sạch web (\textbf{CapFilt}) & \emph{Alt-text web gốc (nhiễu, bị loại):} \texttt{"DSC\_0482\_city\_trip\_2022.jpg"}. \newline \emph{$\text{BLIP}_{\text{large}}$ sinh 10 câu $\rightarrow$ CLIP giữ Top-2:} $T =$ \emph{``a man riding a bicycle next to a yellow bus on a city street''}. \\
-\textbf{Stage 1} (ITC, ITG, ITM) & \emph{Cặp dương ($y=1$):} Ảnh $I$ ($224^2$) + \textcolor{blue!75!black}{$T =$ \emph{``a man riding a bicycle next to a yellow bus on a city street''}} (học $\mathcal{L}_{\text{ITC}}$, sinh $T$ từ \texttt{[DEC]} ở $\mathcal{L}_{\text{ITG}}$, và $\mathcal{L}_{\text{ITM}}$). \newline \emph{Cặp âm khó ($y=0$ cho $\mathcal{L}_{\text{ITM}}$):} Ảnh $I$ + $T^- =$ \emph{``a woman walking a dog next to a yellow bus''} (chọn theo điểm ITC cao nhất trong batch). \\
-\textbf{Stage 2} (OPT vs. FlanT5) & \emph{OPT (Decoder-only):} Đầu vào \textcolor{black!55}{$[H_v]$} $\rightarrow$ \textcolor{blue!75!black}{\textbf{Loss $\mathcal{L}_{\text{LM}}$:} \emph{``a man riding a bicycle next to a yellow bus on a city street''}}. \newline \emph{FlanT5 (Enc--Dec):} Encoder \textcolor{black!55}{$[H_v;\text{\emph{``a man riding a''}}]$} $\rightarrow$ \textcolor{blue!75!black}{\textbf{Loss $\mathcal{L}_{\text{PrefixLM}}$:} \emph{``bicycle next to a yellow bus on a city street''}}. \\
-\textbf{Stage 3} (FT COCO) & Ảnh $I$ ($364^2$) + tiền tố \textcolor{black!55}{\emph{``a photo of''}} $\rightarrow$ \textcolor{blue!75!black}{\textbf{Loss $\mathcal{L}_{\text{LM}}$:} \emph{``a man riding a bicycle beside a yellow bus''}} (1 trong 5 câu người viết). \\
+\multicolumn{2}{@{}l}{\textbf{(b) Mẫu gốc từ bộ MS-COCO~\cite{lin2014coco} (\texttt{captions} + \texttt{instances}) --- dùng cho BLIP-2 FT COCO và tạo nhãn GPT-4 cho LLaVA Stage 2~\cite{liu2023llava}}} \\
 \midrule
-\multicolumn{2}{@{}l}{\textbf{(b) LLaVA / LLaVA-1.5: Dữ liệu hội thoại theo chỉ dẫn và đánh mặt nạ hàm mất mát (Loss Masking)}} \\
-\midrule
-\textbf{Stage 1} (CC-595K / LCS-558K) & \textcolor{black!55}{\texttt{Human: <image>\textbackslash n Provide a brief description of the given image. \#\#\#}} \emph{(che mặt nạ)} \newline \textcolor{blue!75!black}{\textbf{Loss $\mathcal{L}_{\text{XE}}$:} \texttt{Assistant: A man riding a bicycle next to a yellow bus on a city street. \#\#\#}} \\
-\textbf{Stage 2} -- Tạo nhãn \emph{Detailed Description} bằng \textbf{GPT-4} (158K) & \emph{Ngữ cảnh ký hiệu nạp vào GPT-4 (thay pixel ảnh):} 5 câu COCO + khung bao chuẩn hóa \texttt{person:[0.32,0.28,0.54,0.89]}, \texttt{bicycle:[0.30,0.55,0.58,0.92]}, \texttt{bus:[0.55,0.12,0.98,0.85]}. \newline \emph{Mẫu huấn luyện sinh ra:} \textcolor{black!55}{\texttt{Human: <image>\textbackslash n Describe the following image in detail. \#\#\#}} \emph{(che mặt nạ)} \newline \textcolor{blue!75!black}{\textbf{Loss $\mathcal{L}_{\text{LLaVA}}$:} \texttt{Assistant: The scene captures a busy city street where a man on the left is riding a bicycle alongside a large yellow bus occupying the right side of the frame... \#\#\#}} \\
-\textbf{Stage 2 mở rộng} ở \textbf{LLaVA-1.5} (665K) & \textcolor{black!55}{\texttt{Human: <image>\textbackslash n Provide a one-sentence caption for the provided image. \#\#\#}} \emph{(che mặt nạ)} \newline \textcolor{blue!75!black}{\textbf{Loss $\mathcal{L}_{\text{LLaVA}}$:} \texttt{Assistant: A man rides a bicycle beside a yellow bus on a city street. \#\#\#}} \emph{(dạy ép câu ngắn)} \\
+\centering
+\includegraphics[width=3.65cm]{sample_coco_llava.jpg}\\[2pt]
+{\scriptsize\emph{Ảnh MS-COCO gốc (Bảng 1 LLaVA~\cite{liu2023llava}); khung màu chỉ trực quan hóa tệp \texttt{instances} gửi GPT-4, không vẽ lên ảnh lúc huấn luyện}} &
+\begin{minipage}[c]{13.1cm}
+\raggedright
+\textbf{1. Hai tệp nhãn có sẵn trong MS-COCO gốc:}
+(i)~\emph{Tệp \texttt{captions} (5 câu người viết):} \emph{``A group of people standing outside of a black vehicle with various luggage.''}; \emph{``Luggage surrounds a vehicle in an underground parking area.''}; \emph{``People try to fit all of their luggage in an SUV.''}; \emph{(+ 2 câu khác)}. (ii)~\emph{Tệp \texttt{instances} (80 lớp \texttt{bbox} gốc):} \texttt{person:[0.681,0.242,0.774,0.694]}, \texttt{backpack:[0.384,0.696,0.485,0.914]}, \texttt{suitcase:...}\\[2.5pt]
+\textbf{2. BLIP-2 Stage 3 (FT COCO -- chỉ dùng tệp \texttt{captions}, không cần \texttt{bbox}):} Ảnh gốc sạch $364^2$ + tiền tố \textcolor{black!55}{\emph{``a photo of''}} $\rightarrow$ \textcolor{blue!75!black}{\textbf{Loss $\mathcal{L}_{\text{LM}}$:} \emph{``a group of people standing outside of a black vehicle with various luggage''}}.\\[2.5pt]
+\textbf{3. LLaVA Stage 2 -- \emph{Detailed Description} do GPT-4 sinh từ (i)+(ii) (158K):} Ảnh gốc sạch + \textcolor{black!55}{\texttt{Human: <image>\textbackslash n Describe the following image in detail. \#\#\#}} $\rightarrow$ \textcolor{blue!75!black}{\textbf{Loss $\mathcal{L}_{\text{LLaVA}}$:} \texttt{Assistant: The image is an underground parking area with a black sport utility vehicle (SUV) parked. There are three people in the scene, with one person standing closer to the left side of the vehicle, another in the middle, and the third on the right... \#\#\#}}\\[2.5pt]
+\textbf{4. LLaVA-1.5 Stage 2 mở rộng (thêm câu lệnh định dạng ngắn, vd. TextCaps~\cite{sidorov2020textcaps}):} \textcolor{black!55}{\texttt{Human: <image>\textbackslash n Provide a one-sentence caption for the provided image. \#\#\#}} $\rightarrow$ \textcolor{blue!75!black}{\textbf{Loss $\mathcal{L}_{\text{LLaVA}}$:} câu chú thích ngắn 1 dòng chuẩn dataset gốc.}
+\end{minipage} \\
 \bottomrule
 \end{tabular}
-\end{table*}
+\caption{Minh họa trực quan dữ liệu huấn luyện trích nguyên bản từ các tập dữ liệu gốc trong bài báo BLIP~\cite{li2022blip} và LLaVA~\cite{liu2023llava}. Quy ước màu: \textcolor{red!70!black}{màu đỏ} = nhãn web nhiễu bị loại; \textcolor{black!55}{màu xám} = phần điều kiện/đánh mặt nạ (không tính loss); \textcolor{blue!75!black}{màu xanh} = nhãn xác thực dùng tính hàm mất mát. Lưu ý: tọa độ \texttt{bbox} của MS-COCO (\texttt{instances}) chỉ dùng ngoại tuyến cho text-only GPT-4 sinh nhãn ở LLaVA, không đưa vào mạng khi huấn luyện hay suy luận.}
+\Description{Hình hai phần minh họa mẫu dữ liệu huấn luyện nguyên bản từ dataset gốc: phần (a) ảnh web đàn chim bay trên hồ lúc hoàng hôn trích từ BLIP dùng cho CapFilt, BLIP-2 Stage 1-2 và LLaVA-1.5 Stage 1; phần (b) ảnh MS-COCO gốc chiếc SUV đen trong bãi xe ngầm trích từ LLaVA kèm giải thích hai tệp captions và instances dùng cho BLIP-2 fine-tune và tạo dữ liệu GPT-4 ở LLaVA Stage 2.}
+\label{fig:data-examples}
+\end{figure*}
 
 \subsubsection{Quy trình thực hiện Image Captioning khi suy luận với LLaVA}
 Khác hoàn toàn với mô hình chú thích ảnh truyền thống hay BLIP-2, \textbf{khi thực hiện Image Captioning với LLaVA, người dùng bắt buộc phải đóng gói đầu vào đúng khuôn mẫu đối thoại (\emph{Chat Template}) và cung cấp một câu lệnh Prompt $X_q$ rõ ràng} (Giải thuật~\ref{alg:llava-infer}). Nếu thiếu câu lệnh hoặc sai định dạng template, LLM sẽ sinh văn bản tự do không kiểm soát. Trong thực tế, việc chọn prompt $X_q$ quyết định trực tiếp kiểu chú thích đầu ra:
