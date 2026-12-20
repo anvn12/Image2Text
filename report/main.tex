@@ -1,0 +1,523 @@
+%%
+%% This is file `main.tex' based on `sample-sigconf.tex' (q.v. for spurce of that,
+%%
+%% IMPORTANT NOTICE:
+%% 
+%% For the copyright see the original source file `sample-sigconf.tex'
+%% in the `Sample' folder.
+%%
+%% For distribution of the original source see the terms
+%% for copying and modification in the file samples.dtx.
+%% 
+%% This generated file may be distributed as long as the
+%% original source files, as listed above, are part of the
+%% same distribution. (The sources need not necessarily be
+%% in the same archive or directory.)
+%%
+%% Commands for TeXCount
+%TC:macro \cite [option:text,text]
+%TC:macro \citep [option:text,text]
+%TC:macro \citet [option:text,text]
+%TC:envir table 0 1
+%TC:envir table* 0 1
+%TC:envir tabular [ignore] word
+%TC:envir displaymath 0 word
+%TC:envir math 0 word
+%TC:envir comment 0 0
+%%
+%%
+%% The first command in your LaTeX source must be the \documentclass command.
+
+%% NOTE that a single column version is required for 
+%% submission and peer review. This can be done by changing
+%% the \doucmentclass[...]{acmart} in this template to 
+%%\documentclass[manuscript,review,anonymous]{acmart}
+%% This version is used for drafting and final submission
+\documentclass[sigconf]{acmart}
+
+
+%% 
+%% To ensure 100% compatibility, please check the white list of
+%% approved LaTeX packages to be used with the Master Article Template at
+%% https://www.acm.org/publications/taps/whitelist-of-latex-packages 
+%% before creating your document. The white list page provides 
+%% information on how to submit additional LaTeX packages for 
+%% review and adoption.
+%% Fonts used in the template cannot be substituted; margin 
+%% adjustments are not allowed.
+
+%%
+%% \BibTeX command to typeset BibTeX logo in the docs
+\AtBeginDocument{%
+  \providecommand\BibTeX{{%
+    \normalfont B\kern-0.5em{\scshape i\kern-0.25em b}\kern-0.8em\TeX}}}
+
+%% Rights management information.  This information is sent to you
+%% when you complete the rights form.  These commands have SAMPLE
+%% values in them; it is your responsibility as an author to replace
+%% the commands and values with those provided to you when you
+%% complete the rights form.
+% \setcopyright{acmlicensed}
+% \copyrightyear{2024}
+% \acmYear{2024}
+% \acmDOI{XXXXXXX.XXXXXXX}
+
+%% These commands are for a PROCEEDINGS abstract or paper.
+% \acmConference[DIVP 24TGMT]{}{}{}
+\acmConference[DIVP 24TGMT]{}{}{}
+%
+%  Uncomment \acmBooktitle if th title of the proceedings is different
+%  from ``Proceedings of ...''!
+%
+%\acmBooktitle{Woodstock '18: ACM Symposium on Neural Gaze Detection,
+%  June 03--05, 2018, Woodstock, NY} 
+% \acmISBN{978-1-4503-XXXX-X/18/06}
+
+
+%%
+%% Submission ID.
+%% Use this when submitting an article to a sponsored event. You'll
+%% receive a unique submission ID from the organizers
+%% of the event, and this ID should be used as the parameter to this command.
+%%\acmSubmissionID{123-A56-BU3}
+
+%%
+%% For managing citations, it is recommended to use bibliography
+%% files in BibTeX format.
+%%
+%% You can then either use BibTeX with the ACM-Reference-Format style,
+%% or BibLaTeX with the acmnumeric or acmauthoryear sytles, that include
+%% support for advanced citation of software artefact from the
+%% biblatex-software package, also separately available on CTAN.
+%%
+%% Look at the sample-*-biblatex.tex files for templates showcasing
+%% the biblatex styles.
+%%
+
+%%
+%% The majority of ACM publications use numbered citations and
+%% references.  The command \citestyle{authoryear} switches to the
+%% "author year" style.
+%%
+%% If you are preparing content for an event
+%% sponsored by ACM SIGGRAPH, you must use the "author year" style of
+%% citations and references.
+%% Uncommenting
+%% the next command will enable that style.
+%%\citestyle{acmauthoryear}
+
+%%
+%% end of the preamble, start of the body of the document source.
+
+%% % Location of your graphics files for figures, here a sub-folder to the main project folder
+\graphicspath{{./images/}} 
+
+
+\begin{document}
+
+%%
+%% The "title" command has an optional parameter,
+%% allowing the author to define a "short title" to be used in page headers.
+\title{Survey on Image2Text}
+
+%%
+%% The "author" command and its associated commands are used to define
+%% the authors and their affiliations.
+%% Of note is the shared affiliation of the first two authors, and the
+%% "authornote" and "authornotemark" commands
+%% used to denote shared contribution to the research.
+\author{Nguyen Tuan An}
+\authornotemark[1]
+\email{24127011@student.hcmus.edu.vn}
+\affiliation{%
+    \institution{University of Science}
+    \city{Ho Chi Minh City}
+    \country{Vietnam}
+    \email{larst@affiliation.org}
+}
+
+\author{Pham Dinh Gia Khanh}
+\authornotemark[1]
+\email{24127420@student.hcmus.edu.vn}
+\affiliation{%
+    \institution{University of Science}
+    \city{Ho Chi Minh City}
+    \country{Vietnam}
+    \email{larst@affiliation.org}
+}
+
+\author{Vo An Phu}
+\authornotemark[1]
+\email{24127494@student.hcmus.edu.vn}
+\affiliation{%
+    \institution{University of Science}
+    \city{Ho Chi Minh City}
+    \country{Vietnam}
+}
+
+\author{Ly  Quoc Ngoc}
+\affiliation{%
+    \institution{University of Science}
+    \city{Ho Chi Minh City}
+    \country{Vietnam}
+}
+
+
+%% By default, the full list of authors will be used in the page
+%% headers. Often, this list is too long, and will overlap
+%% other information printed in the page headers. This command allows
+%% the author to define a more concise list
+%% of authors' names for this purpose.
+% \renewcommand{\shortauthors}{Nguyen, et al.}
+
+%%
+%% The abstract is a short summary of the work to be presented in the
+%% article.
+\begin{abstract}
+Image captioning, or Image-to-Text (Image2Text), is a fundamental task bridging computer vision and natural language processing that aims to generate fluent, faithful, and contextually rich textual descriptions of visual content. With rapid advancements in generative artificial intelligence and large-scale pre-training, the field has evolved beyond conventional encoder-decoder pipelines toward diverse multimodal architectures. This survey systematically examines and compares three prominent paradigms shaping modern Image2Text generation: Diffusion Models, which enable parallel non-autoregressive caption synthesis via iterative denoising; Vision-Language Models (VLMs), represented by BLIP-2, which efficiently bridge frozen visual encoders and language models through lightweight querying mechanisms; and Multimodal Large Language Models (MLLMs), exemplified by LLaVA, which leverage visual instruction tuning to produce detailed, reasoning-driven descriptions. We analyze these approaches across core dimensions including architectural design, cross-modal alignment strategies, decoding mechanisms, descriptive richness, and computational overhead. Furthermore, we review standard benchmark datasets and the evolution of evaluation metrics—from traditional n-gram overlap scores to learnable and MLLM-based evaluators—highlighting critical challenges such as metric sensitivity to longer captions and object hallucination. Through comparative analysis and empirical evaluation, this report clarifies the trade-offs of each paradigm and offers practical guidance for selecting suitable Image2Text architectures across real-world applications. 
+\end{abstract}
+
+%%
+%% The code below is generated by the tool at: http://dl.acm.org/ccs.cfm
+%% Please copy and paste the code instead of the example below.
+%%
+% \begin{CCSXML}
+% <ccs2012>
+%  <concept>
+%   <concept_id>00000000.0000000.0000000</concept_id>
+%   <concept_desc>Do Not Use This Code, Generate the Correct Terms for Your Paper</concept_desc>
+%   <concept_significance>500</concept_significance>
+%  </concept>
+%  <concept>
+%   <concept_id>00000000.00000000.00000000</concept_id>
+%   <concept_desc>Do Not Use This Code, Generate the Correct Terms for Your Paper</concept_desc>
+%   <concept_significance>300</concept_significance>
+%  </concept>
+%  <concept>
+%   <concept_id>00000000.00000000.00000000</concept_id>
+%   <concept_desc>Do Not Use This Code, Generate the Correct Terms for Your Paper</concept_desc>
+%   <concept_significance>100</concept_significance>
+%  </concept>
+%  <concept>
+%   <concept_id>00000000.00000000.00000000</concept_id>
+%   <concept_desc>Do Not Use This Code, Generate the Correct Terms for Your Paper</concept_desc>
+%   <concept_significance>100</concept_significance>
+%  </concept>
+% </ccs2012>
+% \end{CCSXML}
+
+% \ccsdesc[500]{Do Not Use This Code~Generate the Correct Terms for Your Paper}
+% \ccsdesc[300]{Do Not Use This Code~Generate the Correct Terms for Your Paper}
+% \ccsdesc{Do Not Use This Code~Generate the Correct Terms for Your Paper}
+% \ccsdesc[100]{Do Not Use This Code~Generate the Correct Terms for Your Paper}
+
+%%
+%% Keywords. The author(s) should pick words that accurately describe
+%% the work being presented. Separate the keywords with commas.
+\keywords{Image2Text, Image Captioning}
+
+%% The following are not a requirement, delete if not using
+% \received{20 February 2024}  %% inital submission date
+% \received[revised]{12 March 2024} %% interim new draft
+% \received[accepted]{5 June 2024}  %% publication version
+
+%%
+%% This command processes the author and affiliation and title
+%% information and builds the first part of the formatted document.
+\maketitle
+
+\section{Introduction}
+\subsection{General Context}
+
+Image captioning, also known as \textbf{Image-to-Text (Image2Text)}, is a core task at the intersection of Computer Vision and Natural Language Processing that aims to generate natural language descriptions accurately and coherently reflecting the visual content of an image. Unlike traditional recognition tasks that only assign discrete labels or localize bounding boxes, image captioning requires a system to comprehend global scene context, entity attributes, and inter-object relationships, translating unstructured visual signals into grammatically sound sentences.
+
+The development of this field has undergone several major architectural shifts:
+
+\begin{itemize}
+    \item \textbf{Traditional Stage:} Early captioning systems primarily relied on predefined sentence templates or Encoder-Decoder architectures combining Convolutional Neural Networks (CNNs) for visual feature extraction with Recurrent Neural Networks (RNNs/LSTMs) for sequential word generation.
+    \item \textbf{Transformer and Large-Scale Pre-Training Stage:} The introduction of self-attention mechanisms, Vision Transformers (ViTs), and multimodal contrastive learning frameworks (such as CLIP) helped overcome long-range sequence dependency bottlenecks and substantially improved semantic alignment between image regions and text tokens.
+    \item \textbf{Modern Generative AI and Multimodal Era:} In recent years, Image2Text has seen rapid progress across three prominent paradigms: (1) \textbf{Vision-Language Models (VLMs)} such as \textbf{BLIP-2}, which employ a lightweight bridging module to efficiently connect frozen visual encoders with language models; (2) \textbf{Multimodal Large Language Models (MLLMs)} such as \textbf{LLaVA}, which leverage the broad reasoning capabilities of LLMs via visual instruction tuning to produce long, richly detailed descriptions; and (3) \textbf{Diffusion Models}, originally pioneered for image synthesis and now extended to text generation as a promising non-autoregressive captioning mechanism.
+\end{itemize}
+
+\subsection{Research Motivation}
+
+The rapid proliferation of modern generative architectures creates an urgent need to systematically examine, compare, and evaluate contemporary Image2Text approaches from both theoretical and applied perspectives.
+
+\subsubsection*{Scientific Significance}
+
+\begin{itemize}
+    \item \textbf{Elucidating Multimodal Fusion Mechanisms:} Comparing three representative paradigms---\textbf{Diffusion Models}, \textbf{BLIP-2} (VLM), and \textbf{LLaVA} (MLLM)---provides deep insight into how each architecture bridges the semantic gap between continuous visual representations and discrete linguistic spaces.
+    \item \textbf{Exploring Shifts from Autoregressive to Parallel Generation and Contextual Reasoning:} Examining these models side by side highlights the contrast between traditional left-to-right autoregressive token generation (in VLMs and MLLMs) and iterative parallel denoising (in Diffusion models), clarifying trade-offs in grammatical fluency, lexical diversity, and computational overhead.
+    \item \textbf{Addressing Evaluation Challenges and Hallucinations:} Modern models such as LLaVA typically generate much longer and more detailed descriptions than traditional systems, causing conventional n-gram overlap metrics (such as BLEU and CIDEr) to lose reliability while introducing object and relational hallucinations. This survey clarifies the interplay between model architecture, caption length, and the validity of current evaluation metrics.
+\end{itemize}
+
+\subsubsection*{Practical Significance}
+
+\begin{itemize}
+    \item \textbf{Enhancing Digital Accessibility:} High-accuracy Image2Text systems automatically translate visual content across websites, digital documents, and physical surroundings into descriptive audio, improving information access for visually impaired users.
+    \item \textbf{Automating Multimedia Indexing and Semantic Retrieval:} Automated caption generation supplies rich metadata for large-scale image and video repositories, directly supporting semantic search, content moderation, and search engine optimization (SEO).
+    \item \textbf{Providing Perceptual Interfaces for Autonomous Systems:} Reliable visual description serves as a foundational communication module enabling autonomous agents, smart surveillance systems, multimodal virtual assistants, and educational or medical tools to interpret and report visual states to human users.
+\end{itemize}
+
+\subsection{Problem Statement}
+
+\subsubsection*{Inputs and Outputs}
+
+The problem inputs and outputs are defined at two distinct levels—the overarching survey objective and the downstream application task:
+
+% Mục tiêu đồ án
+\begin{enumerate}
+    \item \textbf{Survey-Level Perspective (Project Objective):}
+    \begin{itemize}
+        \item \textbf{Input:} Foundational research papers, model architectures, and benchmark evaluations across three modern Image2Text paradigms, including Diffusion-based captioning models, Vision-Language Models (e.g., BLIP-2), and Multimodal Large Language Models (e.g., LLaVA).
+        \item \textbf{Output:} A deep mechanistic understanding of how each paradigm bridges visual and linguistic modalities, paired with a systematic, multi-dimensional comparison of their strengths, limitations, and practical trade-offs.
+    \end{itemize}
+
+% Mục tiêu ứng dụng (bài toán Image2Text)
+    \item \textbf{Application-Level Perspective (Image-to-Text Task):}
+    \begin{itemize}
+        \item \textbf{Input:} A digital image $I \in \mathbb{R}^{H \times W \times C}$, where $H$, $W$, and $C$ denote image height, width, and color channels, respectively. For architectures supporting interactive conditioning such as VLMs and MLLMs, the input may optionally include a textual prompt $P$ specifying desired length, focus, or stylistic constraints.
+        \item \textbf{Output:} A sequence of natural language tokens $Y = (y_1, y_2, \dots, y_T)$ of length $T$ that satisfies three primary criteria: (1) grammatical fluency and natural readability; (2) faithfulness to the visual content without hallucinated details; and (3) comprehensive coverage of salient objects, attributes, and scene context in $I$.
+        \item \textbf{Mathematical Formulation:} The task is formulated as estimating the conditional probability distribution of a text sequence given visual inputs to find the optimal caption $Y^*$:
+        \[
+            Y^* = \arg\max_{Y} P(Y \mid I, P; \theta)
+        \]
+        where $\theta$ represents the learned parameters of the model.
+    \end{itemize}
+\end{enumerate}
+
+% Framework chung (chưa đi vào phương pháp cụ thể)
+\subsubsection*{General System Framework}
+
+At a high level---prior to specializing in model-specific implementations---a modern image captioning pipeline consists of four main stages:
+
+\begin{enumerate}
+    \item \textbf{Visual Preprocessing and Feature Encoding:} The input image $I$ is resized, normalized, and partitioned into visual regions or patches before passing through a visual encoder, transforming raw pixel grids into high-dimensional semantic feature vectors.
+    \item \textbf{Cross-Modal Alignment:} Because visual and textual features reside in distinct representation spaces, a projection layer or cross-attention bridging module maps, compresses, or aligns visual embeddings into a space compatible with the language decoder.
+    \item \textbf{Caption Decoding and Generation:} Conditioned on the aligned visual representations (and optional prompt embeddings), the decoder synthesizes the output token sequence via an architecture-specific generation strategy, such as autoregressive token prediction or iterative denoising.
+    \item \textbf{Post-Processing and Evaluation:} Generated tokens are detokenized into human-readable text with special control tokens removed, and the resulting descriptions are assessed through quantitative metrics (reference-based or reference-free) alongside qualitative inspection.
+\end{enumerate}
+
+\subsection{Contributions}
+
+This survey report aims to deliver four core contributions:
+
+\begin{itemize}
+    \item \textbf{Systematizing Theoretical Foundations:} Presenting a structured overview of the architectures, operating principles, and vision-language alignment mechanisms underlying three modern Image2Text paradigms: \textbf{Diffusion Models}, \textbf{BLIP-2} (VLM), and \textbf{LLaVA} (Multimodal LLM).
+    \item \textbf{Conducting Multi-Dimensional Comparative Analysis:} Contrasting the similarities, core architectural differences, strengths, and limitations of each approach across training strategies, decoding mechanisms, descriptive richness, output controllability, and computational cost.
+    \item \textbf{Synthesizing Evaluation Benchmarks and Open Challenges:} Reviewing standard datasets and the evolution of evaluation metrics---from traditional rule-based scores to learnable and MLLM-based evaluators---while examining metric degradation on long captions and model hallucination phenomena.
+    \item \textbf{Providing Empirical Comparisons and Model Selection Guidelines:} Conducting comparative experiments and qualitative visualizations on standard benchmarks to offer practical guidance for selecting suitable architectures based on specific deployment requirements.
+\end{itemize}
+
+\section{Related Work}
+\label{sec:related}
+% Chọn lọc các công trình liên quan đến chủ đề.
+
+% Trình bày quá trình phát triển của các giải pháp liên quan đến chủ đề.
+
+% Lập bảng so sánh các giải pháp dựa trên một số tiêu chí tự chọn.
+
+% Nhằm trả lời được 2 câu hỏi:
+%  Người ta đã làm gì rồi
+%  Mình muốn làm gì.
+
+
+This section reviews how deep learning-based image captioning has evolved, compares representative solutions along the general pipeline defined in Section~1, and identifies the gap that motivates this survey. Our analysis is anchored on the comprehensive survey of Stefanini et al.~\cite{stefanini2023showtotell}, whose taxonomy (visual encoding, language model, training strategy) and unified re-evaluation on COCO~\cite{lin2014coco} provide a consistent basis for comparison.
+
+\subsection{Selection of Related Works}
+\label{sec:related-selection}
+
+From the literature covered in~\cite{stefanini2023showtotell}, we compiled 25 deep learning-based captioning works published between 2015 and 2022 (Table~\ref{tab:overview}). Works were selected according to three criteria: (1)~they introduced a new principle at one of the pipeline stages (visual encoding, cross-modal connection, or caption generation) or a new training strategy; (2)~they were published at major venues (e.g., CVPR, ICCV, ECCV, ICML, NeurIPS, ICLR, AAAI, IJCAI) or are widely adopted baselines; and (3)~they report results on the COCO Karpathy test split~\cite{karpathy2015deep}, which allows direct quantitative comparison.
+
+The selected works are grouped into four developmental stages according to how the image is encoded and how it is connected to the language model: \textbf{Stage~1} -- global CNN features with recurrent decoders; \textbf{Stage~2} -- attention mechanisms over grids and object regions; \textbf{Stage~3} -- relational encoding through graphs and self-attention; and \textbf{Stage~4} -- large-scale vision-and-language pre-training. Within each stage, we single out the works that defined or best represent the stage; these nine \emph{representative works} (highlighted in bold in Table~\ref{tab:overview}) are Show and Tell~\cite{vinyals2015show}; Show, Attend and Tell~\cite{xu2015show}, SCST~\cite{rennie2017scst}, and Up-Down~\cite{anderson2018updown}; GCN-LSTM~\cite{yao2018gcnlstm}, SGAE~\cite{yang2019sgae}, and the Meshed-Memory Transformer~\cite{cornia2020m2}; and VinVL~\cite{zhang2021vinvl} and SimVLM~\cite{wang2022simvlm}. They are analyzed in detail in Section~\ref{sec:related-evolution} and compared in Section~\ref{sec:related-comparison}.
+
+\subsection{Evolution of Image Captioning Solutions}
+\label{sec:related-evolution}
+
+\subsubsection{Stage 1: Global CNN Features and Recurrent Decoders (2015)}
+
+The first deep learning-based captioning models cast the task as machine translation: an image is ``translated'' into a sentence through an encoder-decoder architecture. In the seminal \textbf{Show and Tell} model~\cite{vinyals2015show}, the output of one of the last layers of a GoogleNet CNN is used as a single global image descriptor and fed to the initial hidden state of a single-layer LSTM, which then generates the caption word by word. The model is trained end-to-end with a word-level cross-entropy loss and decoded with beam search. In the same year, Karpathy and Fei-Fei~\cite{karpathy2015deep} conditioned a recurrent language model on global AlexNet features and defined the COCO data split that most subsequent works adopt (5{,}000 images each for validation and testing), while m-RNN~\cite{mao2015mrnn} and LRCN~\cite{donahue2015lrcn} injected global VGG features at every time step; LRCN was also the first to stack a two-layer LSTM for captioning.
+
+Global features are simple and compact, but compressing the whole image into one vector discards spatial detail, making it hard to produce specific and fine-grained descriptions~\cite{stefanini2023showtotell}. In addition, word-level cross-entropy training suffers from \emph{exposure bias}: during training the model always conditions on ground-truth words, whereas at inference it conditions on its own, possibly wrong, predictions~\cite{ranzato2016mixer}.
+
+\subsubsection{Stage 2: Attention over Grids and Object Regions (2015--2018)}
+
+\paragraph{Attention over grid features.}
+Motivated by the loss of granularity of global features, \textbf{Show, Attend and Tell}~\cite{xu2015show} borrowed additive attention from machine translation and was the first method to attend over the spatial output grid of a convolutional layer (VGG). At each step, the previous LSTM hidden state is used to compute a weight for each grid cell, interpreted as the relative importance of that location for generating the next word; the weighted average forms a context vector that changes over time. Adaptive attention~\cite{lu2017knowing} later added a learnable ``visual sentinel'' that lets the decoder skip visual information when generating non-visual words such as ``the'' or ``of''. A remaining limitation is that the grid geometry is fixed and independent of image content: the model does not know where objects are~\cite{stefanini2023showtotell}.
+
+\paragraph{Sequence-level training with reinforcement learning.}
+In parallel, training strategies evolved to address exposure bias and the mismatch between word-level training and sentence-level evaluation. MIXER~\cite{ranzato2016mixer} first treated the captioner as an agent and optimized BLEU and ROUGE rewards with REINFORCE. \textbf{Self-Critical Sequence Training (SCST)}~\cite{rennie2017scst} made this practical by using the CIDEr score~\cite{vedantam2015cider} as reward and normalizing it against the reward of the model's own greedy-decoded caption, which reduces variance. Models are first trained with cross-entropy and then fine-tuned with SCST. This strategy became the most widely adopted one: across the works compiled in~\cite{stefanini2023showtotell}, methods trained with cross-entropy alone reach an average CIDEr of 92.3, versus 125.1 for those fine-tuned with reinforcement learning. The price is lower diversity: in the unified evaluation of~\cite{stefanini2023showtotell}, the FC variant of SCST uses a vocabulary of only 376 distinct words, the smallest among all evaluated models.
+
+\paragraph{Attention over object regions.}
+\textbf{Bottom-Up and Top-Down attention (Up-Down)}~\cite{anderson2018updown} combined a bottom-up path, in which a Faster R-CNN detector~\cite{ren2015fasterrcnn} pre-trained on Visual Genome~\cite{krishna2017visualgenome} proposes salient object regions and returns one feature vector per region, with a top-down path in which a two-layer LSTM learns to weigh these regions for each word. The first LSTM layer acts as the attention model and the second as the language model, and the system is trained with cross-entropy followed by SCST. Region features became the de-facto standard for captioning for several years; averaged over the works compiled in~\cite{stefanini2023showtotell}, attention over regions reaches a CIDEr of 121.8, compared with 105.8 for attention over grids. Neural Baby Talk~\cite{lu2018nbt} further used detected object classes to fill slots in a sentence template, grounding words directly in image regions. However, regions are still attended independently, and relationships between objects are not modeled explicitly.
+
+\subsubsection{Stage 3: Relational Encoding with Graphs and Self-Attention (2018--2021)}
+
+\paragraph{Graph-based encoding.}
+To capture relations between detected objects, \textbf{GCN-LSTM}~\cite{yao2018gcnlstm} built two graphs over image regions -- a semantic graph, whose edges are predicted by a classifier trained on Visual Genome to recognize actions and interactions between object pairs, and a spatial graph derived from bounding-box geometry (intersection over union, relative distance, and angle) -- and refined region features with graph convolutional networks before decoding with an attentive LSTM. \textbf{SGAE}~\cite{yang2019sgae} moved toward semantic priors learned from language: both images and sentences are represented as scene graphs (directed graphs connecting objects, attributes, and relations), so that linguistic knowledge can be transferred into the image encoding. Graphs make object relations explicit and allow external semantic knowledge to be integrated, but a hand-designed graph structure restricts the interactions between visual features to adjacent nodes~\cite{stefanini2023showtotell}.
+
+\paragraph{Self-attention and fully attentive models.}
+Self-attention~\cite{vaswani2017attention} removes this restriction by connecting every region with every other one, i.e., treating the regions as a complete graph. Early variants modified the attention operator itself: ORT~\cite{herdade2019ort} added pairwise geometric weights, AoANet~\cite{huang2019aoanet} gated the attended information with a context-driven filter, and X-Linear attention~\cite{pan2020xlinear} modeled second-order feature interactions through bilinear pooling. The \textbf{Meshed-Memory Transformer ($\mathcal{M}^2$)}~\cite{cornia2020m2} is representative of fully attentive captioners: each encoder layer augments self-attention with learnable memory slots that encode multi-level relationships, and a meshed decoder performs cross-attention over \emph{all} encoder layers, with a gate driven by the text query weighting the contribution of each layer. Trained with cross-entropy followed by reinforcement learning, $\mathcal{M}^2$ obtains a CIDEr of 131.2 with only 38.4M parameters and produces the highest share of novel captions (78.9\%) among the models re-evaluated in~\cite{stefanini2023showtotell}. Later works revisited the visual input: DLCT~\cite{luo2021dlct} fused region and grid features, RSTNet~\cite{zhang2021rstnet} applied geometry-aware self-attention directly to grid features, and CPTR~\cite{liu2021cptr} replaced the CNN with a Vision Transformer, yielding the first convolution-free captioner. On average, graph- and self-attention-based encoders raise CIDEr to 133.2~\cite{stefanini2023showtotell}.
+
+\paragraph{Non-autoregressive generation.}
+All models above generate captions autoregressively, one token at a time. Exploiting the parallelism of Transformers, a few works explored non-autoregressive captioning, predicting all words in parallel to reduce inference time~\cite{fei2019fast,guo2020nonautoregressive}. These methods either refine parallel predictions over several stages or treat word positions as cooperating agents trained with a sentence-level reward, and they additionally rely on knowledge distillation and on post-processing that removes repeated tokens to recover caption quality~\cite{stefanini2023showtotell}. This line of work is the direct predecessor of diffusion-based captioning discussed in Section~\ref{sec:related-gap}.
+
+\subsubsection{Stage 4: Vision-and-Language Pre-training (2020--2022)}
+
+Because captioning models are data hungry, the last stage covered by~\cite{stefanini2023showtotell} pre-trains models on large collections of image-text pairs before fine-tuning on COCO. Unified VLP~\cite{zhou2020unifiedvlp} merged encoder and decoder into a single BERT-like stream in which region and word tokens are fused early, and Oscar~\cite{li2020oscar} added detected object tags as anchor points that ease the alignment between image regions and words, pre-training on 6.5 million image-text pairs with masked-token and contrastive losses. \textbf{VinVL}~\cite{zhang2021vinvl} built on Oscar but argued that visual features are the bottleneck: it trained a stronger object detector on large-scale data and used it with modified pre-training objectives, with masked language modeling and reinforcement learning during fine-tuning. VinVL achieves the best scores on all standard metrics in the unified evaluation of~\cite{stefanini2023showtotell} and generalizes best when tested on Flickr30K, describing unusual concepts more accurately than non-pre-trained models; the cost is 369.6M parameters and continued dependence on a detector. \textbf{SimVLM}~\cite{wang2022simvlm} took the opposite direction: it removed the detector, encoded image patches with a ViT-style encoder trained from scratch on large-scale noisy web data, and pre-trained an encoder-decoder with a simple prefix language modeling objective, reaching state-of-the-art results without reinforcement learning fine-tuning. LEMON~\cite{hu2022lemon} further scaled model and data size following VinVL. On average, pre-trained models reach a CIDEr of 140.4~\cite{stefanini2023showtotell}.
+
+\subsection{Comparative Analysis}
+\label{sec:related-comparison}
+
+Table~\ref{tab:overview} summarizes all 25 surveyed works, Table~\ref{tab:pipeline} compares the nine representative works along the three stages of the general pipeline of Section~1, and Table~\ref{tab:contrib} contrasts their main contributions with the limitations they leave open. The quantitative results in Table~\ref{tab:overview} are those reported in the original papers, as compiled in~\cite{stefanini2023showtotell}; since early works were evaluated with different settings, Table~\ref{tab:pipeline} also reports the unified re-evaluation of~\cite{stefanini2023showtotell} whenever it is available.
+
+\begin{table*}[t]
+\centering
+\caption{Overview of the 25 surveyed captioning works, grouped by developmental stage. Representative works are in bold. Enc.: visual encoding (G = global CNN feature, Grid = CNN grid, Reg. = detector regions, Patch = ViT patches, +Gr = graph, +SA = self-attention). LM: language model. Train.: training strategy (XE = cross-entropy, RL = reinforcement learning, MLM = masked language model, VLP = vision-language pre-training). Scores on the COCO Karpathy test split as reported in the original papers and compiled in~\cite{stefanini2023showtotell}; B-4 = BLEU-4, M = METEOR, C = CIDEr; ``--'' = not reported.}
+\label{tab:overview}
+\footnotesize
+\begin{tabular}{@{}lllllrrr@{}}
+\toprule
+Stage & Work & Enc. & LM & Train. & B-4 & M & C \\
+\midrule
+1 & \textbf{Show and Tell}~\cite{vinyals2015show} & G & LSTM & XE & 24.6 & -- & -- \\
+ & Deep Visual-Semantic Alignments~\cite{karpathy2015deep} & G & RNN & XE & 23.0 & 19.5 & 66.0 \\
+ & m-RNN~\cite{mao2015mrnn} & G & RNN & XE & 25.0 & -- & -- \\
+ & LRCN~\cite{donahue2015lrcn} & G & 2-layer LSTM & XE & 21.0 & -- & -- \\
+\midrule
+2 & \textbf{Show, Attend and Tell}~\cite{xu2015show} & Grid & LSTM & XE & 24.3 & 23.9 & -- \\
+ & MIXER~\cite{ranzato2016mixer} & G & RNN & XE+RL & 29.0 & -- & -- \\
+ & Adaptive Attention~\cite{lu2017knowing} & Grid & LSTM & XE & 33.2 & 26.6 & 108.5 \\
+ & \textbf{SCST (Att2in)}~\cite{rennie2017scst} & Grid & LSTM & XE+RL & 33.3 & 26.3 & 111.4 \\
+ & \textbf{Up-Down}~\cite{anderson2018updown} & Reg. & 2-layer LSTM & XE+RL & 36.3 & 27.7 & 120.1 \\
+ & Neural Baby Talk~\cite{lu2018nbt} & Reg. & 2-layer LSTM & XE & 34.7 & 27.1 & 107.2 \\
+\midrule
+3 & \textbf{GCN-LSTM}~\cite{yao2018gcnlstm} & Reg.+Gr & 2-layer LSTM & XE+RL & 38.3 & 28.6 & 128.7 \\
+ & \textbf{SGAE}~\cite{yang2019sgae} & Reg.+Gr & 2-layer LSTM & XE+RL & 39.0 & 28.4 & 129.1 \\
+ & ORT~\cite{herdade2019ort} & Reg.+SA & Transformer & XE+RL & 38.6 & 28.7 & 128.3 \\
+ & AoANet~\cite{huang2019aoanet} & Reg.+SA & LSTM & XE+RL & 38.9 & 29.2 & 129.8 \\
+ & Non-autoregressive~\cite{fei2019fast,guo2020nonautoregressive} & -- & NAR Transformer & XE/RL & -- & -- & -- \\
+ & X-Transformer~\cite{pan2020xlinear} & Reg.+SA & Transformer & XE+RL & 39.7 & 29.5 & 132.8 \\
+ & \textbf{$\mathcal{M}^2$ Transformer}~\cite{cornia2020m2} & Reg.+SA & Transformer & XE+RL & 39.1 & 29.2 & 131.2 \\
+ & DLCT~\cite{luo2021dlct} & Grid+Reg.+SA & Transformer & XE+RL & 39.8 & 29.5 & 133.8 \\
+ & RSTNet~\cite{zhang2021rstnet} & Grid+SA & Transformer & XE+RL & 40.1 & 29.8 & 135.6 \\
+ & CPTR~\cite{liu2021cptr} & Patch+SA & Transformer & XE+RL & 40.0 & 29.1 & 129.4 \\
+\midrule
+4 & Unified VLP~\cite{zhou2020unifiedvlp} & Reg.+SA & BERT-like & XE+RL+VLP & 39.5 & 29.3 & 129.3 \\
+ & Oscar~\cite{li2020oscar} & Reg.+SA & BERT-like & MLM+RL+VLP & 41.7 & 30.6 & 140.0 \\
+ & \textbf{VinVL}~\cite{zhang2021vinvl} & Reg.+SA & BERT-like & MLM+RL+VLP & 41.0 & 31.1 & 140.9 \\
+ & \textbf{SimVLM}~\cite{wang2022simvlm} & Patch+SA & Transformer & XE+VLP & 40.6 & \textbf{33.7} & 143.3 \\
+ & LEMON~\cite{hu2022lemon} & Reg.+SA & BERT-like & MLM+RL+VLP & \textbf{42.6} & 31.4 & \textbf{145.5} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Comparison of the nine representative works along the three stages of the general captioning pipeline (Section~1). The last column reports the unified re-evaluation on the COCO Karpathy test split by~\cite{stefanini2023showtotell} (B-4 / C / SPICE / CLIP-S / number of parameters); $^\dagger$ marks scores taken from the original paper because no re-evaluation is available.}
+\label{tab:pipeline}
+\footnotesize
+\begin{tabular}{@{}p{2.1cm}p{3.3cm}p{3.6cm}p{3.6cm}p{3.2cm}@{}}
+\toprule
+Work & Stage 1: Visual encoding & Stage 2: Cross-modal connection and context modeling & Stage 3: Caption generation and training & Performance \\
+\midrule
+Show and Tell~\cite{vinyals2015show} & Single global vector from GoogleNet & No attention; image vector initializes the LSTM hidden state (seen only once) & Single-layer LSTM, autoregressive; XE; beam search & 31.4 / 97.2 / 18.1 / 0.697 / 13.6M \\
+Show, Attend and Tell~\cite{xu2015show} & Spatial grid of the last VGG convolutional layer & Additive attention guided by the previous hidden state; context vector changes per word & Single-layer LSTM + MLP; XE & 33.4 / 104.6 / 19.3 / 0.710 / 18.1M \\
+SCST~\cite{rennie2017scst} & Global ResNet-101 (FC) or grid (Att2in) & None (FC) or additive attention (Att2in) & LSTM; XE, then RL with CIDEr reward and greedy-decoding baseline & Att2in: 35.3 / 117.4 / 20.5 / 0.712 / 14.5M \\
+Up-Down~\cite{anderson2018updown} & Faster R-CNN regions pre-trained on Visual Genome with attribute loss & Additive attention over regions; the first LSTM layer acts as top-down attention & Two-layer LSTM (attention + language); XE + RL & 36.7 / 122.7 / 21.5 / 0.723 / 52.1M \\
+GCN-LSTM~\cite{yao2018gcnlstm} & Detector regions & GCN over a semantic graph (predicted interactions) and a spatial graph (IoU, distance, angle) & Two-layer attentive LSTM; XE + RL & $^\dagger$38.3 / 128.7 / -- / -- / -- \\
+SGAE~\cite{yang2019sgae} & Detector regions + image scene graph & Scene graphs for both images and sentences inject language priors into the image encoding & Two-layer attentive LSTM; XE + RL & 39.0 / 129.1 / 22.2 / 0.734 / 125.7M \\
+$\mathcal{M}^2$ Transformer~\cite{cornia2020m2} & Detector regions; self-attention with learnable memory slots & Meshed cross-attention over all encoder layers, gated by the text query & Transformer decoder; XE + RL (mean beam reward as baseline) & 39.1 / 131.2 / 22.6 / 0.734 / 38.4M \\
+VinVL~\cite{zhang2021vinvl} & Stronger detector trained on large-scale data & Early fusion of word tokens, object tags, and region features in one BERT-like stream & Shared Transformer; VLP (MLM + contrastive), then MLM + RL & \textbf{41.0 / 140.9 / 25.2 / 0.766} / 369.6M \\
+SimVLM~\cite{wang2022simvlm} & ViT-style patches, trained from scratch on noisy web data & Bidirectional attention within a prefix, unidirectional generation after it & Encoder-decoder; PrefixLM (XE) pre-training, no RL & $^\dagger$40.6 / 143.3 / -- / -- / -- \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Main contributions and remaining limitations of the representative works (based on~\cite{stefanini2023showtotell}).}
+\label{tab:contrib}
+\footnotesize
+\begin{tabular}{@{}p{2.4cm}p{7.0cm}p{7.0cm}@{}}
+\toprule
+Work & Main contribution & Remaining limitation \\
+\midrule
+Show and Tell~\cite{vinyals2015show} & Established the end-to-end CNN$\rightarrow$LSTM encoder-decoder framework. & One vector for the whole image loses detail; word-level XE causes exposure bias. \\
+Show, Attend and Tell~\cite{xu2015show} & First visual attention for captioning: time-varying, finer-grained visual input. & Fixed grid geometry, unaware of object locations (purely top-down). \\
+SCST~\cite{rennie2017scst} & Practical sentence-level optimization of CIDEr; became the dominant training strategy. & Optimizing CIDEr reduces lexical diversity; still requires XE pre-training. \\
+Up-Down~\cite{anderson2018updown} & Object-level bottom-up features; de-facto standard visual input for years. & Depends on a separately trained detector; regions are attended independently. \\
+GCN-LSTM~\cite{yao2018gcnlstm} & First explicit modeling of semantic and spatial object relations with graphs. & Hand-designed graph limits interactions to adjacent nodes. \\
+SGAE~\cite{yang2019sgae} & Transfers language-derived semantic priors into image encoding via scene graphs. & Many parameters (125.7M); relies on scene-graph quality. \\
+$\mathcal{M}^2$ Transformer~\cite{cornia2020m2} & Multi-level relations via memory-augmented self-attention and meshed decoding; strong results with few parameters and many novel captions. & No large-scale pre-training; limited generalization (CIDEr drops to 47.4 when trained on COCO and tested on Flickr30K). \\
+VinVL~\cite{zhang2021vinvl} & Shows that better visual features plus pre-training improve accuracy and generalization to unusual concepts. & Very large (369.6M parameters); still detector-dependent. \\
+SimVLM~\cite{wang2022simvlm} & Detector-free generative pre-training on noisy web data; state-of-the-art without RL. & Massive model and private pre-training data hinder reproducibility. \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The comparison highlights three trends. First, \textbf{progress has been driven mainly by richer visual encoding}: moving from a global vector to grids, regions, and relational encodings consistently increases accuracy, with average BLEU-4 growing from 25.1 (global features) to 35.3 (attention), 40.0 (self-attention), and 42.6 (pre-training)~\cite{stefanini2023showtotell}. Second, \textbf{training strategy matters as much as architecture}: SCST-style reinforcement learning and, later, large-scale pre-training each brought gains comparable to a change of encoder. Third, \textbf{larger models are not necessarily better}: $\mathcal{M}^2$ outperforms SGAE with less than a third of its parameters, and the survey's analysis of CIDEr versus model size confirms that complexity alone does not explain performance~\cite{stefanini2023showtotell}. At the same time, the analysis exposes shared weaknesses: all surveyed models produce short, COCO-style captions with similar structure, struggle to count objects, and describe unusual concepts with more frequent ones (e.g., a ferret described as a cat), with VinVL being the least affected~\cite{stefanini2023showtotell}.
+
+\subsection{Discussion: What Has Been Done and What We Aim to Do}
+\label{sec:related-gap}
+
+\paragraph{What has been done.}
+Between 2015 and 2022, image captioning matured from CNN-LSTM pipelines into fully attentive, pre-trained models that exceed 140 CIDEr on COCO. Three characteristics are shared by virtually all of these works. (1)~Captions are generated \emph{autoregressively}; non-autoregressive alternatives remain a niche that requires distillation and post-processing to approach autoregressive quality. (2)~Models are trained and evaluated on \emph{short, COCO-style captions} with n-gram metrics such as BLEU and CIDEr, and reinforcement learning directly optimizes these metrics. (3)~The open problems identified by~\cite{stefanini2023showtotell} concern the cost and reproducibility of large-scale pre-training, the unresolved choice between early-fusion and encoder-decoder designs, generalization to long-tail concepts and diverse caption styles, and the need for reliable, reference-free evaluation metrics.
+
+\paragraph{What has changed since.}
+The landscape reviewed above stops before three developments that define current Image2Text research. Vision-language models such as \textbf{BLIP-2}~\cite{li2023blip2} connect a frozen image encoder to a frozen large language model through a lightweight querying module. Multimodal large language models such as \textbf{LLaVA}~\cite{liu2023llava,liu2024llava15} use visual instruction tuning to follow prompts and generate long, detailed descriptions. Finally, \textbf{diffusion models} have been adapted to text generation as a non-autoregressive alternative, first as task-specific captioners~\cite{chen2023bitdiffusion,luo2023scdnet,wang2024ladic} and more recently as diffusion-based multimodal large language models~\cite{you2026lladav}. The longer captions produced by multimodal LLMs also call into question the evaluation practices summarized above, since metrics such as CIDEr were designed for short reference captions~\cite{sarto2025evaluation}.
+
+\paragraph{What we aim to do.}
+These gaps define the scope of this survey. Building on the pipeline-oriented comparison of this section, we aim to:
+\begin{itemize}
+    \item extend the analysis to the three modern paradigms (diffusion-based captioners, VLMs such as BLIP-2, and MLLMs such as LLaVA), using the same pipeline stages (visual encoding, cross-modal connection, caption generation) as comparison axes;
+    \item contrast autoregressive decoding with parallel iterative denoising, revisiting the non-autoregressive line of work in light of recent diffusion models;
+    \item examine how evaluation behaves when captions become longer and more detailed, complementing n-gram metrics with reference-free and hallucination-oriented measures; and
+    \item select one representative method for detailed presentation in Section~3 and experimental illustration in Section~4.
+\end{itemize}
+
+
+\section{Methodologies}
+% Chọn lấy một giải pháp tiên tiến để trình bày.
+
+% Theo trình tự sơ đồ chung của hệ thống, mỗi pp theo: 
+% nguyên lý -> phương pháp ->  giải thuật ->  minh họa.
+
+ 
+\section{Experiments}
+% Tận dụng source code có sẵn và tự viết để minh họa giải pháp ở chương 3.
+
+% Xác định mục đích thử nghiệm, kết quả thử nghiệm, bàn luận về kết quả đạt được.
+
+
+\section{Conclusion}
+% Kết luận và hướng phát triển. 
+
+
+
+
+
+
+
+
+
+
+
+
+
+%% The acknowledgments
+% \begin{acks}
+% Acknowledgements go here. Delete enclosing begin/end markers if there are no acknowledgements.
+% \end{acks}
+
+%%
+%% The next two lines define the bibliography style to be used, and
+%% the bibliography file.
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references.bib}
+
+%%
+\end{document}
+\endinput
+%%
+%% End of file `main.tex'.
