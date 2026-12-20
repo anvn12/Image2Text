@@ -2,7 +2,7 @@
 %%% Do NOT edit. File created by BibTeX with style
 %%% ACM-Reference-Format-Journals [18-Jan-2012].
 
-\begin{thebibliography}{65}
+\begin{thebibliography}{61}
 
 %%% ====================================================================
 %%% NOTE TO THE USER: you can override these defaults by providing
@@ -276,28 +276,16 @@
 \newblock
 
 
-\bibitem[Hu et~al\mbox{.}(2022b)]%
+\bibitem[Hu et~al\mbox{.}(2022)]%
         {hu2022lora}
 \bibfield{author}{\bibinfo{person}{Edward~J. Hu}, \bibinfo{person}{Yelong
   Shen}, \bibinfo{person}{Phillip Wallis}, \bibinfo{person}{Zeyuan Allen-Zhu},
   \bibinfo{person}{Yuanzhi Li}, \bibinfo{person}{Shean Wang},
   \bibinfo{person}{Lu Wang}, {and} \bibinfo{person}{Weizhu Chen}.}
-  \bibinfo{year}{2022}\natexlab{b}.
+  \bibinfo{year}{2022}\natexlab{}.
 \newblock \showarticletitle{{LoRA}: Low-Rank Adaptation of Large Language
   Models}. In \bibinfo{booktitle}{\emph{International Conference on Learning
   Representations (ICLR)}}.
-\newblock
-
-
-\bibitem[Hu et~al\mbox{.}(2022a)]%
-        {hu2022lemon}
-\bibfield{author}{\bibinfo{person}{Xiaowei Hu}, \bibinfo{person}{Zhe Gan},
-  \bibinfo{person}{Jianfeng Wang}, \bibinfo{person}{Zhengyuan Yang},
-  \bibinfo{person}{Zicheng Liu}, \bibinfo{person}{Yumao Lu}, {and}
-  \bibinfo{person}{Lijuan Wang}.} \bibinfo{year}{2022}\natexlab{a}.
-\newblock \showarticletitle{Scaling Up Vision-Language Pre-training for Image
-  Captioning}. In \bibinfo{booktitle}{\emph{Proceedings of the IEEE/CVF
-  Conference on Computer Vision and Pattern Recognition (CVPR)}}.
 \newblock
 
 
@@ -450,17 +438,6 @@
 \newblock
 
 
-\bibitem[Lu et~al\mbox{.}(2018)]%
-        {lu2018nbt}
-\bibfield{author}{\bibinfo{person}{Jiasen Lu}, \bibinfo{person}{Jianwei Yang},
-  \bibinfo{person}{Dhruv Batra}, {and} \bibinfo{person}{Devi Parikh}.}
-  \bibinfo{year}{2018}\natexlab{}.
-\newblock \showarticletitle{Neural Baby Talk}. In
-  \bibinfo{booktitle}{\emph{Proceedings of the IEEE Conference on Computer
-  Vision and Pattern Recognition (CVPR)}}.
-\newblock
-
-
 \bibitem[Luo et~al\mbox{.}(2023)]%
         {luo2023scdnet}
 \bibfield{author}{\bibinfo{person}{Jianjie Luo}, \bibinfo{person}{Yehao Li},
@@ -470,19 +447,6 @@
 \newblock \showarticletitle{Semantic-Conditional Diffusion Networks for Image
   Captioning}. In \bibinfo{booktitle}{\emph{Proceedings of the IEEE/CVF
   Conference on Computer Vision and Pattern Recognition (CVPR)}}.
-\newblock
-
-
-\bibitem[Luo et~al\mbox{.}(2021)]%
-        {luo2021dlct}
-\bibfield{author}{\bibinfo{person}{Yunpeng Luo}, \bibinfo{person}{Jiayi Ji},
-  \bibinfo{person}{Xiaoshuai Sun}, \bibinfo{person}{Liujuan Cao},
-  \bibinfo{person}{Yongjian Wu}, \bibinfo{person}{Feiyue Huang},
-  \bibinfo{person}{Chia-Wen Lin}, {and} \bibinfo{person}{Rongrong Ji}.}
-  \bibinfo{year}{2021}\natexlab{}.
-\newblock \showarticletitle{Dual-Level Collaborative Transformer for Image
-  Captioning}. In \bibinfo{booktitle}{\emph{Proceedings of the AAAI Conference
-  on Artificial Intelligence}}.
 \newblock
 
 
@@ -856,18 +820,6 @@
 \newblock \showarticletitle{{RSTNet}: Captioning with Adaptive Attention on
   Visual and Non-Visual Words}. In \bibinfo{booktitle}{\emph{Proceedings of the
   IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}}.
-\newblock
-
-
-\bibitem[Zhou et~al\mbox{.}(2020)]%
-        {zhou2020unifiedvlp}
-\bibfield{author}{\bibinfo{person}{Luowei Zhou}, \bibinfo{person}{Hamid
-  Palangi}, \bibinfo{person}{Lei Zhang}, \bibinfo{person}{Houdong Hu},
-  \bibinfo{person}{Jason~J. Corso}, {and} \bibinfo{person}{Jianfeng Gao}.}
-  \bibinfo{year}{2020}\natexlab{}.
-\newblock \showarticletitle{Unified Vision-Language Pre-Training for Image
-  Captioning and {VQA}}. In \bibinfo{booktitle}{\emph{Proceedings of the AAAI
-  Conference on Artificial Intelligence}}.
 \newblock
 
 

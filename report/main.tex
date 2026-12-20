@@ -221,7 +221,7 @@ Các công trình liên quan được tuyển chọn dựa trên ba tiêu chí n
     \item Có số liệu đánh giá đối chứng trên tập kiểm thử \emph{COCO Karpathy}~\cite{karpathy2015deep} (hoặc chuẩn đánh giá mở rộng trên cùng tập ảnh COCO).
 \end{enumerate}
 
-Dựa trên các tiêu chí trên, chúng tôi tổng hợp năm giai đoạn phát triển (Bảng~\ref{tab:overview}), trong đó chọn lọc \textbf{9 công trình đại diện giai đoạn 2015--2022} (in đậm) cùng \textbf{3 hướng tiếp cận SOTA hiện đại} (BLIP-2, LLaVA-1.5 và Diffusion Captioning) để đối chiếu đồng nhất theo ba công đoạn của hệ thống.
+Dựa trên các tiêu chí trên, chúng tôi tổng hợp năm giai đoạn phát triển, chọn lọc \textbf{11 đại diện tiêu biểu} (8 đại diện giai đoạn 2015--2022 và 3 hướng SOTA hiện đại: BLIP-2, LLaVA-1.5 và Diffusion Captioning) để đối chiếu đồng bộ qua 7 trục tiêu chí trong Bảng~\ref{tab:pipeline} và Bảng~\ref{tab:contrib}.
 
 \subsection{Quá trình phát triển của các giải pháp}
 \label{sec:related-evolution}
@@ -255,85 +255,62 @@ Giai đoạn 4 bộc lộ hai nút thắt lớn: (i) chi phí huấn luyện to�
 \subsection{So sánh các công trình theo Framework 3 công đoạn}
 \label{sec:related-comparison}
 
-Bảng~\ref{tab:overview} tóm lược các công trình tiêu biểu qua 5 giai đoạn; Bảng~\ref{tab:pipeline} đặt \textbf{cả 9 đại diện giai đoạn 2015--2022 lẫn 3 đại diện SOTA hiện đại} lên cùng ba cột tiêu chí tương ứng với 3 công đoạn ở Mục~\ref{sec:intro-problem}; và Bảng~\ref{tab:contrib} đối chiếu đóng góp với khuyết điểm tồn đọng theo hai trục \textbf{độ chính xác} và \textbf{độ phức tạp tính toán}.
+Để đảm bảo so sánh nhất quán không trùng lặp trên khổ hai cột, 11 đại diện tiêu biểu qua 5 giai đoạn được đối chiếu đồng bộ qua hai bảng ghép cặp bao phủ trọn vẹn 7 trục tiêu chí: Bảng~\ref{tab:pipeline} phân tích \textbf{Giai đoạn, Tên công trình, Nguyên lý cốt lõi và 3 công đoạn} của Framework tổng quát (Mục~\ref{sec:intro-problem}); Bảng~\ref{tab:contrib} đối chiếu trực tiếp \textbf{Hiệu suất (Tập dữ liệu / Độ đo / Kết quả \& Quy mô tham số), Đóng góp chính và Hạn chế chưa giải quyết -- Hướng phát triển}.
 
 \begin{table*}[t]
 \centering
-\caption{Tổng quan các công trình sinh chú thích ảnh tiêu biểu qua 5 giai đoạn (công trình đại diện in đậm; điểm trên hàng gộp tương ứng với công trình in đậm hoặc đứng đầu). Mã hóa (Enc.): G = CNN toàn cục, Grid = lưới CNN, Reg. = vùng detector, Patch = mảnh ViT, +Gr = đồ thị, +SA = tự chú ý. Huấn luyện: XE = Cross-Entropy, RL = học tăng cường, MLM = ngôn ngữ có mặt nạ, VLP = tiền huấn luyện thị giác--ngôn ngữ, VIT = tinh chỉnh chỉ dẫn thị giác, Diff = khuếch tán. Điểm COCO Karpathy test (B-4 = BLEU-4, M = METEOR, C = CIDEr) tổng hợp từ~\cite{stefanini2023showtotell,li2023blip2,wang2024ladic,sarto2025evaluation}; ``--'' = không báo cáo.}
-\label{tab:overview}
-\footnotesize
-\begin{tabular}{@{}lllllrrr@{}}
-\toprule
-GĐ & Công trình & Mã hóa (Enc.) & Bộ giải mã (LM) & Huấn luyện & B-4 & M & C \\
-\midrule
-1 & \textbf{Show and Tell}~\cite{vinyals2015show} & G (GoogleNet) & LSTM & XE & 24,6 & -- & -- \\
-  & Karpathy \& Fei-Fei~\cite{karpathy2015deep}; m-RNN~\cite{mao2015mrnn}; LRCN~\cite{donahue2015lrcn} & G (AlexNet/VGG) & RNN / 2-LSTM & XE & 23,0 & 19,5 & 66,0 \\
-\midrule
-2 & \textbf{Show, Attend and Tell}~\cite{xu2015show} & Grid (VGG) & LSTM & XE & 24,3 & 23,9 & -- \\
-  & Adaptive Attention~\cite{lu2017knowing}; MIXER~\cite{ranzato2016mixer} & Grid / G & LSTM / RNN & XE / XE+RL & 33,2 & 26,6 & 108,5 \\
-  & \textbf{SCST (Att2in)}~\cite{rennie2017scst} & Grid (ResNet) & LSTM & XE+RL & 33,3 & 26,3 & 111,4 \\
-  & \textbf{Up-Down}~\cite{anderson2018updown}; Neural Baby Talk~\cite{lu2018nbt} & Reg. (Faster R-CNN) & 2-layer LSTM & XE+RL & 36,3 & 27,7 & 120,1 \\
-\midrule
-3 & \textbf{GCN-LSTM}~\cite{yao2018gcnlstm}; \textbf{SGAE}~\cite{yang2019sgae} & Reg.+Gr & 2-layer LSTM & XE+RL & 39,0 & 28,4 & 129,1 \\
-  & ORT~\cite{herdade2019ort}; AoANet~\cite{huang2019aoanet}; X-Transformer~\cite{pan2020xlinear} & Reg.+SA & Transformer/LSTM & XE+RL & 39,7 & 29,5 & 132,8 \\
-  & \textbf{$\mathcal{M}^2$ Transformer}~\cite{cornia2020m2} & Reg.+SA & Transformer & XE+RL & 39,1 & 29,2 & 131,2 \\
-  & DLCT~\cite{luo2021dlct}; RSTNet~\cite{zhang2021rstnet}; CPTR~\cite{liu2021cptr} & Grid/Patch+SA & Transformer & XE+RL & 40,1 & 29,8 & 135,6 \\
-  & Non-Autoregressive (NAR)~\cite{fei2019fast,guo2020nonautoregressive} & Reg. & NAR Transformer & XE+RL & -- & -- & -- \\
-\midrule
-4 & Unified VLP~\cite{zhou2020unifiedvlp}; Oscar~\cite{li2020oscar} & Reg.+SA & BERT-like & MLM+RL+VLP & 41,7 & 30,6 & 140,0 \\
-  & \textbf{VinVL}~\cite{zhang2021vinvl}; LEMON~\cite{hu2022lemon} & Reg.+SA & BERT-like & MLM+RL+VLP & 41,0 & 31,1 & 140,9 \\
-  & \textbf{SimVLM}~\cite{wang2022simvlm}; BLIP~\cite{li2022blip} & Patch+SA (ViT) & Transformer & XE+VLP & 40,6 & \textbf{33,7} & 143,3 \\
-\midrule
-5 & \textbf{BLIP-2} (ViT-g + FlanT5-XL)~\cite{li2023blip2,sarto2025evaluation} & Patch (Frozen ViT) & Frozen LLM & VLP+XE & \textbf{43,8} & 31,7 & \textbf{146,0} \\
-  & \textbf{LLaVA-1.5} (Vicuna-7B, ngắn / dài)~\cite{liu2024llava15,sarto2025evaluation} & Patch (Frozen CLIP) & Instruction LLM & VLP+VIT (XE) & 8,1 / 8,3 & 28,0 / 23,0 & 69,6 / 0,3$^*$ \\
-  & \textbf{Diffusion} (\textbf{LaDiC}~\cite{wang2024ladic}; SCD-Net~\cite{luo2023scdnet}) & Patch / Reg. & Diffusion Transformer & Diff (NAR) & 38,2 & -- & 126,2 \\
-\bottomrule
-\multicolumn{8}{@{}p{17.2cm}@{}}{\scriptsize $^*$Lưu ý: Điểm CIDEr thấp của LLaVA-1.5 phản ánh độ lệch độ dài câu sinh chi tiết (14,5--49,5 từ) so với câu tham chiếu ngắn COCO ($\sim$10 từ), trong khi độ đo ngữ nghĩa ảnh--văn bản CLIP-S đạt 0,813 vượt BLIP-2 (0,782)~\cite{sarto2025evaluation} (phân tích chi tiết tại Chương~\ref{sec:exp}). Bản BLIP-2 OPT-2.7B báo cáo gốc đạt B-4 = 43,7 và CIDEr = 145,8~\cite{li2023blip2}.}
-\end{tabular}
-\end{table*}
-
-\begin{table*}[t]
-\centering
-\caption{Đối chiếu các giải pháp tiêu biểu trên cùng hệ trục 3 công đoạn của Framework tổng quát (Mục~\ref{sec:intro-problem}). Cột cuối tổng hợp hiệu năng COCO (B-4 / CIDEr / CLIP-S) và quy mô tham số (tổng hoặc tham số huấn luyện) từ~\cite{stefanini2023showtotell,li2023blip2,liu2024llava15,wang2024ladic,sarto2025evaluation}.}
+\caption{So sánh kiến trúc và nguyên lý của 11 công trình đại diện qua 5 giai đoạn theo đúng 3 công đoạn của Framework tổng quát (Mục~\ref{sec:intro-problem}). Ký hiệu: XE = Cross-Entropy, RL = học tăng cường, MLM = ngôn ngữ có mặt nạ, VLP = tiền huấn luyện thị giác--ngôn ngữ, VIT = tinh chỉnh theo chỉ dẫn thị giác.}
 \label{tab:pipeline}
 \footnotesize
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.35cm}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{3.55cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{3.35cm}@{}}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}c>{\raggedright\arraybackslash}p{2.25cm}>{\raggedright\arraybackslash}p{3.55cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{3.45cm}@{}}
 \toprule
-Công trình & Công đoạn 1: Mã hóa thị giác ($f_{\phi_v}$) & Công đoạn 2: Liên kết đa phương thức ($g_{\phi_b}$) & Công đoạn 3: Giải mã \& Huấn luyện ($h_{\phi_l}$) & Hiệu năng (B-4 / C / CLIP-S) \& Quy mô \\
+GĐ & Tên công trình & Nguyên lý cốt lõi & CĐ 1: Mã hóa ($f_{\phi_v}$) & CĐ 2: Liên kết ($g_{\phi_b}$) & CĐ 3: Giải mã \& Học ($h_{\phi_l}$) \\
 \midrule
-Show and Tell~\cite{vinyals2015show} & 1 vector toàn cục GoogleNet ($N_v=1$) & Không chú ý; vector ảnh khởi tạo trạng thái ẩn LSTM duy nhất 1 lần & LSTM 1 tầng tự hồi quy; học XE; Beam Search & 31,4 / 97,2 / 0,715 \newline (13,6M tham số) \\
-Show, Attend and Tell~\cite{xu2015show} & Lưới không gian tầng tích chập cuối VGG & Chú ý cộng theo trạng thái ẩn LSTM tạo ngữ cảnh động từng từ & LSTM 1 tầng + MLP; học XE & 33,4 / 104,6 / 0,710 \newline (18,1M tham số) \\
-SCST~\cite{rennie2017scst} & Toàn cục ResNet-101 hoặc lưới không gian & Chú ý cộng (Att2in) & LSTM tự hồi quy; XE sau đó RL tối ưu phần thưởng CIDEr & 35,3 / 117,4 / 0,712 \newline (14,5M tham số) \\
-Up-Down~\cite{anderson2018updown} & Vùng đối tượng Faster R-CNN (Visual Genome) & Chú ý cộng trên tập vùng; LSTM tầng 1 đóng vai trò chú ý & LSTM 2 tầng tự hồi quy; XE + RL (SCST) & 36,7 / 122,7 / 0,740 \newline (52,1M tham số) \\
-GCN-LSTM~\cite{yao2018gcnlstm} / SGAE~\cite{yang2019sgae} & Vùng detector (+ đồ thị cảnh ngôn ngữ) & Mạng tích chập đồ thị (GCN) trên đồ thị ngữ nghĩa \& hình học & LSTM 2 tầng có chú ý; XE + RL & 39,0 / 129,1 / 0,734 \newline (125,7M -- SGAE) \\
-$\mathcal{M}^2$ Transformer~\cite{cornia2020m2} & Vùng detector + tự chú ý kèm khe bộ nhớ & Chú ý chéo dạng lưới (\emph{meshed}) kết nối mọi tầng mã hóa có cổng lọc & Bộ giải mã Transformer tự hồi quy; XE + RL & 39,1 / 131,2 / 0,757 \newline (38,4M tham số) \\
-VinVL~\cite{zhang2021vinvl} & Vùng từ bộ phát hiện quy mô lớn hơn & Hòa trộn sớm (\emph{early fusion}) token từ, nhãn vật thể và đặc trưng vùng & Transformer kiểu BERT dùng chung; VLP (MLM) + RL & 41,0 / 140,9 / 0,784 \newline (369,6M tham số) \\
-SimVLM~\cite{wang2022simvlm} & Mảnh ảnh ViT huấn luyện từ đầu trên dữ liệu web & Chú ý hai chiều trong tiền tố ảnh--chữ, một chiều cho phần hậu tố & Encoder--Decoder Transformer; VLP PrefixLM (XE, không RL) & 40,6 / 143,3 / -- \newline ($\sim$1,4B tham số) \\
+1 & Show and Tell~\cite{vinyals2015show} & Dịch máy ảnh $\rightarrow$ câu bằng 1 vector toàn cục khởi tạo LSTM. & 1 vector toàn cục GoogleNet ($N_v=1$). & Không chú ý; nạp vector ảnh 1 lần vào trạng thái đầu LSTM. & LSTM 1 tầng tự hồi quy; học XE mức từ; Beam Search. \\
 \midrule
-\textbf{BLIP-2}~\cite{li2023blip2} & \textbf{Frozen ViT-g/14} ($N_v=257$ mảnh ảnh) & \textbf{Q-Former + FC} nén xuống $M=32$ truy vấn học được & \textbf{Frozen LLM} (OPT / FlanT5) tự hồi quy; VLP 2 giai đoạn + FT XE & \textbf{43,8 / 146,0} / 0,782 \newline (188M S1; 1,1B FT / 4,1B tổng) \\
-\textbf{LLaVA-1.5}~\cite{liu2024llava15} & \textbf{Frozen CLIP ViT-L/14} ($N_v=576$ ở $336^2$) & \textbf{MLP 2 tầng} chiếu trực tiếp $M=576$ mảnh ảnh sang không gian LLM & \textbf{Instruction LLM} (Vicuna-7B) tự hồi quy; căn chỉnh $W$ + VIT (XE) & 8,3 / 0,3 / \textbf{0,813} \newline (chi tiết 49,5 từ; 7B tổng) \\
-\textbf{Diffusion} (LaDiC~\cite{wang2024ladic}) & Mảnh ảnh ViT (BLIP/CLIP đóng băng) & Chú ý chéo nối đặc trưng ảnh vào mạng khử nhiễu văn bản & \textbf{Diffusion Transformer phi tự hồi quy}; khử nhiễu song song $K$ bước & 38,2 / 126,2 / -- \newline (giải mã song song) \\
+2 & Show, Attend and Tell~\cite{xu2015show} & Chú ý thị giác động: chọn trọng số lưới ảnh khác nhau tại mỗi từ. & Lưới không gian tầng tích chập cuối VGG. & Chú ý cộng điều khiển bởi trạng thái ẩn LSTM trước đó. & LSTM 1 tầng + MLP tự hồi quy; học XE mức từ. \\
+2 & SCST~\cite{rennie2017scst} & Tối ưu trực tiếp độ đo mức câu (CIDEr) bằng RL tự chuẩn hóa. & Toàn cục ResNet-101 hoặc lưới không gian. & Chú ý cộng (Att2in) trên lưới đặc trưng. & LSTM tự hồi quy; học XE sau đó tinh chỉnh RL (greedy baseline). \\
+2 & Up-Down~\cite{anderson2018updown} & Kết hợp đề xuất vùng vật thể (\emph{bottom-up}) với chú ý ngôn ngữ (\emph{top-down}). & Tập vùng đối tượng Faster R-CNN (Visual Genome). & Chú ý cộng trên các vùng vật thể qua LSTM tầng 1. & LSTM 2 tầng (chú ý + ngôn ngữ) tự hồi quy; học XE + RL. \\
+\midrule
+3 & GCN-LSTM~\cite{yao2018gcnlstm} / SGAE~\cite{yang2019sgae} & Mô hình hóa tường minh quan hệ ngữ nghĩa--hình học bằng đồ thị. & Vùng detector (+ đồ thị cảnh ngôn ngữ). & Mạng tích chập đồ thị (GCN) tinh chỉnh đặc trưng vùng. & LSTM 2 tầng có chú ý tự hồi quy; học XE + RL. \\
+3 & $\mathcal{M}^2$ Transformer~\cite{cornia2020m2} & Tự chú ý toàn phần có bộ nhớ và giải mã kết nối lưới mọi tầng. & Vùng detector + tự chú ý kèm khe bộ nhớ học được. & Chú ý chéo dạng lưới (\emph{meshed}) có cổng lọc qua mọi tầng. & Bộ giải mã Transformer tự hồi quy; học XE + RL. \\
+\midrule
+4 & VinVL~\cite{zhang2021vinvl} & Tiền huấn luyện VLP quy mô lớn kết hợp bộ phát hiện vùng mạnh. & Vùng đối tượng từ detector quy mô lớn + nhãn thẻ. & Hòa trộn sớm (\emph{early fusion}) từ, thẻ vật thể và vùng trong BERT. & Transformer dùng chung; tiền huấn luyện VLP (MLM) + FT RL. \\
+4 & SimVLM~\cite{wang2022simvlm} & Loại bỏ detector; tiền huấn luyện yếu trên ảnh web bằng PrefixLM. & Mảnh ảnh ViT huấn luyện từ đầu trên dữ liệu web lớn. & Chú ý hai chiều trong tiền tố ảnh--chữ, một chiều ở hậu tố. & Encoder--Decoder Transformer; VLP PrefixLM (chỉ XE, không RL). \\
+\midrule
+5 & \textbf{BLIP-2}~\cite{li2023blip2} & Đóng băng cả ViT lẫn LLM; dùng cầu nối nén Q-Former làm nút cổ chai. & \textbf{Frozen ViT-g/14} ($N_v=257$ / $677$ mảnh ảnh). & \textbf{Q-Former + FC} nén xuống cố định $M=32$ truy vấn học được. & \textbf{Frozen LLM} (OPT / FlanT5) tự hồi quy; VLP 2 bước + FT XE. \\
+5 & \textbf{LLaVA-1.5}~\cite{liu2024llava15} & Tinh chỉnh theo chỉ dẫn thị giác (VIT) sinh mô tả điều khiển bởi \emph{prompt}. & \textbf{Frozen CLIP ViT-L/14} ($N_v=576$ ở $336^2$). & \textbf{MLP 2 tầng} chiếu trực tiếp toàn bộ $M=576$ mảnh sang LLM. & \textbf{Instruction LLM} (Vicuna-7B/13B) tự hồi quy; căn chỉnh $W$ + VIT (XE). \\
+5 & \textbf{Diffusion} (LaDiC~\cite{wang2024ladic}) & Chuyển sinh câu tuần tự thành khử nhiễu song song trong không gian ẩn. & Mảnh ảnh ViT (BLIP/CLIP đóng băng). & Chú ý chéo nối đặc trưng ảnh vào mạng khử nhiễu văn bản. & \textbf{Diffusion Transformer phi tự hồi quy}; khử nhiễu song song $K$ bước. \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
 \begin{table*}[t]
 \centering
-\caption{Đóng góp chính và khuyết điểm còn tồn đọng của các nhóm giải pháp, phân loại rõ theo hai trục \emph{Độ chính xác / Chất lượng} và \emph{Độ phức tạp tính toán}.}
+\caption{So sánh hiệu suất (Tập dữ liệu / Độ đo / Kết quả \& Quy mô tham số), Đóng góp chính và Hạn chế chưa giải quyết -- Hướng phát triển của 11 công trình đại diện (đồng bộ hàng theo Bảng~\ref{tab:pipeline}). Số liệu tổng hợp từ~\cite{stefanini2023showtotell,li2023blip2,liu2023llava,wang2024ladic,sarto2025evaluation}; B-4 = BLEU-4, C = CIDEr.}
 \label{tab:contrib}
 \footnotesize
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{5.4cm}>{\raggedright\arraybackslash}p{8.5cm}@{}}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}c>{\raggedright\arraybackslash}p{2.15cm}>{\raggedright\arraybackslash}p{4.35cm}>{\raggedright\arraybackslash}p{4.25cm}>{\raggedright\arraybackslash}p{5.15cm}@{}}
 \toprule
-Nhóm / Công trình & Đóng góp chính & Khuyết điểm còn tồn đọng (Độ chính xác vs. Độ phức tạp) \\
+GĐ & Tên công trình & Hiệu suất (Data / Metrics / Kết quả \& Quy mô) & Đóng góp chính & Hạn chế chưa giải quyết \& Hướng phát triển \\
 \midrule
-CNN--RNN toàn cục (Show and Tell~\cite{vinyals2015show}) & Định hình khung Encoder--Decoder đầu-cuối cho sinh chú thích ảnh. & \textbf{Chính xác:} Mất chi tiết không gian; gặp \emph{exposure bias}. \textbf{Phức tạp:} Gọn nhẹ (13,6M) nhưng tuần tự khó song song hóa. \\
-Chú ý lưới/vùng + RL (Up-Down~\cite{anderson2018updown}, SCST~\cite{rennie2017scst}) & Đặc trưng cấp đối tượng và tối ưu trực tiếp CIDEr ở mức câu. & \textbf{Chính xác:} Vùng độc lập thiếu quan hệ; tối ưu CIDEr làm nghèo từ vựng. \textbf{Phức tạp:} Nặng thêm chi phí suy luận của Faster R-CNN tách rời. \\
-Đồ thị \& Tự chú ý (GCN-LSTM~\cite{yao2018gcnlstm}, $\mathcal{M}^2$~\cite{cornia2020m2}) & Mô hình hóa quan hệ đối tượng đa tầng; $\mathcal{M}^2$ cân bằng tốt giữa hiệu năng và kích thước. & \textbf{Chính xác:} Kém tổng quát hóa ngoài miền (CIDEr $\mathcal{M}^2$ giảm còn 47,4 trên Flickr30K). \textbf{Phức tạp:} Nhóm đồ thị nhiều tham số (SGAE 125,7M) và vẫn cần detector. \\
-VLP tiền huấn luyện toàn phần (VinVL~\cite{zhang2021vinvl}, SimVLM~\cite{wang2022simvlm}) & Dữ liệu cặp ảnh--chữ quy mô lớn nâng mạnh độ chính xác và mô tả khái niệm hiếm. & \textbf{Chính xác:} Chỉ sinh câu ngắn khuôn mẫu COCO ($\sim$10 từ), không nghe lệnh người dùng. \textbf{Phức tạp:} Chi phí tiền huấn luyện end-to-end cực đắt đỏ ($\sim$0,37B--1,4B tham số cập nhật). \\
+1 & Show and Tell~\cite{vinyals2015show} & \textbf{Data:} COCO Karpathy. \textbf{B-4 / C / CLIP-S:} 31,4 / 97,2 / 0,715 (\textbf{13,6M}). & Thiết lập khung Encoder--Decoder học đầu-cuối cho Image Captioning. & Nén toàn ảnh làm mất chi tiết không gian; gặp \emph{exposure bias} $\rightarrow$ \emph{Hướng PT:} bổ sung cơ chế chú ý không gian. \\
 \midrule
-VLM đóng băng (\textbf{BLIP-2}~\cite{li2023blip2}) & Đóng băng cả ViT lẫn LLM, dùng Q-Former nén 32 token vừa tiết kiệm tính toán vừa đạt đỉnh CIDEr/NoCaps. & \textbf{Chính xác:} Nén còn 32 token làm mờ chi tiết cực nhỏ; chưa tối ưu tuân thủ chỉ dẫn phức tạp/mô tả dài. \textbf{Phức tạp:} Rất hiệu quả (chỉ 188M tham số ở Stage 1; $M=32$ token vào LLM). \\
-MLLM theo chỉ dẫn (\textbf{LLaVA}~\cite{liu2023llava,liu2024llava15}) & Sinh chú thích linh hoạt từ ngắn đến mô tả chi tiết, suy luận ngữ cảnh theo câu lệnh \emph{prompt}. & \textbf{Chính xác:} Dễ phát sinh ảo giác chi tiết/tổ hợp thuộc tính; sụp đổ trên độ đo n-gram ngắn. \textbf{Phức tạp:} Đưa thẳng $M=256$--$576$ visual tokens vào LLM 7B/13B làm tăng mạnh chi phí chú ý $\mathcal{O}((M+L)^2)$ và VRAM. \\
-Diffusion Captioning (SCD-Net~\cite{luo2023scdnet}, LaDiC~\cite{wang2024ladic}) & Phá vỡ giới hạn sinh tuần tự bằng khử nhiễu song song toàn bộ câu chú thích. & \textbf{Chính xác:} Độ trôi chảy và CIDEr (126,2) vẫn tụt hậu so với VLM/MLLM tự hồi quy; khó điều khiển độ dài động. \textbf{Phức tạp:} Cần nhiều bước khử nhiễu lặp ($K$ bước) nếu không áp dụng chưng cất tăng tốc. \\
+2 & Show, Attend and Tell~\cite{xu2015show} & \textbf{Data:} COCO Karpathy. \textbf{B-4 / C / CLIP-S:} 33,4 / 104,6 / 0,710 (\textbf{18,1M}). & Đưa chú ý thị giác động theo từng bước sinh từ vào bài toán chú thích ảnh. & Lưới chia cố định không trùng ranh giới vật thể; vẫn học XE mức từ $\rightarrow$ \emph{Hướng PT:} đặc trưng vùng vật thể \& RL. \\
+2 & SCST~\cite{rennie2017scst} & \textbf{Data:} COCO Karpathy. \textbf{B-4 / C / CLIP-S:} 35,3 / 117,4 / 0,712 (\textbf{14,5M}). & Đề xuất huấn luyện mức câu bằng RL thực tế, trở thành chuẩn mực lâu dài. & Tối ưu CIDEr làm nghèo từ vựng (chỉ 376 từ ở bản FC) $\rightarrow$ \emph{Hướng PT:} nâng chất lượng đặc trưng đầu vào thay vì chỉ ép RL. \\
+2 & Up-Down~\cite{anderson2018updown} & \textbf{Data:} COCO Karpathy. \textbf{B-4 / C / CLIP-S:} 36,7 / 122,7 / 0,740 (\textbf{52,1M}). & Phổ cập đặc trưng vùng đối tượng (\emph{bottom-up}) làm chuẩn nhiều năm. & Lệ thuộc detector Faster R-CNN nặng; các vùng xử lý độc lập $\rightarrow$ \emph{Hướng PT:} mô hình hóa quan hệ giữa các đối tượng. \\
+\midrule
+3 & GCN-LSTM~\cite{yao2018gcnlstm} / SGAE~\cite{yang2019sgae} & \textbf{Data:} COCO Karpathy. \textbf{B-4 / C / CLIP-S:} 39,0 / 129,1 / 0,734 (\textbf{125,7M} -- SGAE). & Biểu diễn tường minh quan hệ vật thể và truyền tri thức đồ thị ngôn ngữ. & Đồ thị thủ công giới hạn ở nút lân cận; nhiều tham số $\rightarrow$ \emph{Hướng PT:} tự chú ý toàn phần bằng Transformer. \\
+3 & $\mathcal{M}^2$ Transformer~\cite{cornia2020m2} & \textbf{Data:} COCO (Flickr30K cross). \textbf{B-4 / C / CLIP-S:} 39,1 / 131,2 / 0,757 (\textbf{38,4M}); Flickr30K C: 47,4. & Cân bằng tối ưu hiệu năng--kích thước; tỷ lệ sinh câu mới cao (78,9\%). & Chưa tiền huấn luyện lớn nên tổng quát hóa ngoài miền kém $\rightarrow$ \emph{Hướng PT:} tiền huấn luyện quy mô lớn (VLP). \\
+\midrule
+4 & VinVL~\cite{zhang2021vinvl} & \textbf{Data:} COCO \& NoCaps-out. \textbf{B-4 / C / CLIP-S:} 41,0 / 140,9 / 0,784; NoCaps-out C: 88,3 (\textbf{369,6M}). & Chứng minh vai trò quyết định của đặc trưng thị giác mạnh kết hợp VLP. & Nặng chi phí detector và tiền huấn luyện toàn phần $\rightarrow$ \emph{Hướng PT:} loại bỏ detector sang mảnh ảnh ViT. \\
+4 & SimVLM~\cite{wang2022simvlm} & \textbf{Data:} COCO \& NoCaps-out. \textbf{B-4 / M / C:} 40,6 / \textbf{33,7} / 143,3; NoCaps-out C: 115,2 ($\sim$\textbf{1,4B}). & Đạt SOTA không cần detector và không cần RL chỉ bằng PrefixLM quy mô lớn. & Chi phí huấn luyện end-to-end khổng lồ, dữ liệu đóng; chỉ sinh câu ngắn $\rightarrow$ \emph{Hướng PT:} tái sử dụng ViT \& LLM đóng băng. \\
+\midrule
+5 & \textbf{BLIP-2}~\cite{li2023blip2} & \textbf{Data:} COCO \& NoCaps-out. \textbf{B-4 / C / CLIP-S:} \textbf{43,8 / 146,0} / 0,782; NoCaps-out C: \textbf{124,8} (188M S1; 1,1B FT / 4,1B). & Tận dụng ViT \& LLM đóng băng hiệu quả tham số; đỉnh cao chú thích ngắn \& vật thể mới. & Nén còn $M=32$ token làm mờ chi tiết nhỏ; kém linh hoạt theo chỉ dẫn phức tạp $\rightarrow$ \emph{Hướng PT:} tinh chỉnh chỉ dẫn (MLLM). \\
+5 & \textbf{LLaVA-1.5}~\cite{liu2024llava15} & \textbf{Data:} COCO \& LLaVA-Bench. \textbf{C / CLIP-S / BRIDGE:} 0,3 / \textbf{0,813 / 0,898} (49,5 từ); In-the-Wild: \textbf{67,3\%} (7B/13B, $M=576$). & Điều khiển độ dài, mô tả chi tiết \& suy luận ngữ cảnh linh hoạt qua \emph{prompt}. & Dễ ảo giác chi tiết; tốn $M=576$ visual tokens; lệch độ đo n-gram $\rightarrow$ \emph{Hướng PT:} nén token, chống ảo giác \& độ đo mới. \\
+5 & \textbf{Diffusion} (LaDiC~\cite{wang2024ladic}) & \textbf{Data:} COCO Karpathy. \textbf{B-4 / C:} 38,2 / 126,2 (giải mã song song $K$ bước). & Phá bỏ độ trễ tuần tự $\mathcal{O}(T)$ bằng giải mã khử nhiễu song song toàn câu. & Chất lượng câu dài \& CIDEr còn sau VLM/MLLM tự hồi quy; cần nhiều bước lặp $\rightarrow$ \emph{Hướng PT:} Diffusion MLLM (LLaDA-V~\cite{you2026lladav}). \\
 \bottomrule
 \end{tabular}
 \end{table*}

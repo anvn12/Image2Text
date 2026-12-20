@@ -1,4 +1,8 @@
 an/
+*.aux
+*.bbl
+*.blg
+*.out
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
