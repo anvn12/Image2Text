@@ -1,14 +1,3 @@
-@periodical{bush:1945:awmt,
-    title = {As We May Think}, 
-    journal = {The Atlantic Monthly}, 
-    organization = {The Atlantic},
-    volume = {176}, 
-    number = {1}, 
-    pages = {101--108}, 
-    year = {1945}, 
-    url = {http://www.theatlantic.com/magazine/archive/1945/07/as-we-may-think/303881/}, 
-    lastaccessed = {August 7, 2023}
-}
 %% ===================== Chapter 2: Related Work =====================
 @article{stefanini2023showtotell,
   author  = {Stefanini, Matteo and Cornia, Marcella and Baraldi, Lorenzo and Cascianelli, Silvia and Fiameni, Giuseppe and Cucchiara, Rita},
@@ -175,17 +164,13 @@
   booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
   year      = {2022}
 }
+
+%% ===================== Foundations, Backbones & Datasets =====================
 @inproceedings{lin2014coco,
   author    = {Lin, Tsung-Yi and Maire, Michael and Belongie, Serge and Hays, James and Perona, Pietro and Ramanan, Deva and Doll{\'a}r, Piotr and Zitnick, C. Lawrence},
   title     = {Microsoft {COCO}: Common Objects in Context},
   booktitle = {Proceedings of the European Conference on Computer Vision (ECCV)},
   year      = {2014}
-}
-@inproceedings{vedantam2015cider,
-  author    = {Vedantam, Ramakrishna and Zitnick, C. Lawrence and Parikh, Devi},
-  title     = {{CIDEr}: Consensus-based Image Description Evaluation},
-  booktitle = {Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
-  year      = {2015}
 }
 @inproceedings{ren2015fasterrcnn,
   author    = {Ren, Shaoqing and He, Kaiming and Girshick, Ross and Sun, Jian},
@@ -208,17 +193,100 @@
   booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
   year      = {2017}
 }
+@inproceedings{devlin2019bert,
+  author    = {Devlin, Jacob and Chang, Ming-Wei and Lee, Kenton and Toutanova, Kristina},
+  title     = {{BERT}: Pre-training of Deep Bidirectional Transformers for Language Understanding},
+  booktitle = {Proceedings of the Conference of the North American Chapter of the Association for Computational Linguistics (NAACL)},
+  year      = {2019}
+}
 @inproceedings{radford2021clip,
   author    = {Radford, Alec and Kim, Jong Wook and Hallacy, Chris and Ramesh, Aditya and Goh, Gabriel and Agarwal, Sandhini and Sastry, Girish and Askell, Amanda and Mishkin, Pamela and Clark, Jack and Krueger, Gretchen and Sutskever, Ilya},
   title     = {Learning Transferable Visual Models From Natural Language Supervision},
   booktitle = {Proceedings of the International Conference on Machine Learning (ICML)},
   year      = {2021}
 }
+@inproceedings{sharma2018cc3m,
+  author    = {Sharma, Piyush and Ding, Nan and Goodman, Sebastian and Soricut, Radu},
+  title     = {Conceptual Captions: A Cleaned, Hypernymed, Image Alt-text Dataset For Automatic Image Captioning},
+  booktitle = {Proceedings of the Annual Meeting of the Association for Computational Linguistics (ACL)},
+  year      = {2018}
+}
+@inproceedings{schuhmann2021laion,
+  author    = {Schuhmann, Christoph and Vencu, Richard and Beaumont, Romain and Kaczmarczyk, Robert and Mullis, Clayton and Katta, Aarush and Coombes, Theo and Jitsev, Jenia and Komatsuzaki, Aran},
+  title     = {{LAION-400M}: Open Dataset of {CLIP}-Filtered 400 Million Image-Text Pairs},
+  booktitle = {NeurIPS Data-Centric AI Workshop},
+  year      = {2021}
+}
+@inproceedings{agrawal2019nocaps,
+  author    = {Agrawal, Harsh and Desai, Karan and Wang, Yufei and Chen, Xinlei and Jain, Rishabh and Johnson, Mark and Batra, Dhruv and Parikh, Devi and Lee, Stefan and Anderson, Peter},
+  title     = {{nocaps}: Novel Object Captioning at Scale},
+  booktitle = {Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)},
+  year      = {2019}
+}
+@inproceedings{sidorov2020textcaps,
+  author    = {Sidorov, Oleksii and Hu, Ronghang and Rohrbach, Marcus and Singh, Amanpreet},
+  title     = {{TextCaps}: A Dataset for Image Captioning with Reading Comprehension},
+  booktitle = {Proceedings of the European Conference on Computer Vision (ECCV)},
+  year      = {2020}
+}
+@inproceedings{shekhar2017foil,
+  author    = {Shekhar, Ravi and Pezzelle, Sandro and Klimovich, Yauhen and Herbelot, Aur{\'e}lie and Nabi, Moin and Sangineto, Enver and Bernardi, Raffaella},
+  title     = {{FOIL} it! Find One Mismatch between Image and Language Caption},
+  booktitle = {Proceedings of the Annual Meeting of the Association for Computational Linguistics (ACL)},
+  year      = {2017}
+}
+
+%% ===================== Modern VLMs, MLLMs, Diffusion & Adaptation =====================
+@inproceedings{li2022blip,
+  author    = {Li, Junnan and Li, Dongxu and Xiong, Caiming and Hoi, Steven},
+  title     = {{BLIP}: Bootstrapping Language-Image Pre-training for Unified Vision-Language Understanding and Generation},
+  booktitle = {Proceedings of the International Conference on Machine Learning (ICML)},
+  year      = {2022}
+}
+@inproceedings{alayrac2022flamingo,
+  author    = {Alayrac, Jean-Baptiste and Donahue, Jeff and Luc, Pauline and Miech, Antoine and Barr, Iain and Hasson, Yana and Lenc, Karel and Mensch, Arthur and Millican, Katherine and Reynolds, Malcolm and Ring, Roman and Rutherford, Eliza and Cabi, Serkan and Han, Tengda and Gong, Zhitao and Samangooei, Sina and Monteiro, Marianne and Menick, Jacob and Borgeaud, Sebastian and Brock, Andrew and Nematzadeh, Aida and Sharifzadeh, Sahand and Binkowski, Mikolaj and Barreira, Ricardo and Vinyals, Oriol and Zisserman, Andrew and Simonyan, Karen},
+  title     = {Flamingo: A Visual Language Model for Few-Shot Learning},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2022}
+}
 @inproceedings{li2023blip2,
   author    = {Li, Junnan and Li, Dongxu and Savarese, Silvio and Hoi, Steven},
   title     = {{BLIP-2}: Bootstrapping Language-Image Pre-training with Frozen Image Encoders and Large Language Models},
   booktitle = {Proceedings of the International Conference on Machine Learning (ICML)},
   year      = {2023}
+}
+@inproceedings{dai2023instructblip,
+  author    = {Dai, Wenliang and Li, Junnan and Li, Dongxu and Tiong, Anthony Meng Huat and Zhao, Junqi and Wang, Weisheng and Li, Boyang and Fung, Pascale and Hoi, Steven},
+  title     = {{InstructBLIP}: Towards General-purpose Vision-Language Models with Instruction Tuning},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2023}
+}
+@inproceedings{fang2023eva,
+  author    = {Fang, Yuxin and Wang, Wen and Xie, Binhui and Sun, Quan and Wu, Ledell and Wang, Xinggang and Huang, Tiejun and Wang, Xinlong and Cao, Yue},
+  title     = {{EVA}: Exploring the Limits of Masked Visual Representation Learning at Scale},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2023}
+}
+@article{zhang2022opt,
+  author  = {Zhang, Susan and Roller, Stephen and Goyal, Naman and Artetxe, Mikel and Chen, Moya and Chen, Shuohui and Dewan, Christopher and Diab, Mona and Li, Xian and Lin, Xi Victoria and Mihaylov, Todor and Ott, Myle and Shleifer, Sam and Shuster, Kurt and Simig, Daniel and Koura, Punit Singh and Sridhar, Anjali and Wang, Tianlu and Zettlemoyer, Luke},
+  title   = {{OPT}: Open Pre-trained Transformer Language Models},
+  journal = {arXiv preprint arXiv:2205.01068},
+  year    = {2022}
+}
+@article{chung2024flant5,
+  author  = {Chung, Hyung Won and Hou, Le and Longpre, Shayne and Zoph, Barret and Tay, Yi and Fedus, William and Li, Yunxuan and Wang, Xuezhi and Dehghani, Mostafa and Brahma, Siddhartha and Webson, Albert and Gu, Shixiang Shane and Dai, Zhuyun and Suzgun, Mirac and Chen, Xinyun and Chowdhery, Aakanksha and Castro-Ros, Alex and Pellat, Marie and Robinson, Kevin and Valter, Dasha and Narang, Sharan and Mishra, Gaurav and Yu, Adams and Zhao, Vincent and Huang, Yanping and Dai, Andrew and Yu, Hongkun and Petrov, Slav and Chi, Ed H. and Dean, Jeff and Devlin, Jacob and Roberts, Adam and Zhou, Denny and Le, Quoc V. and Wei, Jason},
+  title   = {Scaling Instruction-Finetuned Language Models},
+  journal = {Journal of Machine Learning Research},
+  volume  = {25},
+  number  = {70},
+  pages   = {1--53},
+  year    = {2024}
+}
+@misc{chiang2023vicuna,
+  author = {Chiang, Wei-Lin and Li, Zhuohan and Lin, Zi and Sheng, Ying and Wu, Zhanghao and Zhang, Hao and Zheng, Lianmin and Zhuang, Siyuan and Zhuang, Yonghao and Gonzalez, Joseph E. and Stoica, Ion and Xing, Eric P.},
+  title  = {Vicuna: An Open-Source Chatbot Impressing {GPT-4} with 90\%* {ChatGPT} Quality},
+  year   = {2023},
+  url    = {https://lmsys.org/blog/2023-03-30-vicuna/}
 }
 @inproceedings{liu2023llava,
   author    = {Liu, Haotian and Li, Chunyuan and Wu, Qingyang and Lee, Yong Jae},
@@ -231,6 +299,18 @@
   title     = {Improved Baselines with Visual Instruction Tuning},
   booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
   year      = {2024}
+}
+@inproceedings{hu2022lora,
+  author    = {Hu, Edward J. and Shen, Yelong and Wallis, Phillip and Allen-Zhu, Zeyuan and Li, Yuanzhi and Wang, Shean and Wang, Lu and Chen, Weizhu},
+  title     = {{LoRA}: Low-Rank Adaptation of Large Language Models},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2022}
+}
+@inproceedings{li2023llavamed,
+  author    = {Li, Chunyuan and Wong, Cliff and Zhang, Sheng and Usuyama, Naoto and Liu, Haotian and Yang, Jianwei and Naumann, Tristan and Poon, Hoifung and Gao, Jianfeng},
+  title     = {{LLaVA-Med}: Training a Large Language-and-Vision Assistant for Biomedicine in One Day},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2023}
 }
 @inproceedings{chen2023bitdiffusion,
   author    = {Chen, Ting and Zhang, Ruixiang and Hinton, Geoffrey},
@@ -255,6 +335,68 @@
   title     = {{LLaDA-V}: Large Language Diffusion Models with Visual Instruction Tuning},
   booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
   year      = {2026}
+}
+
+%% ===================== Evaluation Metrics =====================
+@inproceedings{papineni2002bleu,
+  author    = {Papineni, Kishore and Roukos, Salim and Ward, Todd and Zhu, Wei-Jing},
+  title     = {{BLEU}: A Method for Automatic Evaluation of Machine Translation},
+  booktitle = {Proceedings of the Annual Meeting of the Association for Computational Linguistics (ACL)},
+  year      = {2002}
+}
+@inproceedings{banerjee2005meteor,
+  author    = {Banerjee, Satanjeev and Lavie, Alon},
+  title     = {{METEOR}: An Automatic Metric for {MT} Evaluation with Improved Correlation with Human Judgments},
+  booktitle = {Proceedings of the ACL Workshop on Intrinsic and Extrinsic Evaluation Measures for Machine Translation and/or Summarization},
+  year      = {2005}
+}
+@inproceedings{vedantam2015cider,
+  author    = {Vedantam, Ramakrishna and Zitnick, C. Lawrence and Parikh, Devi},
+  title     = {{CIDEr}: Consensus-based Image Description Evaluation},
+  booktitle = {Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2015}
+}
+@inproceedings{anderson2016spice,
+  author    = {Anderson, Peter and Fernando, Basura and Johnson, Mark and Gould, Stephen},
+  title     = {{SPICE}: Semantic Propositional Image Caption Evaluation},
+  booktitle = {Proceedings of the European Conference on Computer Vision (ECCV)},
+  year      = {2016}
+}
+@inproceedings{rohrbach2018chair,
+  author    = {Rohrbach, Anna and Hendricks, Lisa Anne and Burns, Kaylee and Darrell, Trevor and Saenko, Kate},
+  title     = {Object Hallucination in Image Captioning},
+  booktitle = {Proceedings of the Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+  year      = {2018}
+}
+@inproceedings{hessel2021clipscore,
+  author    = {Hessel, Jack and Holtzman, Ari and Forbes, Maxwell and Le Bras, Ronan and Choi, Yejin},
+  title     = {{CLIPScore}: A Reference-free Evaluation Metric for Image Captioning},
+  booktitle = {Proceedings of the Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+  year      = {2021}
+}
+@inproceedings{sarto2023pacs,
+  author    = {Sarto, Sara and Barraco, Manuele and Cornia, Marcella and Baraldi, Lorenzo and Cucchiara, Rita},
+  title     = {Positive-Augmented Contrastive Learning for Image and Video Captioning Evaluation},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2023}
+}
+@inproceedings{sarto2024bridge,
+  author    = {Sarto, Sara and Cornia, Marcella and Baraldi, Lorenzo and Cucchiara, Rita},
+  title     = {{BRIDGE}: Bridging Gaps in Image Captioning Evaluation with Stronger Visual Cues},
+  booktitle = {Proceedings of the European Conference on Computer Vision (ECCV)},
+  year      = {2024}
+}
+@article{sarto2024pacspp,
+  author  = {Sarto, Sara and Moratelli, Nicholas and Cornia, Marcella and Baraldi, Lorenzo and Cucchiara, Rita},
+  title   = {Positive-Augmented Contrastive Learning for Vision-and-Language Evaluation and Training},
+  journal = {arXiv preprint arXiv:2410.07336},
+  year    = {2024}
+}
+@inproceedings{petryk2024aloha,
+  author    = {Petryk, Suzanne and Chan, David M. and Kachinthaya, Anish and Zou, Haodi and Canny, John and Gonzalez, Joseph E. and Darrell, Trevor},
+  title     = {{ALOHa}: A New Measure for Hallucination in Captioning Models},
+  booktitle = {Proceedings of the Conference of the North American Chapter of the Association for Computational Linguistics (NAACL)},
+  year      = {2024}
 }
 @inproceedings{sarto2025evaluation,
   author    = {Sarto, Sara and Cornia, Marcella and Cucchiara, Rita},

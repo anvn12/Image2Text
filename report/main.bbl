@@ -1,0 +1,874 @@
+%%% -*-BibTeX-*-
+%%% Do NOT edit. File created by BibTeX with style
+%%% ACM-Reference-Format-Journals [18-Jan-2012].
+
+\begin{thebibliography}{65}
+
+%%% ====================================================================
+%%% NOTE TO THE USER: you can override these defaults by providing
+%%% customized versions of any of these macros before the \bibliography
+%%% command.  Each of them MUST provide its own final punctuation,
+%%% except for \shownote{}, \showDOI{}, and \showURL{}.  The latter two
+%%% do not use final punctuation, in order to avoid confusing it with
+%%% the Web address.
+%%%
+%%% To suppress output of a particular field, define its macro to expand
+%%% to an empty string, or better, \unskip, like this:
+%%%
+%%% \newcommand{\showDOI}[1]{\unskip}   % LaTeX syntax
+%%%
+%%% \def \showDOI #1{\unskip}           % plain TeX syntax
+%%%
+%%% ====================================================================
+
+\ifx \showCODEN    \undefined \def \showCODEN     #1{\unskip}     \fi
+\ifx \showDOI      \undefined \def \showDOI       #1{#1}\fi
+\ifx \showISBNx    \undefined \def \showISBNx     #1{\unskip}     \fi
+\ifx \showISBNxiii \undefined \def \showISBNxiii  #1{\unskip}     \fi
+\ifx \showISSN     \undefined \def \showISSN      #1{\unskip}     \fi
+\ifx \showLCCN     \undefined \def \showLCCN      #1{\unskip}     \fi
+\ifx \shownote     \undefined \def \shownote      #1{#1}          \fi
+\ifx \showarticletitle \undefined \def \showarticletitle #1{#1}   \fi
+\ifx \showURL      \undefined \def \showURL       {\relax}        \fi
+% The following commands are used for tagged output and should be
+% invisible to TeX
+\providecommand\bibfield[2]{#2}
+\providecommand\bibinfo[2]{#2}
+\providecommand\natexlab[1]{#1}
+\providecommand\showeprint[2][]{arXiv:#2}
+
+\bibitem[Agrawal et~al\mbox{.}(2019)]%
+        {agrawal2019nocaps}
+\bibfield{author}{\bibinfo{person}{Harsh Agrawal}, \bibinfo{person}{Karan
+  Desai}, \bibinfo{person}{Yufei Wang}, \bibinfo{person}{Xinlei Chen},
+  \bibinfo{person}{Rishabh Jain}, \bibinfo{person}{Mark Johnson},
+  \bibinfo{person}{Dhruv Batra}, \bibinfo{person}{Devi Parikh},
+  \bibinfo{person}{Stefan Lee}, {and} \bibinfo{person}{Peter Anderson}.}
+  \bibinfo{year}{2019}\natexlab{}.
+\newblock \showarticletitle{{nocaps}: Novel Object Captioning at Scale}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the IEEE/CVF International
+  Conference on Computer Vision (ICCV)}}.
+\newblock
+
+
+\bibitem[Alayrac et~al\mbox{.}(2022)]%
+        {alayrac2022flamingo}
+\bibfield{author}{\bibinfo{person}{Jean-Baptiste Alayrac},
+  \bibinfo{person}{Jeff Donahue}, \bibinfo{person}{Pauline Luc},
+  \bibinfo{person}{Antoine Miech}, \bibinfo{person}{Iain Barr},
+  \bibinfo{person}{Yana Hasson}, \bibinfo{person}{Karel Lenc},
+  \bibinfo{person}{Arthur Mensch}, \bibinfo{person}{Katherine Millican},
+  \bibinfo{person}{Malcolm Reynolds}, \bibinfo{person}{Roman Ring},
+  \bibinfo{person}{Eliza Rutherford}, \bibinfo{person}{Serkan Cabi},
+  \bibinfo{person}{Tengda Han}, \bibinfo{person}{Zhitao Gong},
+  \bibinfo{person}{Sina Samangooei}, \bibinfo{person}{Marianne Monteiro},
+  \bibinfo{person}{Jacob Menick}, \bibinfo{person}{Sebastian Borgeaud},
+  \bibinfo{person}{Andrew Brock}, \bibinfo{person}{Aida Nematzadeh},
+  \bibinfo{person}{Sahand Sharifzadeh}, \bibinfo{person}{Mikolaj Binkowski},
+  \bibinfo{person}{Ricardo Barreira}, \bibinfo{person}{Oriol Vinyals},
+  \bibinfo{person}{Andrew Zisserman}, {and} \bibinfo{person}{Karen Simonyan}.}
+  \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{Flamingo: A Visual Language Model for Few-Shot
+  Learning}. In \bibinfo{booktitle}{\emph{Advances in Neural Information
+  Processing Systems (NeurIPS)}}.
+\newblock
+
+
+\bibitem[Anderson et~al\mbox{.}(2016)]%
+        {anderson2016spice}
+\bibfield{author}{\bibinfo{person}{Peter Anderson}, \bibinfo{person}{Basura
+  Fernando}, \bibinfo{person}{Mark Johnson}, {and} \bibinfo{person}{Stephen
+  Gould}.} \bibinfo{year}{2016}\natexlab{}.
+\newblock \showarticletitle{{SPICE}: Semantic Propositional Image Caption
+  Evaluation}. In \bibinfo{booktitle}{\emph{Proceedings of the European
+  Conference on Computer Vision (ECCV)}}.
+\newblock
+
+
+\bibitem[Anderson et~al\mbox{.}(2018)]%
+        {anderson2018updown}
+\bibfield{author}{\bibinfo{person}{Peter Anderson}, \bibinfo{person}{Xiaodong
+  He}, \bibinfo{person}{Chris Buehler}, \bibinfo{person}{Damien Teney},
+  \bibinfo{person}{Mark Johnson}, \bibinfo{person}{Stephen Gould}, {and}
+  \bibinfo{person}{Lei Zhang}.} \bibinfo{year}{2018}\natexlab{}.
+\newblock \showarticletitle{Bottom-Up and Top-Down Attention for Image
+  Captioning and Visual Question Answering}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the IEEE Conference on Computer
+  Vision and Pattern Recognition (CVPR)}}.
+\newblock
+
+
+\bibitem[Banerjee and Lavie(2005)]%
+        {banerjee2005meteor}
+\bibfield{author}{\bibinfo{person}{Satanjeev Banerjee} {and}
+  \bibinfo{person}{Alon Lavie}.} \bibinfo{year}{2005}\natexlab{}.
+\newblock \showarticletitle{{METEOR}: An Automatic Metric for {MT} Evaluation
+  with Improved Correlation with Human Judgments}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the ACL Workshop on Intrinsic and
+  Extrinsic Evaluation Measures for Machine Translation and/or Summarization}}.
+\newblock
+
+
+\bibitem[Chen et~al\mbox{.}(2023)]%
+        {chen2023bitdiffusion}
+\bibfield{author}{\bibinfo{person}{Ting Chen}, \bibinfo{person}{Ruixiang
+  Zhang}, {and} \bibinfo{person}{Geoffrey Hinton}.}
+  \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{Analog Bits: Generating Discrete Data using
+  Diffusion Models with Self-Conditioning}. In
+  \bibinfo{booktitle}{\emph{International Conference on Learning
+  Representations (ICLR)}}.
+\newblock
+
+
+\bibitem[Chiang et~al\mbox{.}(2023)]%
+        {chiang2023vicuna}
+\bibfield{author}{\bibinfo{person}{Wei-Lin Chiang}, \bibinfo{person}{Zhuohan
+  Li}, \bibinfo{person}{Zi Lin}, \bibinfo{person}{Ying Sheng},
+  \bibinfo{person}{Zhanghao Wu}, \bibinfo{person}{Hao Zhang},
+  \bibinfo{person}{Lianmin Zheng}, \bibinfo{person}{Siyuan Zhuang},
+  \bibinfo{person}{Yonghao Zhuang}, \bibinfo{person}{Joseph~E. Gonzalez},
+  \bibinfo{person}{Ion Stoica}, {and} \bibinfo{person}{Eric~P. Xing}.}
+  \bibinfo{year}{2023}\natexlab{}.
+\newblock \bibinfo{title}{Vicuna: An Open-Source Chatbot Impressing {GPT-4}
+  with 90\%* {ChatGPT} Quality}.
+\newblock
+\newblock
+\urldef\tempurl%
+\url{https://lmsys.org/blog/2023-03-30-vicuna/}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Chung et~al\mbox{.}(2024)]%
+        {chung2024flant5}
+\bibfield{author}{\bibinfo{person}{Hyung~Won Chung}, \bibinfo{person}{Le Hou},
+  \bibinfo{person}{Shayne Longpre}, \bibinfo{person}{Barret Zoph},
+  \bibinfo{person}{Yi Tay}, \bibinfo{person}{William Fedus},
+  \bibinfo{person}{Yunxuan Li}, \bibinfo{person}{Xuezhi Wang},
+  \bibinfo{person}{Mostafa Dehghani}, \bibinfo{person}{Siddhartha Brahma},
+  \bibinfo{person}{Albert Webson}, \bibinfo{person}{Shixiang~Shane Gu},
+  \bibinfo{person}{Zhuyun Dai}, \bibinfo{person}{Mirac Suzgun},
+  \bibinfo{person}{Xinyun Chen}, \bibinfo{person}{Aakanksha Chowdhery},
+  \bibinfo{person}{Alex Castro-Ros}, \bibinfo{person}{Marie Pellat},
+  \bibinfo{person}{Kevin Robinson}, \bibinfo{person}{Dasha Valter},
+  \bibinfo{person}{Sharan Narang}, \bibinfo{person}{Gaurav Mishra},
+  \bibinfo{person}{Adams Yu}, \bibinfo{person}{Vincent Zhao},
+  \bibinfo{person}{Yanping Huang}, \bibinfo{person}{Andrew Dai},
+  \bibinfo{person}{Hongkun Yu}, \bibinfo{person}{Slav Petrov},
+  \bibinfo{person}{Ed~H. Chi}, \bibinfo{person}{Jeff Dean},
+  \bibinfo{person}{Jacob Devlin}, \bibinfo{person}{Adam Roberts},
+  \bibinfo{person}{Denny Zhou}, \bibinfo{person}{Quoc~V. Le}, {and}
+  \bibinfo{person}{Jason Wei}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{Scaling Instruction-Finetuned Language Models}.
+\newblock \bibinfo{journal}{\emph{Journal of Machine Learning Research}}
+  \bibinfo{volume}{25}, \bibinfo{number}{70} (\bibinfo{year}{2024}),
+  \bibinfo{pages}{1--53}.
+\newblock
+
+
+\bibitem[Cornia et~al\mbox{.}(2020)]%
+        {cornia2020m2}
+\bibfield{author}{\bibinfo{person}{Marcella Cornia}, \bibinfo{person}{Matteo
+  Stefanini}, \bibinfo{person}{Lorenzo Baraldi}, {and} \bibinfo{person}{Rita
+  Cucchiara}.} \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{Meshed-Memory Transformer for Image Captioning}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the IEEE/CVF Conference on Computer
+  Vision and Pattern Recognition (CVPR)}}.
+\newblock
+
+
+\bibitem[Dai et~al\mbox{.}(2023)]%
+        {dai2023instructblip}
+\bibfield{author}{\bibinfo{person}{Wenliang Dai}, \bibinfo{person}{Junnan Li},
+  \bibinfo{person}{Dongxu Li}, \bibinfo{person}{Anthony Meng~Huat Tiong},
+  \bibinfo{person}{Junqi Zhao}, \bibinfo{person}{Weisheng Wang},
+  \bibinfo{person}{Boyang Li}, \bibinfo{person}{Pascale Fung}, {and}
+  \bibinfo{person}{Steven Hoi}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{{InstructBLIP}: Towards General-purpose
+  Vision-Language Models with Instruction Tuning}. In
+  \bibinfo{booktitle}{\emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}}.
+\newblock
+
+
+\bibitem[Devlin et~al\mbox{.}(2019)]%
+        {devlin2019bert}
+\bibfield{author}{\bibinfo{person}{Jacob Devlin}, \bibinfo{person}{Ming-Wei
+  Chang}, \bibinfo{person}{Kenton Lee}, {and} \bibinfo{person}{Kristina
+  Toutanova}.} \bibinfo{year}{2019}\natexlab{}.
+\newblock \showarticletitle{{BERT}: Pre-training of Deep Bidirectional
+  Transformers for Language Understanding}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the Conference of the North American
+  Chapter of the Association for Computational Linguistics (NAACL)}}.
+\newblock
+
+
+\bibitem[Donahue et~al\mbox{.}(2015)]%
+        {donahue2015lrcn}
+\bibfield{author}{\bibinfo{person}{Jeff Donahue}, \bibinfo{person}{Lisa
+  Anne~Hendricks}, \bibinfo{person}{Sergio Guadarrama}, \bibinfo{person}{Marcus
+  Rohrbach}, \bibinfo{person}{Subhashini Venugopalan}, \bibinfo{person}{Kate
+  Saenko}, {and} \bibinfo{person}{Trevor Darrell}.}
+  \bibinfo{year}{2015}\natexlab{}.
+\newblock \showarticletitle{Long-Term Recurrent Convolutional Networks for
+  Visual Recognition and Description}. In \bibinfo{booktitle}{\emph{Proceedings
+  of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)}}.
+\newblock
+
+
+\bibitem[Fang et~al\mbox{.}(2023)]%
+        {fang2023eva}
+\bibfield{author}{\bibinfo{person}{Yuxin Fang}, \bibinfo{person}{Wen Wang},
+  \bibinfo{person}{Binhui Xie}, \bibinfo{person}{Quan Sun},
+  \bibinfo{person}{Ledell Wu}, \bibinfo{person}{Xinggang Wang},
+  \bibinfo{person}{Tiejun Huang}, \bibinfo{person}{Xinlong Wang}, {and}
+  \bibinfo{person}{Yue Cao}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{{EVA}: Exploring the Limits of Masked Visual
+  Representation Learning at Scale}. In \bibinfo{booktitle}{\emph{Proceedings
+  of the IEEE/CVF Conference on Computer Vision and Pattern Recognition
+  (CVPR)}}.
+\newblock
+
+
+\bibitem[Fei(2019)]%
+        {fei2019fast}
+\bibfield{author}{\bibinfo{person}{Zhengcong Fei}.}
+  \bibinfo{year}{2019}\natexlab{}.
+\newblock \showarticletitle{Fast Image Caption Generation with Position
+  Alignment}. In \bibinfo{booktitle}{\emph{AAAI Conference on Artificial
+  Intelligence Workshops}}.
+\newblock
+
+
+\bibitem[Guo et~al\mbox{.}(2020)]%
+        {guo2020nonautoregressive}
+\bibfield{author}{\bibinfo{person}{Longteng Guo}, \bibinfo{person}{Jing Liu},
+  \bibinfo{person}{Xinxin Zhu}, \bibinfo{person}{Xingjian He},
+  \bibinfo{person}{Jie Jiang}, {and} \bibinfo{person}{Hanqing Lu}.}
+  \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{Non-Autoregressive Image Captioning with
+  Counterfactuals-Critical Multi-Agent Learning}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the International Joint Conference
+  on Artificial Intelligence (IJCAI)}}.
+\newblock
+
+
+\bibitem[Herdade et~al\mbox{.}(2019)]%
+        {herdade2019ort}
+\bibfield{author}{\bibinfo{person}{Simao Herdade}, \bibinfo{person}{Armin
+  Kappeler}, \bibinfo{person}{Kofi Boakye}, {and} \bibinfo{person}{Joao
+  Soares}.} \bibinfo{year}{2019}\natexlab{}.
+\newblock \showarticletitle{Image Captioning: Transforming Objects into Words}.
+  In \bibinfo{booktitle}{\emph{Advances in Neural Information Processing
+  Systems (NeurIPS)}}.
+\newblock
+
+
+\bibitem[Hessel et~al\mbox{.}(2021)]%
+        {hessel2021clipscore}
+\bibfield{author}{\bibinfo{person}{Jack Hessel}, \bibinfo{person}{Ari
+  Holtzman}, \bibinfo{person}{Maxwell Forbes}, \bibinfo{person}{Ronan Le~Bras},
+  {and} \bibinfo{person}{Yejin Choi}.} \bibinfo{year}{2021}\natexlab{}.
+\newblock \showarticletitle{{CLIPScore}: A Reference-free Evaluation Metric for
+  Image Captioning}. In \bibinfo{booktitle}{\emph{Proceedings of the Conference
+  on Empirical Methods in Natural Language Processing (EMNLP)}}.
+\newblock
+
+
+\bibitem[Hu et~al\mbox{.}(2022b)]%
+        {hu2022lora}
+\bibfield{author}{\bibinfo{person}{Edward~J. Hu}, \bibinfo{person}{Yelong
+  Shen}, \bibinfo{person}{Phillip Wallis}, \bibinfo{person}{Zeyuan Allen-Zhu},
+  \bibinfo{person}{Yuanzhi Li}, \bibinfo{person}{Shean Wang},
+  \bibinfo{person}{Lu Wang}, {and} \bibinfo{person}{Weizhu Chen}.}
+  \bibinfo{year}{2022}\natexlab{b}.
+\newblock \showarticletitle{{LoRA}: Low-Rank Adaptation of Large Language
+  Models}. In \bibinfo{booktitle}{\emph{International Conference on Learning
+  Representations (ICLR)}}.
+\newblock
+
+
+\bibitem[Hu et~al\mbox{.}(2022a)]%
+        {hu2022lemon}
+\bibfield{author}{\bibinfo{person}{Xiaowei Hu}, \bibinfo{person}{Zhe Gan},
+  \bibinfo{person}{Jianfeng Wang}, \bibinfo{person}{Zhengyuan Yang},
+  \bibinfo{person}{Zicheng Liu}, \bibinfo{person}{Yumao Lu}, {and}
+  \bibinfo{person}{Lijuan Wang}.} \bibinfo{year}{2022}\natexlab{a}.
+\newblock \showarticletitle{Scaling Up Vision-Language Pre-training for Image
+  Captioning}. In \bibinfo{booktitle}{\emph{Proceedings of the IEEE/CVF
+  Conference on Computer Vision and Pattern Recognition (CVPR)}}.
+\newblock
+
+
+\bibitem[Huang et~al\mbox{.}(2019)]%
+        {huang2019aoanet}
+\bibfield{author}{\bibinfo{person}{Lun Huang}, \bibinfo{person}{Wenmin Wang},
+  \bibinfo{person}{Jie Chen}, {and} \bibinfo{person}{Xiao-Yong Wei}.}
+  \bibinfo{year}{2019}\natexlab{}.
+\newblock \showarticletitle{Attention on Attention for Image Captioning}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the IEEE/CVF International
+  Conference on Computer Vision (ICCV)}}.
+\newblock
+
+
+\bibitem[Karpathy and Fei-Fei(2015)]%
+        {karpathy2015deep}
+\bibfield{author}{\bibinfo{person}{Andrej Karpathy} {and} \bibinfo{person}{Li
+  Fei-Fei}.} \bibinfo{year}{2015}\natexlab{}.
+\newblock \showarticletitle{Deep Visual-Semantic Alignments for Generating
+  Image Descriptions}. In \bibinfo{booktitle}{\emph{Proceedings of the IEEE
+  Conference on Computer Vision and Pattern Recognition (CVPR)}}.
+\newblock
+
+
+\bibitem[Krishna et~al\mbox{.}(2017)]%
+        {krishna2017visualgenome}
+\bibfield{author}{\bibinfo{person}{Ranjay Krishna}, \bibinfo{person}{Yuke Zhu},
+  \bibinfo{person}{Oliver Groth}, \bibinfo{person}{Justin Johnson},
+  \bibinfo{person}{Kenji Hata}, \bibinfo{person}{Joshua Kravitz},
+  \bibinfo{person}{Stephanie Chen}, \bibinfo{person}{Yannis Kalantidis},
+  \bibinfo{person}{Li-Jia Li}, \bibinfo{person}{David~A. Shamma},
+  \bibinfo{person}{Michael Bernstein}, {and} \bibinfo{person}{Li Fei-Fei}.}
+  \bibinfo{year}{2017}\natexlab{}.
+\newblock \showarticletitle{Visual Genome: Connecting Language and Vision Using
+  Crowdsourced Dense Image Annotations}.
+\newblock \bibinfo{journal}{\emph{International Journal of Computer Vision}}
+  \bibinfo{volume}{123}, \bibinfo{number}{1} (\bibinfo{year}{2017}),
+  \bibinfo{pages}{32--73}.
+\newblock
+
+
+\bibitem[Li et~al\mbox{.}(2023b)]%
+        {li2023llavamed}
+\bibfield{author}{\bibinfo{person}{Chunyuan Li}, \bibinfo{person}{Cliff Wong},
+  \bibinfo{person}{Sheng Zhang}, \bibinfo{person}{Naoto Usuyama},
+  \bibinfo{person}{Haotian Liu}, \bibinfo{person}{Jianwei Yang},
+  \bibinfo{person}{Tristan Naumann}, \bibinfo{person}{Hoifung Poon}, {and}
+  \bibinfo{person}{Jianfeng Gao}.} \bibinfo{year}{2023}\natexlab{b}.
+\newblock \showarticletitle{{LLaVA-Med}: Training a Large Language-and-Vision
+  Assistant for Biomedicine in One Day}. In \bibinfo{booktitle}{\emph{Advances
+  in Neural Information Processing Systems (NeurIPS)}}.
+\newblock
+
+
+\bibitem[Li et~al\mbox{.}(2023a)]%
+        {li2023blip2}
+\bibfield{author}{\bibinfo{person}{Junnan Li}, \bibinfo{person}{Dongxu Li},
+  \bibinfo{person}{Silvio Savarese}, {and} \bibinfo{person}{Steven Hoi}.}
+  \bibinfo{year}{2023}\natexlab{a}.
+\newblock \showarticletitle{{BLIP-2}: Bootstrapping Language-Image Pre-training
+  with Frozen Image Encoders and Large Language Models}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the International Conference on
+  Machine Learning (ICML)}}.
+\newblock
+
+
+\bibitem[Li et~al\mbox{.}(2022)]%
+        {li2022blip}
+\bibfield{author}{\bibinfo{person}{Junnan Li}, \bibinfo{person}{Dongxu Li},
+  \bibinfo{person}{Caiming Xiong}, {and} \bibinfo{person}{Steven Hoi}.}
+  \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{{BLIP}: Bootstrapping Language-Image Pre-training
+  for Unified Vision-Language Understanding and Generation}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the International Conference on
+  Machine Learning (ICML)}}.
+\newblock
+
+
+\bibitem[Li et~al\mbox{.}(2020)]%
+        {li2020oscar}
+\bibfield{author}{\bibinfo{person}{Xiujun Li}, \bibinfo{person}{Xi Yin},
+  \bibinfo{person}{Chunyuan Li}, \bibinfo{person}{Pengchuan Zhang},
+  \bibinfo{person}{Xiaowei Hu}, \bibinfo{person}{Lei Zhang},
+  \bibinfo{person}{Lijuan Wang}, \bibinfo{person}{Houdong Hu},
+  \bibinfo{person}{Li Dong}, \bibinfo{person}{Furu Wei}, \bibinfo{person}{Yejin
+  Choi}, {and} \bibinfo{person}{Jianfeng Gao}.}
+  \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{Oscar: Object-Semantics Aligned Pre-training for
+  Vision-Language Tasks}. In \bibinfo{booktitle}{\emph{Proceedings of the
+  European Conference on Computer Vision (ECCV)}}.
+\newblock
+
+
+\bibitem[Lin et~al\mbox{.}(2014)]%
+        {lin2014coco}
+\bibfield{author}{\bibinfo{person}{Tsung-Yi Lin}, \bibinfo{person}{Michael
+  Maire}, \bibinfo{person}{Serge Belongie}, \bibinfo{person}{James Hays},
+  \bibinfo{person}{Pietro Perona}, \bibinfo{person}{Deva Ramanan},
+  \bibinfo{person}{Piotr Doll{\'a}r}, {and} \bibinfo{person}{C.~Lawrence
+  Zitnick}.} \bibinfo{year}{2014}\natexlab{}.
+\newblock \showarticletitle{Microsoft {COCO}: Common Objects in Context}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the European Conference on Computer
+  Vision (ECCV)}}.
+\newblock
+
+
+\bibitem[Liu et~al\mbox{.}(2024)]%
+        {liu2024llava15}
+\bibfield{author}{\bibinfo{person}{Haotian Liu}, \bibinfo{person}{Chunyuan Li},
+  \bibinfo{person}{Yuheng Li}, {and} \bibinfo{person}{Yong~Jae Lee}.}
+  \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{Improved Baselines with Visual Instruction Tuning}.
+  In \bibinfo{booktitle}{\emph{Proceedings of the IEEE/CVF Conference on
+  Computer Vision and Pattern Recognition (CVPR)}}.
+\newblock
+
+
+\bibitem[Liu et~al\mbox{.}(2023)]%
+        {liu2023llava}
+\bibfield{author}{\bibinfo{person}{Haotian Liu}, \bibinfo{person}{Chunyuan Li},
+  \bibinfo{person}{Qingyang Wu}, {and} \bibinfo{person}{Yong~Jae Lee}.}
+  \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{Visual Instruction Tuning}. In
+  \bibinfo{booktitle}{\emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}}.
+\newblock
+
+
+\bibitem[Liu et~al\mbox{.}(2021)]%
+        {liu2021cptr}
+\bibfield{author}{\bibinfo{person}{Wei Liu}, \bibinfo{person}{Sihan Chen},
+  \bibinfo{person}{Longteng Guo}, \bibinfo{person}{Xinxin Zhu}, {and}
+  \bibinfo{person}{Jing Liu}.} \bibinfo{year}{2021}\natexlab{}.
+\newblock \showarticletitle{{CPTR}: Full Transformer Network for Image
+  Captioning}.
+\newblock \bibinfo{journal}{\emph{arXiv preprint arXiv:2101.10804}}
+  (\bibinfo{year}{2021}).
+\newblock
+
+
+\bibitem[Lu et~al\mbox{.}(2017)]%
+        {lu2017knowing}
+\bibfield{author}{\bibinfo{person}{Jiasen Lu}, \bibinfo{person}{Caiming Xiong},
+  \bibinfo{person}{Devi Parikh}, {and} \bibinfo{person}{Richard Socher}.}
+  \bibinfo{year}{2017}\natexlab{}.
+\newblock \showarticletitle{Knowing When to Look: Adaptive Attention via a
+  Visual Sentinel for Image Captioning}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the IEEE Conference on Computer
+  Vision and Pattern Recognition (CVPR)}}.
+\newblock
+
+
+\bibitem[Lu et~al\mbox{.}(2018)]%
+        {lu2018nbt}
+\bibfield{author}{\bibinfo{person}{Jiasen Lu}, \bibinfo{person}{Jianwei Yang},
+  \bibinfo{person}{Dhruv Batra}, {and} \bibinfo{person}{Devi Parikh}.}
+  \bibinfo{year}{2018}\natexlab{}.
+\newblock \showarticletitle{Neural Baby Talk}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the IEEE Conference on Computer
+  Vision and Pattern Recognition (CVPR)}}.
+\newblock
+
+
+\bibitem[Luo et~al\mbox{.}(2023)]%
+        {luo2023scdnet}
+\bibfield{author}{\bibinfo{person}{Jianjie Luo}, \bibinfo{person}{Yehao Li},
+  \bibinfo{person}{Yingwei Pan}, \bibinfo{person}{Ting Yao},
+  \bibinfo{person}{Jianlin Feng}, \bibinfo{person}{Hongyang Chao}, {and}
+  \bibinfo{person}{Tao Mei}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{Semantic-Conditional Diffusion Networks for Image
+  Captioning}. In \bibinfo{booktitle}{\emph{Proceedings of the IEEE/CVF
+  Conference on Computer Vision and Pattern Recognition (CVPR)}}.
+\newblock
+
+
+\bibitem[Luo et~al\mbox{.}(2021)]%
+        {luo2021dlct}
+\bibfield{author}{\bibinfo{person}{Yunpeng Luo}, \bibinfo{person}{Jiayi Ji},
+  \bibinfo{person}{Xiaoshuai Sun}, \bibinfo{person}{Liujuan Cao},
+  \bibinfo{person}{Yongjian Wu}, \bibinfo{person}{Feiyue Huang},
+  \bibinfo{person}{Chia-Wen Lin}, {and} \bibinfo{person}{Rongrong Ji}.}
+  \bibinfo{year}{2021}\natexlab{}.
+\newblock \showarticletitle{Dual-Level Collaborative Transformer for Image
+  Captioning}. In \bibinfo{booktitle}{\emph{Proceedings of the AAAI Conference
+  on Artificial Intelligence}}.
+\newblock
+
+
+\bibitem[Mao et~al\mbox{.}(2015)]%
+        {mao2015mrnn}
+\bibfield{author}{\bibinfo{person}{Junhua Mao}, \bibinfo{person}{Wei Xu},
+  \bibinfo{person}{Yi Yang}, \bibinfo{person}{Jiang Wang},
+  \bibinfo{person}{Zhiheng Huang}, {and} \bibinfo{person}{Alan Yuille}.}
+  \bibinfo{year}{2015}\natexlab{}.
+\newblock \showarticletitle{Deep Captioning with Multimodal Recurrent Neural
+  Networks (m-RNN)}. In \bibinfo{booktitle}{\emph{International Conference on
+  Learning Representations (ICLR)}}.
+\newblock
+
+
+\bibitem[Pan et~al\mbox{.}(2020)]%
+        {pan2020xlinear}
+\bibfield{author}{\bibinfo{person}{Yingwei Pan}, \bibinfo{person}{Ting Yao},
+  \bibinfo{person}{Yehao Li}, {and} \bibinfo{person}{Tao Mei}.}
+  \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{X-Linear Attention Networks for Image Captioning}.
+  In \bibinfo{booktitle}{\emph{Proceedings of the IEEE/CVF Conference on
+  Computer Vision and Pattern Recognition (CVPR)}}.
+\newblock
+
+
+\bibitem[Papineni et~al\mbox{.}(2002)]%
+        {papineni2002bleu}
+\bibfield{author}{\bibinfo{person}{Kishore Papineni}, \bibinfo{person}{Salim
+  Roukos}, \bibinfo{person}{Todd Ward}, {and} \bibinfo{person}{Wei-Jing Zhu}.}
+  \bibinfo{year}{2002}\natexlab{}.
+\newblock \showarticletitle{{BLEU}: A Method for Automatic Evaluation of
+  Machine Translation}. In \bibinfo{booktitle}{\emph{Proceedings of the Annual
+  Meeting of the Association for Computational Linguistics (ACL)}}.
+\newblock
+
+
+\bibitem[Petryk et~al\mbox{.}(2024)]%
+        {petryk2024aloha}
+\bibfield{author}{\bibinfo{person}{Suzanne Petryk}, \bibinfo{person}{David~M.
+  Chan}, \bibinfo{person}{Anish Kachinthaya}, \bibinfo{person}{Haodi Zou},
+  \bibinfo{person}{John Canny}, \bibinfo{person}{Joseph~E. Gonzalez}, {and}
+  \bibinfo{person}{Trevor Darrell}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{{ALOHa}: A New Measure for Hallucination in
+  Captioning Models}. In \bibinfo{booktitle}{\emph{Proceedings of the
+  Conference of the North American Chapter of the Association for Computational
+  Linguistics (NAACL)}}.
+\newblock
+
+
+\bibitem[Radford et~al\mbox{.}(2021)]%
+        {radford2021clip}
+\bibfield{author}{\bibinfo{person}{Alec Radford}, \bibinfo{person}{Jong~Wook
+  Kim}, \bibinfo{person}{Chris Hallacy}, \bibinfo{person}{Aditya Ramesh},
+  \bibinfo{person}{Gabriel Goh}, \bibinfo{person}{Sandhini Agarwal},
+  \bibinfo{person}{Girish Sastry}, \bibinfo{person}{Amanda Askell},
+  \bibinfo{person}{Pamela Mishkin}, \bibinfo{person}{Jack Clark},
+  \bibinfo{person}{Gretchen Krueger}, {and} \bibinfo{person}{Ilya Sutskever}.}
+  \bibinfo{year}{2021}\natexlab{}.
+\newblock \showarticletitle{Learning Transferable Visual Models From Natural
+  Language Supervision}. In \bibinfo{booktitle}{\emph{Proceedings of the
+  International Conference on Machine Learning (ICML)}}.
+\newblock
+
+
+\bibitem[Ranzato et~al\mbox{.}(2016)]%
+        {ranzato2016mixer}
+\bibfield{author}{\bibinfo{person}{Marc'Aurelio Ranzato},
+  \bibinfo{person}{Sumit Chopra}, \bibinfo{person}{Michael Auli}, {and}
+  \bibinfo{person}{Wojciech Zaremba}.} \bibinfo{year}{2016}\natexlab{}.
+\newblock \showarticletitle{Sequence Level Training with Recurrent Neural
+  Networks}. In \bibinfo{booktitle}{\emph{International Conference on Learning
+  Representations (ICLR)}}.
+\newblock
+
+
+\bibitem[Ren et~al\mbox{.}(2015)]%
+        {ren2015fasterrcnn}
+\bibfield{author}{\bibinfo{person}{Shaoqing Ren}, \bibinfo{person}{Kaiming He},
+  \bibinfo{person}{Ross Girshick}, {and} \bibinfo{person}{Jian Sun}.}
+  \bibinfo{year}{2015}\natexlab{}.
+\newblock \showarticletitle{Faster {R-CNN}: Towards Real-Time Object Detection
+  with Region Proposal Networks}. In \bibinfo{booktitle}{\emph{Advances in
+  Neural Information Processing Systems (NeurIPS)}}.
+\newblock
+
+
+\bibitem[Rennie et~al\mbox{.}(2017)]%
+        {rennie2017scst}
+\bibfield{author}{\bibinfo{person}{Steven~J. Rennie}, \bibinfo{person}{Etienne
+  Marcheret}, \bibinfo{person}{Youssef Mroueh}, \bibinfo{person}{Jerret Ross},
+  {and} \bibinfo{person}{Vaibhava Goel}.} \bibinfo{year}{2017}\natexlab{}.
+\newblock \showarticletitle{Self-Critical Sequence Training for Image
+  Captioning}. In \bibinfo{booktitle}{\emph{Proceedings of the IEEE Conference
+  on Computer Vision and Pattern Recognition (CVPR)}}.
+\newblock
+
+
+\bibitem[Rohrbach et~al\mbox{.}(2018)]%
+        {rohrbach2018chair}
+\bibfield{author}{\bibinfo{person}{Anna Rohrbach}, \bibinfo{person}{Lisa~Anne
+  Hendricks}, \bibinfo{person}{Kaylee Burns}, \bibinfo{person}{Trevor Darrell},
+  {and} \bibinfo{person}{Kate Saenko}.} \bibinfo{year}{2018}\natexlab{}.
+\newblock \showarticletitle{Object Hallucination in Image Captioning}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the Conference on Empirical Methods
+  in Natural Language Processing (EMNLP)}}.
+\newblock
+
+
+\bibitem[Sarto et~al\mbox{.}(2023)]%
+        {sarto2023pacs}
+\bibfield{author}{\bibinfo{person}{Sara Sarto}, \bibinfo{person}{Manuele
+  Barraco}, \bibinfo{person}{Marcella Cornia}, \bibinfo{person}{Lorenzo
+  Baraldi}, {and} \bibinfo{person}{Rita Cucchiara}.}
+  \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{Positive-Augmented Contrastive Learning for Image
+  and Video Captioning Evaluation}. In \bibinfo{booktitle}{\emph{Proceedings of
+  the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}}.
+\newblock
+
+
+\bibitem[Sarto et~al\mbox{.}(2024a)]%
+        {sarto2024bridge}
+\bibfield{author}{\bibinfo{person}{Sara Sarto}, \bibinfo{person}{Marcella
+  Cornia}, \bibinfo{person}{Lorenzo Baraldi}, {and} \bibinfo{person}{Rita
+  Cucchiara}.} \bibinfo{year}{2024}\natexlab{a}.
+\newblock \showarticletitle{{BRIDGE}: Bridging Gaps in Image Captioning
+  Evaluation with Stronger Visual Cues}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the European Conference on Computer
+  Vision (ECCV)}}.
+\newblock
+
+
+\bibitem[Sarto et~al\mbox{.}(2025)]%
+        {sarto2025evaluation}
+\bibfield{author}{\bibinfo{person}{Sara Sarto}, \bibinfo{person}{Marcella
+  Cornia}, {and} \bibinfo{person}{Rita Cucchiara}.}
+  \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{Image Captioning Evaluation in the Age of
+  Multimodal {LLMs}: Challenges and Future Perspectives}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the International Joint Conference
+  on Artificial Intelligence (IJCAI), Survey Track}}.
+  \bibinfo{pages}{10632--10640}.
+\newblock
+
+
+\bibitem[Sarto et~al\mbox{.}(2024b)]%
+        {sarto2024pacspp}
+\bibfield{author}{\bibinfo{person}{Sara Sarto}, \bibinfo{person}{Nicholas
+  Moratelli}, \bibinfo{person}{Marcella Cornia}, \bibinfo{person}{Lorenzo
+  Baraldi}, {and} \bibinfo{person}{Rita Cucchiara}.}
+  \bibinfo{year}{2024}\natexlab{b}.
+\newblock \showarticletitle{Positive-Augmented Contrastive Learning for
+  Vision-and-Language Evaluation and Training}.
+\newblock \bibinfo{journal}{\emph{arXiv preprint arXiv:2410.07336}}
+  (\bibinfo{year}{2024}).
+\newblock
+
+
+\bibitem[Schuhmann et~al\mbox{.}(2021)]%
+        {schuhmann2021laion}
+\bibfield{author}{\bibinfo{person}{Christoph Schuhmann},
+  \bibinfo{person}{Richard Vencu}, \bibinfo{person}{Romain Beaumont},
+  \bibinfo{person}{Robert Kaczmarczyk}, \bibinfo{person}{Clayton Mullis},
+  \bibinfo{person}{Aarush Katta}, \bibinfo{person}{Theo Coombes},
+  \bibinfo{person}{Jenia Jitsev}, {and} \bibinfo{person}{Aran Komatsuzaki}.}
+  \bibinfo{year}{2021}\natexlab{}.
+\newblock \showarticletitle{{LAION-400M}: Open Dataset of {CLIP}-Filtered 400
+  Million Image-Text Pairs}. In \bibinfo{booktitle}{\emph{NeurIPS Data-Centric
+  AI Workshop}}.
+\newblock
+
+
+\bibitem[Sharma et~al\mbox{.}(2018)]%
+        {sharma2018cc3m}
+\bibfield{author}{\bibinfo{person}{Piyush Sharma}, \bibinfo{person}{Nan Ding},
+  \bibinfo{person}{Sebastian Goodman}, {and} \bibinfo{person}{Radu Soricut}.}
+  \bibinfo{year}{2018}\natexlab{}.
+\newblock \showarticletitle{Conceptual Captions: A Cleaned, Hypernymed, Image
+  Alt-text Dataset For Automatic Image Captioning}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the Annual Meeting of the
+  Association for Computational Linguistics (ACL)}}.
+\newblock
+
+
+\bibitem[Shekhar et~al\mbox{.}(2017)]%
+        {shekhar2017foil}
+\bibfield{author}{\bibinfo{person}{Ravi Shekhar}, \bibinfo{person}{Sandro
+  Pezzelle}, \bibinfo{person}{Yauhen Klimovich}, \bibinfo{person}{Aur{\'e}lie
+  Herbelot}, \bibinfo{person}{Moin Nabi}, \bibinfo{person}{Enver Sangineto},
+  {and} \bibinfo{person}{Raffaella Bernardi}.} \bibinfo{year}{2017}\natexlab{}.
+\newblock \showarticletitle{{FOIL} it! Find One Mismatch between Image and
+  Language Caption}. In \bibinfo{booktitle}{\emph{Proceedings of the Annual
+  Meeting of the Association for Computational Linguistics (ACL)}}.
+\newblock
+
+
+\bibitem[Sidorov et~al\mbox{.}(2020)]%
+        {sidorov2020textcaps}
+\bibfield{author}{\bibinfo{person}{Oleksii Sidorov}, \bibinfo{person}{Ronghang
+  Hu}, \bibinfo{person}{Marcus Rohrbach}, {and} \bibinfo{person}{Amanpreet
+  Singh}.} \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{{TextCaps}: A Dataset for Image Captioning with
+  Reading Comprehension}. In \bibinfo{booktitle}{\emph{Proceedings of the
+  European Conference on Computer Vision (ECCV)}}.
+\newblock
+
+
+\bibitem[Stefanini et~al\mbox{.}(2023)]%
+        {stefanini2023showtotell}
+\bibfield{author}{\bibinfo{person}{Matteo Stefanini}, \bibinfo{person}{Marcella
+  Cornia}, \bibinfo{person}{Lorenzo Baraldi}, \bibinfo{person}{Silvia
+  Cascianelli}, \bibinfo{person}{Giuseppe Fiameni}, {and} \bibinfo{person}{Rita
+  Cucchiara}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{From Show to Tell: A Survey on Deep Learning-Based
+  Image Captioning}.
+\newblock \bibinfo{journal}{\emph{IEEE Transactions on Pattern Analysis and
+  Machine Intelligence}} \bibinfo{volume}{45}, \bibinfo{number}{1}
+  (\bibinfo{year}{2023}), \bibinfo{pages}{539--559}.
+\newblock
+
+
+\bibitem[Vaswani et~al\mbox{.}(2017)]%
+        {vaswani2017attention}
+\bibfield{author}{\bibinfo{person}{Ashish Vaswani}, \bibinfo{person}{Noam
+  Shazeer}, \bibinfo{person}{Niki Parmar}, \bibinfo{person}{Jakob Uszkoreit},
+  \bibinfo{person}{Llion Jones}, \bibinfo{person}{Aidan~N. Gomez},
+  \bibinfo{person}{{\L}ukasz Kaiser}, {and} \bibinfo{person}{Illia
+  Polosukhin}.} \bibinfo{year}{2017}\natexlab{}.
+\newblock \showarticletitle{Attention Is All You Need}. In
+  \bibinfo{booktitle}{\emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}}.
+\newblock
+
+
+\bibitem[Vedantam et~al\mbox{.}(2015)]%
+        {vedantam2015cider}
+\bibfield{author}{\bibinfo{person}{Ramakrishna Vedantam},
+  \bibinfo{person}{C.~Lawrence Zitnick}, {and} \bibinfo{person}{Devi Parikh}.}
+  \bibinfo{year}{2015}\natexlab{}.
+\newblock \showarticletitle{{CIDEr}: Consensus-based Image Description
+  Evaluation}. In \bibinfo{booktitle}{\emph{Proceedings of the IEEE Conference
+  on Computer Vision and Pattern Recognition (CVPR)}}.
+\newblock
+
+
+\bibitem[Vinyals et~al\mbox{.}(2015)]%
+        {vinyals2015show}
+\bibfield{author}{\bibinfo{person}{Oriol Vinyals}, \bibinfo{person}{Alexander
+  Toshev}, \bibinfo{person}{Samy Bengio}, {and} \bibinfo{person}{Dumitru
+  Erhan}.} \bibinfo{year}{2015}\natexlab{}.
+\newblock \showarticletitle{Show and Tell: A Neural Image Caption Generator}.
+  In \bibinfo{booktitle}{\emph{Proceedings of the IEEE Conference on Computer
+  Vision and Pattern Recognition (CVPR)}}.
+\newblock
+
+
+\bibitem[Wang et~al\mbox{.}(2024)]%
+        {wang2024ladic}
+\bibfield{author}{\bibinfo{person}{Yuchi Wang}, \bibinfo{person}{Shuhuai Ren},
+  \bibinfo{person}{Rundong Gao}, \bibinfo{person}{Linli Yao},
+  \bibinfo{person}{Qingyan Guo}, \bibinfo{person}{Kaikai An},
+  \bibinfo{person}{Jianhong Bai}, {and} \bibinfo{person}{Xu Sun}.}
+  \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{{LaDiC}: Are Diffusion Models Really Inferior to
+  Autoregressive Counterparts for Image-to-Text Generation?}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 2024 Conference of the North
+  American Chapter of the Association for Computational Linguistics (NAACL)}}.
+\newblock
+
+
+\bibitem[Wang et~al\mbox{.}(2022)]%
+        {wang2022simvlm}
+\bibfield{author}{\bibinfo{person}{Zirui Wang}, \bibinfo{person}{Jiahui Yu},
+  \bibinfo{person}{Adams~Wei Yu}, \bibinfo{person}{Zihang Dai},
+  \bibinfo{person}{Yulia Tsvetkov}, {and} \bibinfo{person}{Yuan Cao}.}
+  \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{{SimVLM}: Simple Visual Language Model Pretraining
+  with Weak Supervision}. In \bibinfo{booktitle}{\emph{International Conference
+  on Learning Representations (ICLR)}}.
+\newblock
+
+
+\bibitem[Xu et~al\mbox{.}(2015)]%
+        {xu2015show}
+\bibfield{author}{\bibinfo{person}{Kelvin Xu}, \bibinfo{person}{Jimmy Ba},
+  \bibinfo{person}{Ryan Kiros}, \bibinfo{person}{Kyunghyun Cho},
+  \bibinfo{person}{Aaron Courville}, \bibinfo{person}{Ruslan Salakhutdinov},
+  \bibinfo{person}{Richard~S. Zemel}, {and} \bibinfo{person}{Yoshua Bengio}.}
+  \bibinfo{year}{2015}\natexlab{}.
+\newblock \showarticletitle{Show, Attend and Tell: Neural Image Caption
+  Generation with Visual Attention}. In \bibinfo{booktitle}{\emph{Proceedings
+  of the International Conference on Machine Learning (ICML)}}.
+\newblock
+
+
+\bibitem[Yang et~al\mbox{.}(2019)]%
+        {yang2019sgae}
+\bibfield{author}{\bibinfo{person}{Xu Yang}, \bibinfo{person}{Kaihua Tang},
+  \bibinfo{person}{Hanwang Zhang}, {and} \bibinfo{person}{Jianfei Cai}.}
+  \bibinfo{year}{2019}\natexlab{}.
+\newblock \showarticletitle{Auto-Encoding Scene Graphs for Image Captioning}.
+  In \bibinfo{booktitle}{\emph{Proceedings of the IEEE/CVF Conference on
+  Computer Vision and Pattern Recognition (CVPR)}}.
+\newblock
+
+
+\bibitem[Yao et~al\mbox{.}(2018)]%
+        {yao2018gcnlstm}
+\bibfield{author}{\bibinfo{person}{Ting Yao}, \bibinfo{person}{Yingwei Pan},
+  \bibinfo{person}{Yehao Li}, {and} \bibinfo{person}{Tao Mei}.}
+  \bibinfo{year}{2018}\natexlab{}.
+\newblock \showarticletitle{Exploring Visual Relationship for Image
+  Captioning}. In \bibinfo{booktitle}{\emph{Proceedings of the European
+  Conference on Computer Vision (ECCV)}}.
+\newblock
+
+
+\bibitem[You et~al\mbox{.}(2026)]%
+        {you2026lladav}
+\bibfield{author}{\bibinfo{person}{Zebin You}, \bibinfo{person}{Shen Nie},
+  \bibinfo{person}{Xiaolu Zhang}, \bibinfo{person}{Jun Hu},
+  \bibinfo{person}{Jun Zhou}, \bibinfo{person}{Zhiwu Lu},
+  \bibinfo{person}{Ji-Rong Wen}, {and} \bibinfo{person}{Chongxuan Li}.}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \showarticletitle{{LLaDA-V}: Large Language Diffusion Models with
+  Visual Instruction Tuning}. In \bibinfo{booktitle}{\emph{Proceedings of the
+  IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}}.
+\newblock
+
+
+\bibitem[Zhang et~al\mbox{.}(2021a)]%
+        {zhang2021vinvl}
+\bibfield{author}{\bibinfo{person}{Pengchuan Zhang}, \bibinfo{person}{Xiujun
+  Li}, \bibinfo{person}{Xiaowei Hu}, \bibinfo{person}{Jianwei Yang},
+  \bibinfo{person}{Lei Zhang}, \bibinfo{person}{Lijuan Wang},
+  \bibinfo{person}{Yejin Choi}, {and} \bibinfo{person}{Jianfeng Gao}.}
+  \bibinfo{year}{2021}\natexlab{a}.
+\newblock \showarticletitle{{VinVL}: Revisiting Visual Representations in
+  Vision-Language Models}. In \bibinfo{booktitle}{\emph{Proceedings of the
+  IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}}.
+\newblock
+
+
+\bibitem[Zhang et~al\mbox{.}(2022)]%
+        {zhang2022opt}
+\bibfield{author}{\bibinfo{person}{Susan Zhang}, \bibinfo{person}{Stephen
+  Roller}, \bibinfo{person}{Naman Goyal}, \bibinfo{person}{Mikel Artetxe},
+  \bibinfo{person}{Moya Chen}, \bibinfo{person}{Shuohui Chen},
+  \bibinfo{person}{Christopher Dewan}, \bibinfo{person}{Mona Diab},
+  \bibinfo{person}{Xian Li}, \bibinfo{person}{Xi~Victoria Lin},
+  \bibinfo{person}{Todor Mihaylov}, \bibinfo{person}{Myle Ott},
+  \bibinfo{person}{Sam Shleifer}, \bibinfo{person}{Kurt Shuster},
+  \bibinfo{person}{Daniel Simig}, \bibinfo{person}{Punit~Singh Koura},
+  \bibinfo{person}{Anjali Sridhar}, \bibinfo{person}{Tianlu Wang}, {and}
+  \bibinfo{person}{Luke Zettlemoyer}.} \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{{OPT}: Open Pre-trained Transformer Language
+  Models}.
+\newblock \bibinfo{journal}{\emph{arXiv preprint arXiv:2205.01068}}
+  (\bibinfo{year}{2022}).
+\newblock
+
+
+\bibitem[Zhang et~al\mbox{.}(2021b)]%
+        {zhang2021rstnet}
+\bibfield{author}{\bibinfo{person}{Xuying Zhang}, \bibinfo{person}{Xiaoshuai
+  Sun}, \bibinfo{person}{Yunpeng Luo}, \bibinfo{person}{Jiayi Ji},
+  \bibinfo{person}{Yiyi Zhou}, \bibinfo{person}{Yongjian Wu},
+  \bibinfo{person}{Feiyue Huang}, {and} \bibinfo{person}{Rongrong Ji}.}
+  \bibinfo{year}{2021}\natexlab{b}.
+\newblock \showarticletitle{{RSTNet}: Captioning with Adaptive Attention on
+  Visual and Non-Visual Words}. In \bibinfo{booktitle}{\emph{Proceedings of the
+  IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}}.
+\newblock
+
+
+\bibitem[Zhou et~al\mbox{.}(2020)]%
+        {zhou2020unifiedvlp}
+\bibfield{author}{\bibinfo{person}{Luowei Zhou}, \bibinfo{person}{Hamid
+  Palangi}, \bibinfo{person}{Lei Zhang}, \bibinfo{person}{Houdong Hu},
+  \bibinfo{person}{Jason~J. Corso}, {and} \bibinfo{person}{Jianfeng Gao}.}
+  \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{Unified Vision-Language Pre-Training for Image
+  Captioning and {VQA}}. In \bibinfo{booktitle}{\emph{Proceedings of the AAAI
+  Conference on Artificial Intelligence}}.
+\newblock
+
+
+\end{thebibliography}

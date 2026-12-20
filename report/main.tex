@@ -1,523 +1,826 @@
 %%
-%% This is file `main.tex' based on `sample-sigconf.tex' (q.v. for spurce of that,
+%% Báo cáo Đồ án 2.4: Khảo sát sinh câu chú thích từ ảnh (Image2Text)
+%% Template: ACM sigconf (acmart.cls) hỗ trợ Tiếng Việt (pdfLaTeX T5 & XeLaTeX)
 %%
-%% IMPORTANT NOTICE:
-%% 
-%% For the copyright see the original source file `sample-sigconf.tex'
-%% in the `Sample' folder.
-%%
-%% For distribution of the original source see the terms
-%% for copying and modification in the file samples.dtx.
-%% 
-%% This generated file may be distributed as long as the
-%% original source files, as listed above, are part of the
-%% same distribution. (The sources need not necessarily be
-%% in the same archive or directory.)
-%%
-%% Commands for TeXCount
-%TC:macro \cite [option:text,text]
-%TC:macro \citep [option:text,text]
-%TC:macro \citet [option:text,text]
-%TC:envir table 0 1
-%TC:envir table* 0 1
-%TC:envir tabular [ignore] word
-%TC:envir displaymath 0 word
-%TC:envir math 0 word
-%TC:envir comment 0 0
-%%
-%%
-%% The first command in your LaTeX source must be the \documentclass command.
+\documentclass[sigconf,nonacm]{acmart}
 
-%% NOTE that a single column version is required for 
-%% submission and peer review. This can be done by changing
-%% the \doucmentclass[...]{acmart} in this template to 
-%%\documentclass[manuscript,review,anonymous]{acmart}
-%% This version is used for drafting and final submission
-\documentclass[sigconf]{acmart}
+%% Cấu hình Tiếng Việt tương thích cả pdfLaTeX (Overleaf/MiKTeX) và XeLaTeX/LuaLaTeX
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T5]{fontenc}
+  \usepackage{tgtermes}
+  \usepackage[scale=0.92]{tgheros}
+  \usepackage[scale=0.88]{tgcursor}
+\fi
+\usepackage[vietnamese]{babel}
 
+%% Các gói hỗ trợ bảng biểu, thuật toán và sơ đồ vector
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, fit, backgrounds, calc}
 
-%% 
-%% To ensure 100% compatibility, please check the white list of
-%% approved LaTeX packages to be used with the Master Article Template at
-%% https://www.acm.org/publications/taps/whitelist-of-latex-packages 
-%% before creating your document. The white list page provides 
-%% information on how to submit additional LaTeX packages for 
-%% review and adoption.
-%% Fonts used in the template cannot be substituted; margin 
-%% adjustments are not allowed.
+%% Việt hóa tiêu đề chuẩn của acmart và algorithm
+\addto\captionsvietnamese{%
+  \renewcommand{\abstractname}{Tóm tắt}%
+  \renewcommand{\keywordsname}{Từ khóa}%
+  \renewcommand{\refname}{Tài liệu tham khảo}%
+  \renewcommand{\figurename}{Hình}%
+  \renewcommand{\tablename}{Bảng}%
+}
+\renewcommand{\keywordsname}{Từ khóa}
+\floatname{algorithm}{Giải thuật}
+\renewcommand{\algorithmicrequire}{\textbf{Đầu vào:}}
+\renewcommand{\algorithmicensure}{\textbf{Đầu ra:}}
 
-%%
-%% \BibTeX command to typeset BibTeX logo in the docs
-\AtBeginDocument{%
-  \providecommand\BibTeX{{%
-    \normalfont B\kern-0.5em{\scshape i\kern-0.25em b}\kern-0.8em\TeX}}}
+%% Tinh chỉnh khoảng trống bảng/hình và danh mục tham khảo để cân đối số trang
+\setlength{\textfloatsep}{7pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\bibsep}{1pt plus 0.5pt}
 
-%% Rights management information.  This information is sent to you
-%% when you complete the rights form.  These commands have SAMPLE
-%% values in them; it is your responsibility as an author to replace
-%% the commands and values with those provided to you when you
-%% complete the rights form.
-% \setcopyright{acmlicensed}
-% \copyrightyear{2024}
-% \acmYear{2024}
-% \acmDOI{XXXXXXX.XXXXXXX}
+%% Tắt khung copyright mẫu và giữ tiêu đề hội nghị/môn học gọn gàng
+\settopmatter{printacmref=false, printfolios=true}
+\acmConference[DIVP 24TGMT]{Đồ án Môn học Xử lý Ảnh và Video Số}{2026}{TP. Hồ Chí Minh, Việt Nam}
 
-%% These commands are for a PROCEEDINGS abstract or paper.
-% \acmConference[DIVP 24TGMT]{}{}{}
-\acmConference[DIVP 24TGMT]{}{}{}
-%
-%  Uncomment \acmBooktitle if th title of the proceedings is different
-%  from ``Proceedings of ...''!
-%
-%\acmBooktitle{Woodstock '18: ACM Symposium on Neural Gaze Detection,
-%  June 03--05, 2018, Woodstock, NY} 
-% \acmISBN{978-1-4503-XXXX-X/18/06}
-
-
-%%
-%% Submission ID.
-%% Use this when submitting an article to a sponsored event. You'll
-%% receive a unique submission ID from the organizers
-%% of the event, and this ID should be used as the parameter to this command.
-%%\acmSubmissionID{123-A56-BU3}
-
-%%
-%% For managing citations, it is recommended to use bibliography
-%% files in BibTeX format.
-%%
-%% You can then either use BibTeX with the ACM-Reference-Format style,
-%% or BibLaTeX with the acmnumeric or acmauthoryear sytles, that include
-%% support for advanced citation of software artefact from the
-%% biblatex-software package, also separately available on CTAN.
-%%
-%% Look at the sample-*-biblatex.tex files for templates showcasing
-%% the biblatex styles.
-%%
-
-%%
-%% The majority of ACM publications use numbered citations and
-%% references.  The command \citestyle{authoryear} switches to the
-%% "author year" style.
-%%
-%% If you are preparing content for an event
-%% sponsored by ACM SIGGRAPH, you must use the "author year" style of
-%% citations and references.
-%% Uncommenting
-%% the next command will enable that style.
-%%\citestyle{acmauthoryear}
-
-%%
-%% end of the preamble, start of the body of the document source.
-
-%% % Location of your graphics files for figures, here a sub-folder to the main project folder
-\graphicspath{{./images/}} 
-
+\graphicspath{{./images/}}
 
 \begin{document}
 
-%%
-%% The "title" command has an optional parameter,
-%% allowing the author to define a "short title" to be used in page headers.
-\title{Survey on Image2Text}
+\title[Khảo sát sinh câu chú thích từ ảnh (Image2Text)]{Khảo sát sinh câu chú thích từ ảnh (Image2Text) dựa vào mô hình Diffusion, mô hình ngôn ngữ trực quan BLIP-2 và mô hình ngôn ngữ lớn đa phương thức LLaVA}
 
-%%
-%% The "author" command and its associated commands are used to define
-%% the authors and their affiliations.
-%% Of note is the shared affiliation of the first two authors, and the
-%% "authornote" and "authornotemark" commands
-%% used to denote shared contribution to the research.
-\author{Nguyen Tuan An}
-\authornotemark[1]
+\author{Nguyễn Tuấn An}
+\authornote{Các thành viên nhóm thực hiện có đóng góp tương đương.}
 \email{24127011@student.hcmus.edu.vn}
 \affiliation{%
-    \institution{University of Science}
-    \city{Ho Chi Minh City}
-    \country{Vietnam}
-    \email{larst@affiliation.org}
+  \institution{Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM}
+  \city{TP. Hồ Chí Minh}
+  \country{Việt Nam}
 }
 
-\author{Pham Dinh Gia Khanh}
+\author{Phạm Đình Gia Khánh}
 \authornotemark[1]
 \email{24127420@student.hcmus.edu.vn}
 \affiliation{%
-    \institution{University of Science}
-    \city{Ho Chi Minh City}
-    \country{Vietnam}
-    \email{larst@affiliation.org}
+  \institution{Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM}
+  \city{TP. Hồ Chí Minh}
+  \country{Việt Nam}
 }
 
-\author{Vo An Phu}
+\author{Võ An Phú}
 \authornotemark[1]
 \email{24127494@student.hcmus.edu.vn}
 \affiliation{%
-    \institution{University of Science}
-    \city{Ho Chi Minh City}
-    \country{Vietnam}
+  \institution{Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM}
+  \city{TP. Hồ Chí Minh}
+  \country{Việt Nam}
 }
 
-\author{Ly  Quoc Ngoc}
+\author{Lý Quốc Ngọc}
+\authornote{Giảng viên hướng dẫn.}
 \affiliation{%
-    \institution{University of Science}
-    \city{Ho Chi Minh City}
-    \country{Vietnam}
+  \institution{Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM}
+  \city{TP. Hồ Chí Minh}
+  \country{Việt Nam}
 }
 
+\renewcommand{\shortauthors}{Nguyễn Tuấn An và cộng sự}
 
-%% By default, the full list of authors will be used in the page
-%% headers. Often, this list is too long, and will overlap
-%% other information printed in the page headers. This command allows
-%% the author to define a more concise list
-%% of authors' names for this purpose.
-% \renewcommand{\shortauthors}{Nguyen, et al.}
-
-%%
-%% The abstract is a short summary of the work to be presented in the
-%% article.
 \begin{abstract}
-Image captioning, or Image-to-Text (Image2Text), is a fundamental task bridging computer vision and natural language processing that aims to generate fluent, faithful, and contextually rich textual descriptions of visual content. With rapid advancements in generative artificial intelligence and large-scale pre-training, the field has evolved beyond conventional encoder-decoder pipelines toward diverse multimodal architectures. This survey systematically examines and compares three prominent paradigms shaping modern Image2Text generation: Diffusion Models, which enable parallel non-autoregressive caption synthesis via iterative denoising; Vision-Language Models (VLMs), represented by BLIP-2, which efficiently bridge frozen visual encoders and language models through lightweight querying mechanisms; and Multimodal Large Language Models (MLLMs), exemplified by LLaVA, which leverage visual instruction tuning to produce detailed, reasoning-driven descriptions. We analyze these approaches across core dimensions including architectural design, cross-modal alignment strategies, decoding mechanisms, descriptive richness, and computational overhead. Furthermore, we review standard benchmark datasets and the evolution of evaluation metrics—from traditional n-gram overlap scores to learnable and MLLM-based evaluators—highlighting critical challenges such as metric sensitivity to longer captions and object hallucination. Through comparative analysis and empirical evaluation, this report clarifies the trade-offs of each paradigm and offers practical guidance for selecting suitable Image2Text architectures across real-world applications. 
+Sinh câu chú thích từ ảnh (\emph{Image Captioning} hay \emph{Image2Text}) là bài toán giao thoa cốt lõi giữa Thị giác Máy tính và Xử lý Ngôn ngữ Tự nhiên, nhằm chuyển đổi nội dung thị giác thành câu mô tả mạch lạc, trung thực và giàu ngữ cảnh. Trước sự phát triển nhanh của trí tuệ nhân tạo tạo sinh, lĩnh vực này đã vượt khỏi mô hình mã hóa--giải mã truyền thống sang ba hướng tiếp cận hiện đại: mô hình ngôn ngữ trực quan (\emph{Vision-Language Model -- VLM}) tiêu biểu là \textbf{BLIP-2}, mô hình ngôn ngữ lớn đa phương thức (\emph{Multimodal LLM -- MLLM}) tiêu biểu là \textbf{LLaVA}, và mô hình khuếch tán (\emph{Diffusion Models}) giải mã phi tự hồi quy. Báo cáo này xây dựng khung bài toán tổng quát 3 công đoạn kèm hệ thống ẩn số cần xác định, hệ thống hóa tiến trình phát triển từ năm 2015 đến nay, và tập trung phân tích sâu hai phương pháp trọng tâm cho bài toán chú thích ảnh là \textbf{BLIP-2} và \textbf{LLaVA} (định vị sẵn nhánh Diffusion cho mở rộng kế tiếp). Trọng tâm phân tích làm sáng tỏ bản chất dữ liệu và quy trình huấn luyện qua từng giai đoạn, thao tác chuẩn bị đầu vào và thiết kế câu lệnh (\emph{prompt}) khi thực thi suy luận chú thích ảnh, cũng như chiến lược huấn luyện thích nghi sang miền dữ liệu mới (\emph{Domain Adaptation}). Cuối cùng, báo cáo tổng hợp thực nghiệm trên các tập chuẩn (MS-COCO, NoCaps, LLaVA-Bench), phân tích thách thức dữ liệu, độ phức tạp tính toán, hiện tượng ảo giác và mối liên hệ giữa hàm mất mát với độ đo đánh giá.
 \end{abstract}
 
-%%
-%% The code below is generated by the tool at: http://dl.acm.org/ccs.cfm
-%% Please copy and paste the code instead of the example below.
-%%
-% \begin{CCSXML}
-% <ccs2012>
-%  <concept>
-%   <concept_id>00000000.0000000.0000000</concept_id>
-%   <concept_desc>Do Not Use This Code, Generate the Correct Terms for Your Paper</concept_desc>
-%   <concept_significance>500</concept_significance>
-%  </concept>
-%  <concept>
-%   <concept_id>00000000.00000000.00000000</concept_id>
-%   <concept_desc>Do Not Use This Code, Generate the Correct Terms for Your Paper</concept_desc>
-%   <concept_significance>300</concept_significance>
-%  </concept>
-%  <concept>
-%   <concept_id>00000000.00000000.00000000</concept_id>
-%   <concept_desc>Do Not Use This Code, Generate the Correct Terms for Your Paper</concept_desc>
-%   <concept_significance>100</concept_significance>
-%  </concept>
-%  <concept>
-%   <concept_id>00000000.00000000.00000000</concept_id>
-%   <concept_desc>Do Not Use This Code, Generate the Correct Terms for Your Paper</concept_desc>
-%   <concept_significance>100</concept_significance>
-%  </concept>
-% </ccs2012>
-% \end{CCSXML}
+\keywords{Image2Text, Image Captioning, BLIP-2, LLaVA, Vision-Language Models, Multimodal LLM, Domain Adaptation}
 
-% \ccsdesc[500]{Do Not Use This Code~Generate the Correct Terms for Your Paper}
-% \ccsdesc[300]{Do Not Use This Code~Generate the Correct Terms for Your Paper}
-% \ccsdesc{Do Not Use This Code~Generate the Correct Terms for Your Paper}
-% \ccsdesc[100]{Do Not Use This Code~Generate the Correct Terms for Your Paper}
-
-%%
-%% Keywords. The author(s) should pick words that accurately describe
-%% the work being presented. Separate the keywords with commas.
-\keywords{Image2Text, Image Captioning}
-
-%% The following are not a requirement, delete if not using
-% \received{20 February 2024}  %% inital submission date
-% \received[revised]{12 March 2024} %% interim new draft
-% \received[accepted]{5 June 2024}  %% publication version
-
-%%
-%% This command processes the author and affiliation and title
-%% information and builds the first part of the formatted document.
 \maketitle
 
-\section{Introduction}
-\subsection{General Context}
+%% =====================================================================
+%% CHƯƠNG 1: GIỚI THIỆU
+%% =====================================================================
+\section{Giới thiệu}
+\label{sec:intro}
 
-Image captioning, also known as \textbf{Image-to-Text (Image2Text)}, is a core task at the intersection of Computer Vision and Natural Language Processing that aims to generate natural language descriptions accurately and coherently reflecting the visual content of an image. Unlike traditional recognition tasks that only assign discrete labels or localize bounding boxes, image captioning requires a system to comprehend global scene context, entity attributes, and inter-object relationships, translating unstructured visual signals into grammatically sound sentences.
+\subsection{Bối cảnh chung}
+\label{sec:intro-context}
 
-The development of this field has undergone several major architectural shifts:
+Sinh câu chú thích từ ảnh (\emph{Image Captioning}, hay \emph{Image2Text}) là bài toán trọng tâm nằm ở giao điểm giữa Thị giác Máy tính (\emph{Computer Vision}) và Xử lý Ngôn ngữ Tự nhiên (\emph{Natural Language Processing}), hướng tới mục tiêu tự động tạo ra mô tả bằng ngôn ngữ tự nhiên phản ánh chính xác nội dung của một bức ảnh đầu vào. Khác với các tác vụ nhận dạng rời rạc như phân loại ảnh hay phát hiện đối tượng chỉ xuất nhãn lớp hoặc khung giới hạn (\emph{bounding box}), bài toán sinh chú thích ảnh đòi hỏi hệ thống đồng thời nhận diện thực thể, hiểu thuộc tính, nắm bắt quan hệ không gian--hành động giữa các đối tượng và diễn đạt thành câu đúng ngữ pháp.
 
+Về mặt kiến trúc, sự phát triển của lĩnh vực Image2Text trải qua ba bước chuyển lớn:
 \begin{itemize}
-    \item \textbf{Traditional Stage:} Early captioning systems primarily relied on predefined sentence templates or Encoder-Decoder architectures combining Convolutional Neural Networks (CNNs) for visual feature extraction with Recurrent Neural Networks (RNNs/LSTMs) for sequential word generation.
-    \item \textbf{Transformer and Large-Scale Pre-Training Stage:} The introduction of self-attention mechanisms, Vision Transformers (ViTs), and multimodal contrastive learning frameworks (such as CLIP) helped overcome long-range sequence dependency bottlenecks and substantially improved semantic alignment between image regions and text tokens.
-    \item \textbf{Modern Generative AI and Multimodal Era:} In recent years, Image2Text has seen rapid progress across three prominent paradigms: (1) \textbf{Vision-Language Models (VLMs)} such as \textbf{BLIP-2}, which employ a lightweight bridging module to efficiently connect frozen visual encoders with language models; (2) \textbf{Multimodal Large Language Models (MLLMs)} such as \textbf{LLaVA}, which leverage the broad reasoning capabilities of LLMs via visual instruction tuning to produce long, richly detailed descriptions; and (3) \textbf{Diffusion Models}, originally pioneered for image synthesis and now extended to text generation as a promising non-autoregressive captioning mechanism.
+    \item \textbf{Giai đoạn truyền thống (CNN--RNN):} Dựa trên khung mã hóa--giải mã (\emph{Encoder--Decoder}), sử dụng mạng tích chập (CNN) trích xuất đặc trưng ảnh và mạng hồi quy (RNN/LSTM) sinh tuần tự từng từ~\cite{vinyals2015show,xu2015show}.
+    \item \textbf{Giai đoạn Transformer và tiền huấn luyện quy mô lớn (VLP):} Ứng dụng cơ chế tự chú ý (\emph{Self-Attention}), Vision Transformer (ViT) và tiền huấn luyện trên hàng triệu cặp ảnh--văn bản giúp cải thiện mạnh căn chỉnh ngữ nghĩa và chất lượng câu ngắn chuẩn mực~\cite{cornia2020m2,zhang2021vinvl,wang2022simvlm}.
+    \item \textbf{Giai đoạn mô hình nền tảng đa phương thức và tạo sinh hiện đại:} Nổi bật với ba hướng tiếp cận chính: (1) \textbf{Mô hình ngôn ngữ trực quan (VLM)} như \textbf{BLIP-2}~\cite{li2023blip2}, sử dụng cầu nối gọn nhẹ (Q-Former) liên kết bộ mã hóa ảnh và mô hình ngôn ngữ lớn (LLM) đang đóng băng; (2) \textbf{Mô hình ngôn ngữ lớn đa phương thức (MLLM)} như \textbf{LLaVA}~\cite{liu2023llava,liu2024llava15}, áp dụng tinh chỉnh theo chỉ dẫn thị giác (\emph{Visual Instruction Tuning}) để sinh chú thích có thể điều khiển độ dài và mức độ chi tiết qua câu lệnh; và (3) \textbf{Mô hình khuếch tán (Diffusion Models)}~\cite{luo2023scdnet,wang2024ladic}, mở ra hướng sinh câu song song phi tự hồi quy thông qua quá trình khử nhiễu lặp.
 \end{itemize}
 
-\subsection{Research Motivation}
+\subsection{Động lực nghiên cứu}
+\label{sec:intro-motivation}
 
-The rapid proliferation of modern generative architectures creates an urgent need to systematically examine, compare, and evaluate contemporary Image2Text approaches from both theoretical and applied perspectives.
-
-\subsubsection*{Scientific Significance}
-
+\subsubsection*{Ý nghĩa khoa học}
 \begin{itemize}
-    \item \textbf{Elucidating Multimodal Fusion Mechanisms:} Comparing three representative paradigms---\textbf{Diffusion Models}, \textbf{BLIP-2} (VLM), and \textbf{LLaVA} (MLLM)---provides deep insight into how each architecture bridges the semantic gap between continuous visual representations and discrete linguistic spaces.
-    \item \textbf{Exploring Shifts from Autoregressive to Parallel Generation and Contextual Reasoning:} Examining these models side by side highlights the contrast between traditional left-to-right autoregressive token generation (in VLMs and MLLMs) and iterative parallel denoising (in Diffusion models), clarifying trade-offs in grammatical fluency, lexical diversity, and computational overhead.
-    \item \textbf{Addressing Evaluation Challenges and Hallucinations:} Modern models such as LLaVA typically generate much longer and more detailed descriptions than traditional systems, causing conventional n-gram overlap metrics (such as BLEU and CIDEr) to lose reliability while introducing object and relational hallucinations. This survey clarifies the interplay between model architecture, caption length, and the validity of current evaluation metrics.
+    \item \textbf{Làm sáng tỏ cơ chế cầu nối đa phương thức:} So sánh trực tiếp hai thiết kế đối lập giữa \textbf{BLIP-2} (nén đặc trưng ảnh qua nút cổ chai truy vấn giữa hai mô hình đóng băng) và \textbf{LLaVA} (chiếu trực tiếp toàn bộ lưới mảnh ảnh và tinh chỉnh LLM theo chỉ dẫn) giúp làm rõ cách thu hẹp khoảng cách ngữ nghĩa (\emph{semantic gap}) giữa tín hiệu thị giác liên tục và ngôn ngữ rời rạc.
+    \item \textbf{Làm rõ bản chất dữ liệu học và tương tác khi suy luận:} Sự khác biệt giữa câu chú thích ngắn kiểu cổ điển và mô tả chi tiết theo ngữ cảnh không chỉ đến từ kiến trúc mạng mà bắt nguồn trực tiếp từ cấu trúc dữ liệu huấn luyện (cặp ảnh--chú thích thô so với dữ liệu chỉ dẫn tổng hợp) và cách cung cấp tiền tố/câu lệnh (\emph{prompt}) khi suy luận.
+    \item \textbf{Giải mã thách thức đánh giá và ảo giác đối tượng:} Các MLLM như LLaVA sinh câu dài và giàu chi tiết khiến độ đo dựa trên trùng khớp $n$-gram truyền thống (BLEU, CIDEr) suy giảm nghiêm trọng, đồng thời làm lộ rõ hiện tượng \emph{ảo giác đối tượng} (\emph{object hallucination})~\cite{sarto2025evaluation}. Khảo sát giúp kết nối chặt chẽ giữa hàm mất mát huấn luyện và hệ thống độ đo đánh giá hiện đại.
 \end{itemize}
 
-\subsubsection*{Practical Significance}
-
+\subsubsection*{Ý nghĩa thực tiễn}
 \begin{itemize}
-    \item \textbf{Enhancing Digital Accessibility:} High-accuracy Image2Text systems automatically translate visual content across websites, digital documents, and physical surroundings into descriptive audio, improving information access for visually impaired users.
-    \item \textbf{Automating Multimedia Indexing and Semantic Retrieval:} Automated caption generation supplies rich metadata for large-scale image and video repositories, directly supporting semantic search, content moderation, and search engine optimization (SEO).
-    \item \textbf{Providing Perceptual Interfaces for Autonomous Systems:} Reliable visual description serves as a foundational communication module enabling autonomous agents, smart surveillance systems, multimodal virtual assistants, and educational or medical tools to interpret and report visual states to human users.
+    \item \textbf{Tăng cường khả năng tiếp cận thông tin số:} Tự động chuyển nội dung hình ảnh trên web, tài liệu và môi trường xung quanh thành mô tả văn bản/âm thanh hỗ trợ người khiếm thị.
+    \item \textbf{Tự động hóa lập chỉ mục và tìm kiếm đa phương tiện:} Sinh siêu dữ liệu ngữ nghĩa cho kho ảnh, thương mại điện tử và hệ thống quản lý nội dung quy mô lớn.
+    \item \textbf{Thích nghi cho các miền ứng dụng chuyên biệt:} Hiểu rõ quy trình huấn luyện và chuyển miền (\emph{Domain Adaptation}) giúp triển khai hiệu quả bài toán sinh chú thích trên dữ liệu đặc thù như y tế (mô tả ảnh X-quang), giao thông thông minh hoặc ngôn ngữ tiếng Việt với chi phí GPU hợp lý.
 \end{itemize}
 
-\subsection{Problem Statement}
+\subsection{Phát biểu bài toán}
+\label{sec:intro-problem}
 
-\subsubsection*{Inputs and Outputs}
-
-The problem inputs and outputs are defined at two distinct levels—the overarching survey objective and the downstream application task:
-
-% Mục tiêu đồ án
+\subsubsection*{Đầu vào và Đầu ra}
+Bài toán được xác định ở hai cấp độ:
 \begin{enumerate}
-    \item \textbf{Survey-Level Perspective (Project Objective):}
+    \item \textbf{Cấp độ khảo sát đồ án:} Đầu vào là các công trình nền tảng, kiến trúc mô hình và chuẩn đánh giá hiện đại trong lĩnh vực Image2Text (ưu tiên trọng tâm BLIP-2 và LLaVA, định vị khung cho Diffusion); đầu ra là bức tranh có hệ thống về nguyên lý, dữ liệu huấn luyện, quy trình suy luận, chiến lược chuyển miền và đối chiếu thực nghiệm.
+    \item \textbf{Cấp độ bài toán ứng dụng (Image2Text):}
     \begin{itemize}
-        \item \textbf{Input:} Foundational research papers, model architectures, and benchmark evaluations across three modern Image2Text paradigms, including Diffusion-based captioning models, Vision-Language Models (e.g., BLIP-2), and Multimodal Large Language Models (e.g., LLaVA).
-        \item \textbf{Output:} A deep mechanistic understanding of how each paradigm bridges visual and linguistic modalities, paired with a systematic, multi-dimensional comparison of their strengths, limitations, and practical trade-offs.
-    \end{itemize}
-
-% Mục tiêu ứng dụng (bài toán Image2Text)
-    \item \textbf{Application-Level Perspective (Image-to-Text Task):}
-    \begin{itemize}
-        \item \textbf{Input:} A digital image $I \in \mathbb{R}^{H \times W \times C}$, where $H$, $W$, and $C$ denote image height, width, and color channels, respectively. For architectures supporting interactive conditioning such as VLMs and MLLMs, the input may optionally include a textual prompt $P$ specifying desired length, focus, or stylistic constraints.
-        \item \textbf{Output:} A sequence of natural language tokens $Y = (y_1, y_2, \dots, y_T)$ of length $T$ that satisfies three primary criteria: (1) grammatical fluency and natural readability; (2) faithfulness to the visual content without hallucinated details; and (3) comprehensive coverage of salient objects, attributes, and scene context in $I$.
-        \item \textbf{Mathematical Formulation:} The task is formulated as estimating the conditional probability distribution of a text sequence given visual inputs to find the optimal caption $Y^*$:
-        \[
-            Y^* = \arg\max_{Y} P(Y \mid I, P; \theta)
-        \]
-        where $\theta$ represents the learned parameters of the model.
+        \item \textbf{Đầu vào:} Một ảnh số $I \in \mathbb{R}^{H \times W \times C}$ (với $H, W, C$ là chiều cao, chiều rộng và số kênh màu) kèm câu lệnh văn bản tùy chọn (\emph{prompt}) $P$ quy định độ dài, phong cách hoặc khía cạnh cần mô tả.
+        \item \textbf{Đầu ra:} Chuỗi từ ngôn ngữ tự nhiên $Y = (y_1, \dots, y_T)$ độ dài $T$, đáp ứng ba yêu cầu: (i) đúng ngữ pháp và tự nhiên; (ii) trung thực với nội dung ảnh $I$ (không sinh chi tiết ảo giác); và (iii) bao quát đối tượng nổi bật, thuộc tính và quan hệ ngữ cảnh.
+        \item \textbf{Mô hình hóa toán học:} Tìm chuỗi chú thích tối ưu $Y^*$ cực đại hóa phân phối xác suất có điều kiện:
+        \begin{equation}
+            Y^* = \arg\max_{Y} P(Y \mid I, P; \theta),
+            \label{eq:problem-formulation}
+        \end{equation}
+        trong đó $\theta = \{\phi_v, \phi_b, \phi_l\}$ là tập toàn bộ tham số của hệ thống phân bổ qua ba công đoạn chính.
     \end{itemize}
 \end{enumerate}
 
-% Framework chung (chưa đi vào phương pháp cụ thể)
-\subsubsection*{General System Framework}
+\subsubsection*{Framework tổng quát 3 công đoạn và các ẩn số cần tìm}
+Ở mức khái quát hóa hệ thống --- \emph{chưa gắn cứng vào bất kỳ phương pháp cụ thể nào} --- một quy trình sinh câu chú thích từ ảnh hoàn chỉnh gồm khâu tiền xử lý đầu vào, \textbf{ba công đoạn lõi} $h_{\phi_l} \circ g_{\phi_b} \circ f_{\phi_v}$, và khâu hậu xử lý/đánh giá đầu ra (Hình~\ref{fig:general-framework}). Mỗi công đoạn lõi gắn với các \textbf{ẩn số toán học và thiết kế cần xác định} như sau:
 
-At a high level---prior to specializing in model-specific implementations---a modern image captioning pipeline consists of four main stages:
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+    node distance=0.45cm,
+    box/.style={rectangle, draw=black!75, rounded corners=3pt, fill=blue!5, text width=7.5cm, align=left, font=\footnotesize, inner sep=5pt},
+    io/.style={rectangle, draw=black!60, dashed, rounded corners=2pt, fill=gray!8, text width=7.5cm, align=center, font=\footnotesize, inner sep=4pt},
+    arr/.style={-{Stealth[length=2.2mm]}, thick, black!75}
+]
+\node[io] (in) {\textbf{Đầu vào:} Ảnh $I \in \mathbb{R}^{H\times W\times C}$ (đã chuẩn hóa) + Prompt tùy chọn $P$};
+\node[box, below=of in] (s1) {\textbf{Công đoạn 1 -- Mã hóa đặc trưng thị giác $f_{\phi_v}$:} $V = f_{\phi_v}(I) \in \mathbb{R}^{N_v \times d_v}$ \\ \textit{Ẩn số:} Tham số $\phi_v$, độ phân giải/cấu trúc đặc trưng $(N_v, d_v)$.};
+\node[box, below=of s1] (s2) {\textbf{Công đoạn 2 -- Liên kết \& căn chỉnh đa phương thức $g_{\phi_b}$:} $H_v = g_{\phi_b}(V) \in \mathbb{R}^{M \times d_t}$ \\ \textit{Ẩn số:} Tham số cầu nối $\phi_b$, cơ chế ánh xạ và số token nén $M$.};
+\node[box, below=of s2] (s3) {\textbf{Công đoạn 3 -- Giải mã sinh ngôn ngữ $h_{\phi_l}$:} $\hat{Y} = h_{\phi_l}(H_v, P)$ \\ \textit{Ẩn số:} Tham số bộ giải mã $\phi_l$, hàm mất mát $\mathcal{L}(\theta)$ và chiến lược giải mã $Y^*$.};
+\node[io, below=of s3] (out) {\textbf{Đầu ra \& Đánh giá:} Chuỗi chú thích $Y = (y_1, \dots, y_T)$ (hậu xử lý, chấm điểm)};
+
+\draw[arr] (in) -- (s1);
+\draw[arr] (s1) -- (s2);
+\draw[arr] (s2) -- (s3);
+\draw[arr] (s3) -- (out);
+\end{tikzpicture}
+\caption{Framework tổng quát 3 công đoạn của hệ thống Image2Text và các ẩn số cần tìm ở từng công đoạn (độc lập phương pháp cụ thể).}
+\Description{Sơ đồ khối dọc mô tả khung hệ thống Image2Text tổng quát gồm đầu vào ảnh và prompt, ba công đoạn mã hóa thị giác, căn chỉnh đa phương thức, giải mã ngôn ngữ kèm ẩn số từng công đoạn, và đầu ra câu chú thích.}
+\label{fig:general-framework}
+\end{figure}
 
 \begin{enumerate}
-    \item \textbf{Visual Preprocessing and Feature Encoding:} The input image $I$ is resized, normalized, and partitioned into visual regions or patches before passing through a visual encoder, transforming raw pixel grids into high-dimensional semantic feature vectors.
-    \item \textbf{Cross-Modal Alignment:} Because visual and textual features reside in distinct representation spaces, a projection layer or cross-attention bridging module maps, compresses, or aligns visual embeddings into a space compatible with the language decoder.
-    \item \textbf{Caption Decoding and Generation:} Conditioned on the aligned visual representations (and optional prompt embeddings), the decoder synthesizes the output token sequence via an architecture-specific generation strategy, such as autoregressive token prediction or iterative denoising.
-    \item \textbf{Post-Processing and Evaluation:} Generated tokens are detokenized into human-readable text with special control tokens removed, and the resulting descriptions are assessed through quantitative metrics (reference-based or reference-free) alongside qualitative inspection.
+    \item \textbf{Công đoạn 1 -- Mã hóa đặc trưng thị giác ($f_{\phi_v}$):} Biến đổi ảnh thô $I$ (sau khi đổi kích thước và chuẩn hóa) thành biểu diễn đặc trưng ngữ nghĩa $V = f_{\phi_v}(I) \in \mathbb{R}^{N_v \times d_v}$.
+    \emph{Ẩn số cần tìm:} Tập tham số bộ mã hóa $\phi_v$ (huấn luyện toàn phần hay kế thừa đóng băng) và cấu trúc phân rã đặc trưng $(N_v, d_v)$ sao cho bảo toàn được đối tượng, thuộc tính và quan hệ không gian của cảnh.
+    \item \textbf{Công đoạn 2 -- Liên kết và căn chỉnh đa phương thức ($g_{\phi_b}$):} Chuyển đổi $V$ từ không gian thị giác chiều $d_v$ sang không gian biểu diễn tương thích với bộ giải mã ngôn ngữ: $H_v = g_{\phi_b}(V) \in \mathbb{R}^{M \times d_t}$.
+    \emph{Ẩn số cần tìm:} Hàm ánh xạ/căn chỉnh $g_{\phi_b}$ với tập tham số cầu nối $\phi_b$ và độ dài biểu diễn $M$ ($M \ll N_v$ nếu nén thông tin hoặc $M = N_v$ nếu giữ nguyên phân giải) cân bằng giữa độ giàu ngữ nghĩa và chi phí tính toán.
+    \item \textbf{Công đoạn 3 -- Giải mã sinh câu chú thích có điều kiện ($h_{\phi_l}$):} Dựa vào biểu diễn đã căn chỉnh $H_v$ và câu lệnh điều khiển $P$ (nếu có) để sinh chuỗi từ $Y = (y_1, \dots, y_T)$, sau đó giải mã ngược token (\emph{detokenization}) và loại bỏ ký tự điều khiển.
+    \emph{Ẩn số cần tìm:} Tập tham số bộ giải mã ngôn ngữ $\phi_l$, hàm mất mát $\mathcal{L}(\theta)$ tối ưu hóa tham số trong giai đoạn học, và chiến lược tìm kiếm/suy luận tối ưu ra chuỗi $Y^*$ trong không gian chuỗi từ rời rạc.
 \end{enumerate}
 
-\subsection{Contributions}
+\subsubsection*{Tập dữ liệu chuẩn}
+Các hệ thống Image2Text hiện đại thường được kiểm chứng trên hai nhóm tập dữ liệu chuẩn: (i) chuẩn chú thích ngắn truyền thống gồm \textbf{MS-COCO}~\cite{lin2014coco} (nhãn ngắn chuẩn mực) và \textbf{NoCaps}~\cite{agrawal2019nocaps} (kiểm tra tổng quát hóa sang đối tượng mới ngoài miền); (ii) chuẩn mô tả chi tiết và chống ảo giác gồm \textbf{LLaVA-Bench}~\cite{liu2023llava} và \textbf{FOIL}~\cite{shekhar2017foil}. Các tập dữ liệu và thách thức đi kèm sẽ được phân tích chi tiết ở Chương~\ref{sec:exp}.
 
-This survey report aims to deliver four core contributions:
+\subsection{Đóng góp của báo cáo}
+\label{sec:intro-contrib}
 
+Báo cáo tập trung vào bốn đóng góp chính, ngắn gọn và có trọng tâm:
 \begin{itemize}
-    \item \textbf{Systematizing Theoretical Foundations:} Presenting a structured overview of the architectures, operating principles, and vision-language alignment mechanisms underlying three modern Image2Text paradigms: \textbf{Diffusion Models}, \textbf{BLIP-2} (VLM), and \textbf{LLaVA} (Multimodal LLM).
-    \item \textbf{Conducting Multi-Dimensional Comparative Analysis:} Contrasting the similarities, core architectural differences, strengths, and limitations of each approach across training strategies, decoding mechanisms, descriptive richness, output controllability, and computational cost.
-    \item \textbf{Synthesizing Evaluation Benchmarks and Open Challenges:} Reviewing standard datasets and the evolution of evaluation metrics---from traditional rule-based scores to learnable and MLLM-based evaluators---while examining metric degradation on long captions and model hallucination phenomena.
-    \item \textbf{Providing Empirical Comparisons and Model Selection Guidelines:} Conducting comparative experiments and qualitative visualizations on standard benchmarks to offer practical guidance for selecting suitable architectures based on specific deployment requirements.
+    \item \textbf{Chuẩn hóa khung bài toán và hệ ẩn số:} Xác lập framework tổng quát 3 công đoạn kèm ẩn số toán học ở từng công đoạn làm trục so sánh thống nhất xuyên suốt toàn bài.
+    \item \textbf{Hệ thống hóa tiến hóa và nút thắt của các giải pháp SOTA:} Đối chiếu các thế hệ mô hình từ giai đoạn 2015--2022 đến các hướng hiện đại (BLIP-2, LLaVA, Diffusion) theo cả độ chính xác ngữ nghĩa lẫn độ phức tạp tính toán.
+    \item \textbf{Phân tích sâu BLIP-2 và LLaVA thuần túy cho Image Captioning:} Làm rõ cấu trúc dữ liệu và quy trình huấn luyện từng giai đoạn, thao tác vận hành và thiết kế \emph{prompt} khi thực hiện chú thích ảnh, đồng thời xây dựng quy trình 3 bước huấn luyện thích nghi sang miền dữ liệu mới (\emph{Domain Adaptation}).
+    \item \textbf{Đánh giá thực nghiệm đa chiều và mã nguồn minh họa:} Phân tích mối liên hệ giữa hàm mất mát và độ đo đánh giá (lý giải hiện tượng sụp đổ CIDEr ở câu dài), đánh giá ảo giác và cung cấp kịch bản Python minh họa thực thi BLIP-2 và LLaVA-1.5.
 \end{itemize}
 
-\section{Related Work}
+%% =====================================================================
+%% CHƯƠNG 2: CÁC CÔNG TRÌNH NGHIÊN CỨU LIÊN QUAN
+%% =====================================================================
+\section{Các công trình nghiên cứu liên quan}
 \label{sec:related}
-% Chọn lọc các công trình liên quan đến chủ đề.
 
-% Trình bày quá trình phát triển của các giải pháp liên quan đến chủ đề.
+Chương này hệ thống hóa tiến trình phát triển của các giải pháp sinh câu chú thích từ ảnh bằng học sâu, so sánh các công trình tiêu biểu trên cùng hệ trục 3 công đoạn đã định nghĩa tại Mục~\ref{sec:intro-problem}, và làm rõ các khuyết điểm còn tồn đọng làm động lực cho phần phương pháp ở Chương~\ref{sec:method}. Phần phân tích các công trình giai đoạn 2015--2022 kế thừa khung phân loại và kết quả đánh giá thống nhất trên MS-COCO của Stefanini và cộng sự~\cite{stefanini2023showtotell}, sau đó mở rộng trực tiếp sang thế hệ mô hình nền tảng giai đoạn 2023--nay.
 
-% Lập bảng so sánh các giải pháp dựa trên một số tiêu chí tự chọn.
-
-% Nhằm trả lời được 2 câu hỏi:
-%  Người ta đã làm gì rồi
-%  Mình muốn làm gì.
-
-
-This section reviews how deep learning-based image captioning has evolved, compares representative solutions along the general pipeline defined in Section~1, and identifies the gap that motivates this survey. Our analysis is anchored on the comprehensive survey of Stefanini et al.~\cite{stefanini2023showtotell}, whose taxonomy (visual encoding, language model, training strategy) and unified re-evaluation on COCO~\cite{lin2014coco} provide a consistent basis for comparison.
-
-\subsection{Selection of Related Works}
+\subsection{Tiêu chí chọn lọc công trình}
 \label{sec:related-selection}
 
-From the literature covered in~\cite{stefanini2023showtotell}, we compiled 25 deep learning-based captioning works published between 2015 and 2022 (Table~\ref{tab:overview}). Works were selected according to three criteria: (1)~they introduced a new principle at one of the pipeline stages (visual encoding, cross-modal connection, or caption generation) or a new training strategy; (2)~they were published at major venues (e.g., CVPR, ICCV, ECCV, ICML, NeurIPS, ICLR, AAAI, IJCAI) or are widely adopted baselines; and (3)~they report results on the COCO Karpathy test split~\cite{karpathy2015deep}, which allows direct quantitative comparison.
+Các công trình liên quan được tuyển chọn dựa trên ba tiêu chí nhất quán:
+\begin{enumerate}
+    \item Đề xuất một nguyên lý mới ở ít nhất một trong ba công đoạn của framework (mã hóa thị giác, liên kết đa phương thức, giải mã sinh ngôn ngữ) hoặc đề xuất chiến lược huấn luyện mới cho bài toán Image Captioning;
+    \item Công bố tại các hội nghị/tạp chí hàng đầu về Thị giác Máy tính và Học máy (CVPR, ICCV, ECCV, ICML, NeurIPS, ICLR, AAAI, IJCAI, TPAMI) hoặc là mô hình cơ sở chuẩn mực được trích dẫn rộng rãi;
+    \item Có số liệu đánh giá đối chứng trên tập kiểm thử \emph{COCO Karpathy}~\cite{karpathy2015deep} (hoặc chuẩn đánh giá mở rộng trên cùng tập ảnh COCO).
+\end{enumerate}
 
-The selected works are grouped into four developmental stages according to how the image is encoded and how it is connected to the language model: \textbf{Stage~1} -- global CNN features with recurrent decoders; \textbf{Stage~2} -- attention mechanisms over grids and object regions; \textbf{Stage~3} -- relational encoding through graphs and self-attention; and \textbf{Stage~4} -- large-scale vision-and-language pre-training. Within each stage, we single out the works that defined or best represent the stage; these nine \emph{representative works} (highlighted in bold in Table~\ref{tab:overview}) are Show and Tell~\cite{vinyals2015show}; Show, Attend and Tell~\cite{xu2015show}, SCST~\cite{rennie2017scst}, and Up-Down~\cite{anderson2018updown}; GCN-LSTM~\cite{yao2018gcnlstm}, SGAE~\cite{yang2019sgae}, and the Meshed-Memory Transformer~\cite{cornia2020m2}; and VinVL~\cite{zhang2021vinvl} and SimVLM~\cite{wang2022simvlm}. They are analyzed in detail in Section~\ref{sec:related-evolution} and compared in Section~\ref{sec:related-comparison}.
+Dựa trên các tiêu chí trên, chúng tôi tổng hợp năm giai đoạn phát triển (Bảng~\ref{tab:overview}), trong đó chọn lọc \textbf{9 công trình đại diện giai đoạn 2015--2022} (in đậm) cùng \textbf{3 hướng tiếp cận SOTA hiện đại} (BLIP-2, LLaVA-1.5 và Diffusion Captioning) để đối chiếu đồng nhất theo ba công đoạn của hệ thống.
 
-\subsection{Evolution of Image Captioning Solutions}
+\subsection{Quá trình phát triển của các giải pháp}
 \label{sec:related-evolution}
 
-\subsubsection{Stage 1: Global CNN Features and Recurrent Decoders (2015)}
+\subsubsection{Giai đoạn 1: Đặc trưng CNN toàn cục và bộ giải mã hồi quy (2015)}
+Các công trình tiên phong xem sinh chú thích ảnh như bài toán dịch máy từ ảnh sang văn bản. \textbf{Show and Tell}~\cite{vinyals2015show} trích xuất một vector đặc trưng toàn cục duy nhất ($N_v=1$) từ tầng cuối của GoogleNet để khởi tạo trạng thái ẩn của mạng LSTM một tầng, huấn luyện bằng hàm mất mát Cross-Entropy mức từ (\emph{XE}) và giải mã bằng \emph{beam search}. Cùng thời điểm, Karpathy và Fei-Fei~\cite{karpathy2015deep} định nghĩa chuẩn chia tập COCO Karpathy (5.000 ảnh kiểm định và 5.000 ảnh kiểm thử), trong khi m-RNN~\cite{mao2015mrnn} và LRCN~\cite{donahue2015lrcn} đưa đặc trưng VGG vào mọi bước thời gian. Hạn chế cốt lõi của giai đoạn này là nén toàn bộ ảnh vào một vector duy nhất làm mất chi tiết không gian cục bộ, đồng thời huấn luyện XE mức từ gây ra \emph{thiên lệch phơi nhiễm} (\emph{exposure bias}): lúc học mô hình luôn dựa trên từ xác thực trước đó, nhưng lúc kiểm thử phải dựa vào từ do chính nó dự đoán~\cite{ranzato2016mixer}.
 
-The first deep learning-based captioning models cast the task as machine translation: an image is ``translated'' into a sentence through an encoder-decoder architecture. In the seminal \textbf{Show and Tell} model~\cite{vinyals2015show}, the output of one of the last layers of a GoogleNet CNN is used as a single global image descriptor and fed to the initial hidden state of a single-layer LSTM, which then generates the caption word by word. The model is trained end-to-end with a word-level cross-entropy loss and decoded with beam search. In the same year, Karpathy and Fei-Fei~\cite{karpathy2015deep} conditioned a recurrent language model on global AlexNet features and defined the COCO data split that most subsequent works adopt (5{,}000 images each for validation and testing), while m-RNN~\cite{mao2015mrnn} and LRCN~\cite{donahue2015lrcn} injected global VGG features at every time step; LRCN was also the first to stack a two-layer LSTM for captioning.
+\subsubsection{Giai đoạn 2: Cơ chế chú ý trên lưới, vùng đối tượng và học tăng cường mức câu (2015--2018)}
+Để khắc phục việc mất thông tin không gian, \textbf{Show, Attend and Tell}~\cite{xu2015show} áp dụng cơ chế chú ý cộng (\emph{additive attention}) trên lưới đặc trưng không gian của VGG, tạo vector ngữ cảnh thay đổi động theo từng từ đang sinh. Adaptive Attention~\cite{lu2017knowing} bổ sung cổng canh thị giác (\emph{visual sentinel}) giúp bỏ qua đặc trưng ảnh khi sinh các từ chức năng phi thị giác. Tuy nhiên, lưới chia cố định không trùng khớp ranh giới vật thể thực.
 
-Global features are simple and compact, but compressing the whole image into one vector discards spatial detail, making it hard to produce specific and fine-grained descriptions~\cite{stefanini2023showtotell}. In addition, word-level cross-entropy training suffers from \emph{exposure bias}: during training the model always conditions on ground-truth words, whereas at inference it conditions on its own, possibly wrong, predictions~\cite{ranzato2016mixer}.
+Song song đó, để xử lý \emph{exposure bias} và độ lệch giữa hàm loss mức từ với độ đo mức câu, MIXER~\cite{ranzato2016mixer} và đặc biệt là \textbf{SCST}~\cite{rennie2017scst} đề xuất tinh chỉnh mô hình bằng Học tăng cường (\emph{Reinforcement Learning -- RL}) lấy điểm CIDEr~\cite{vedantam2015cider} làm phần thưởng chuẩn hóa theo câu giải mã tham lam (\emph{greedy baseline}). Chiến lược \emph{XE + RL} giúp CIDEr trung bình tăng vọt từ 92,3 lên 125,1~\cite{stefanini2023showtotell}, nhưng đánh đổi bằng việc suy giảm mạnh sự đa dạng từ vựng (biến thể SCST-FC chỉ sử dụng 376 từ khác biệt trên toàn tập kiểm thử).
 
-\subsubsection{Stage 2: Attention over Grids and Object Regions (2015--2018)}
+Ở công đoạn mã hóa thị giác, \textbf{Up-Down}~\cite{anderson2018updown} tạo bước ngoặt khi dùng bộ phát hiện Faster R-CNN~\cite{ren2015fasterrcnn} tiền huấn luyện trên Visual Genome~\cite{krishna2017visualgenome} để trích xuất đặc trưng từng vùng đối tượng (\emph{bottom-up}), kết hợp hai tầng LSTM chú ý từ trên xuống (\emph{top-down}). Đặc trưng vùng đối tượng đẩy CIDEr trung bình từ 105,8 (lưới) lên 121,8~\cite{stefanini2023showtotell}, song vẫn lệ thuộc bộ phát hiện tách rời và chưa mô hình hóa quan hệ tương tác giữa các vật thể.
 
-\paragraph{Attention over grid features.}
-Motivated by the loss of granularity of global features, \textbf{Show, Attend and Tell}~\cite{xu2015show} borrowed additive attention from machine translation and was the first method to attend over the spatial output grid of a convolutional layer (VGG). At each step, the previous LSTM hidden state is used to compute a weight for each grid cell, interpreted as the relative importance of that location for generating the next word; the weighted average forms a context vector that changes over time. Adaptive attention~\cite{lu2017knowing} later added a learnable ``visual sentinel'' that lets the decoder skip visual information when generating non-visual words such as ``the'' or ``of''. A remaining limitation is that the grid geometry is fixed and independent of image content: the model does not know where objects are~\cite{stefanini2023showtotell}.
+\subsubsection{Giai đoạn 3: Mã hóa quan hệ bằng đồ thị, tự chú ý và giải mã phi tự hồi quy (2018--2021)}
+Nhằm khai thác quan hệ giữa các đối tượng, \textbf{GCN-LSTM}~\cite{yao2018gcnlstm} xây dựng đồ thị ngữ nghĩa và đồ thị hình học không gian trên các vùng đối tượng, còn \textbf{SGAE}~\cite{yang2019sgae} sử dụng đồ thị cảnh (\emph{scene graph}) để truyền tri thức ngôn ngữ vào bộ mã hóa ảnh. Dù tường minh về quan hệ, đồ thị thiết kế thủ công giới hạn tương tác trong các nút lân cận.
 
-\paragraph{Sequence-level training with reinforcement learning.}
-In parallel, training strategies evolved to address exposure bias and the mismatch between word-level training and sentence-level evaluation. MIXER~\cite{ranzato2016mixer} first treated the captioner as an agent and optimized BLEU and ROUGE rewards with REINFORCE. \textbf{Self-Critical Sequence Training (SCST)}~\cite{rennie2017scst} made this practical by using the CIDEr score~\cite{vedantam2015cider} as reward and normalizing it against the reward of the model's own greedy-decoded caption, which reduces variance. Models are first trained with cross-entropy and then fine-tuned with SCST. This strategy became the most widely adopted one: across the works compiled in~\cite{stefanini2023showtotell}, methods trained with cross-entropy alone reach an average CIDEr of 92.3, versus 125.1 for those fine-tuned with reinforcement learning. The price is lower diversity: in the unified evaluation of~\cite{stefanini2023showtotell}, the FC variant of SCST uses a vocabulary of only 376 distinct words, the smallest among all evaluated models.
+Cơ chế tự chú ý của Transformer~\cite{vaswani2017attention} giải quyết triệt để giới hạn này bằng cách kết nối toàn phần mọi cặp vùng/mảnh ảnh (như ORT~\cite{herdade2019ort}, AoANet~\cite{huang2019aoanet}, X-Transformer~\cite{pan2020xlinear}). Tiêu biểu là \textbf{Meshed-Memory Transformer ($\mathcal{M}^2$)}~\cite{cornia2020m2} với bộ nhớ học được ở bộ mã hóa và cơ chế chú ý chéo dạng lưới (\emph{meshed cross-attention}) nối mọi tầng mã hóa vào bộ giải mã, đạt CIDEr 131,2 chỉ với 38,4M tham số và tỷ lệ câu mới cao (78,9\%). Tiếp nối là các kiến trúc loại bỏ dần bộ phát hiện vùng như RSTNet~\cite{zhang2021rstnet} hay CPTR~\cite{liu2021cptr} dùng hoàn toàn Vision Transformer (ViT). Cũng trong giai đoạn này, các công trình phi tự hồi quy sơ khai (\emph{Non-Autoregressive -- NAR})~\cite{fei2019fast,guo2020nonautoregressive} thử nghiệm sinh song song toàn bộ từ để giảm độ trễ, nhưng cần chưng cất tri thức và hậu xử lý xóa từ lặp, đặt nền móng trực tiếp cho hướng Diffusion sau này.
 
-\paragraph{Attention over object regions.}
-\textbf{Bottom-Up and Top-Down attention (Up-Down)}~\cite{anderson2018updown} combined a bottom-up path, in which a Faster R-CNN detector~\cite{ren2015fasterrcnn} pre-trained on Visual Genome~\cite{krishna2017visualgenome} proposes salient object regions and returns one feature vector per region, with a top-down path in which a two-layer LSTM learns to weigh these regions for each word. The first LSTM layer acts as the attention model and the second as the language model, and the system is trained with cross-entropy followed by SCST. Region features became the de-facto standard for captioning for several years; averaged over the works compiled in~\cite{stefanini2023showtotell}, attention over regions reaches a CIDEr of 121.8, compared with 105.8 for attention over grids. Neural Baby Talk~\cite{lu2018nbt} further used detected object classes to fill slots in a sentence template, grounding words directly in image regions. However, regions are still attended independently, and relationships between objects are not modeled explicitly.
+\subsubsection{Giai đoạn 4: Tiền huấn luyện Thị giác--Ngôn ngữ quy mô lớn (VLP, 2020--2022)}
+Do dữ liệu gán nhãn thủ công như COCO có quy mô hạn chế, các mô hình VLP chuyển sang tiền huấn luyện trên hàng triệu đến hàng trăm triệu cặp ảnh--văn bản trước khi tinh chỉnh cho Image Captioning. Oscar~\cite{li2020oscar} dùng nhãn đối tượng làm điểm neo căn chỉnh; \textbf{VinVL}~\cite{zhang2021vinvl} nâng cấp mạnh bộ trích xuất vùng đối tượng, đạt thành tích dẫn đầu trong đánh giá thống nhất của~\cite{stefanini2023showtotell} (CIDEr 140,9) nhưng nặng 369,6M tham số và còn phụ thuộc detector. Ngược lại, \textbf{SimVLM}~\cite{wang2022simvlm} loại bỏ hoàn toàn detector, tiền huấn luyện bộ mã hóa--giải mã trên mảnh ảnh ViT bằng hàm PrefixLM trên dữ liệu web khổng lồ, đạt CIDEr 143,3 không cần RL; còn BLIP~\cite{li2022blip} đưa ra cơ chế làm sạch dữ liệu web tự động \emph{CapFilt}.
 
-\subsubsection{Stage 3: Relational Encoding with Graphs and Self-Attention (2018--2021)}
+\subsubsection{Giai đoạn 5: Mô hình nền tảng đa phương thức và khuếch tán (2023--nay)}
+Giai đoạn 4 bộc lộ hai nút thắt lớn: (i) chi phí huấn luyện toàn phần (\emph{end-to-end}) quá lớn và khó tái sử dụng trực tiếp các LLM hàng tỷ tham số; (ii) câu sinh ra vẫn ngắn và đơn điệu theo khuôn mẫu COCO ($\sim$10 từ), không tuân thủ được yêu cầu mô tả chi tiết của người dùng. Từ năm 2023, ba hướng tiếp cận SOTA nổi lên giải quyết trực tiếp các nút thắt này:
+\begin{itemize}
+    \item \textbf{VLM đóng băng với cầu nối nén (BLIP-2~\cite{li2023blip2}):} Giữ nguyên trạng thái đóng băng cả ViT và LLM, chỉ huấn luyện cầu nối nhẹ Q-Former (188M tham số) nén đặc trưng ảnh thành 32 truy vấn ngữ nghĩa, đạt CIDEr 145,8--146,0 trên COCO và tổng quát vượt trội trên NoCaps.
+    \item \textbf{MLLM tinh chỉnh theo chỉ dẫn thị giác (LLaVA~\cite{liu2023llava}, LLaVA-1.5~\cite{liu2024llava15}):} Chiếu trực tiếp toàn bộ lưới đặc trưng CLIP ViT sang không gian từ của LLM (Vicuna) và tinh chỉnh trên dữ liệu chỉ dẫn tổng hợp bởi GPT-4, cho phép sinh chú thích ngắn hoặc mô tả chi tiết, suy luận linh hoạt theo câu lệnh (\emph{prompt}).
+    \item \textbf{Mô hình khuếch tán phi tự hồi quy (Diffusion Captioning):} Biến đổi quá trình sinh câu thành khử nhiễu song song trên biểu diễn bit/liên tục hoặc mặt nạ rời rạc (Bit Diffusion~\cite{chen2023bitdiffusion}, SCD-Net~\cite{luo2023scdnet}, LaDiC~\cite{wang2024ladic}, LLaDA-V~\cite{you2026lladav}) nhằm phá bỏ giới hạn tuần tự của giải mã tự hồi quy.
+\end{itemize}
 
-\paragraph{Graph-based encoding.}
-To capture relations between detected objects, \textbf{GCN-LSTM}~\cite{yao2018gcnlstm} built two graphs over image regions -- a semantic graph, whose edges are predicted by a classifier trained on Visual Genome to recognize actions and interactions between object pairs, and a spatial graph derived from bounding-box geometry (intersection over union, relative distance, and angle) -- and refined region features with graph convolutional networks before decoding with an attentive LSTM. \textbf{SGAE}~\cite{yang2019sgae} moved toward semantic priors learned from language: both images and sentences are represented as scene graphs (directed graphs connecting objects, attributes, and relations), so that linguistic knowledge can be transferred into the image encoding. Graphs make object relations explicit and allow external semantic knowledge to be integrated, but a hand-designed graph structure restricts the interactions between visual features to adjacent nodes~\cite{stefanini2023showtotell}.
-
-\paragraph{Self-attention and fully attentive models.}
-Self-attention~\cite{vaswani2017attention} removes this restriction by connecting every region with every other one, i.e., treating the regions as a complete graph. Early variants modified the attention operator itself: ORT~\cite{herdade2019ort} added pairwise geometric weights, AoANet~\cite{huang2019aoanet} gated the attended information with a context-driven filter, and X-Linear attention~\cite{pan2020xlinear} modeled second-order feature interactions through bilinear pooling. The \textbf{Meshed-Memory Transformer ($\mathcal{M}^2$)}~\cite{cornia2020m2} is representative of fully attentive captioners: each encoder layer augments self-attention with learnable memory slots that encode multi-level relationships, and a meshed decoder performs cross-attention over \emph{all} encoder layers, with a gate driven by the text query weighting the contribution of each layer. Trained with cross-entropy followed by reinforcement learning, $\mathcal{M}^2$ obtains a CIDEr of 131.2 with only 38.4M parameters and produces the highest share of novel captions (78.9\%) among the models re-evaluated in~\cite{stefanini2023showtotell}. Later works revisited the visual input: DLCT~\cite{luo2021dlct} fused region and grid features, RSTNet~\cite{zhang2021rstnet} applied geometry-aware self-attention directly to grid features, and CPTR~\cite{liu2021cptr} replaced the CNN with a Vision Transformer, yielding the first convolution-free captioner. On average, graph- and self-attention-based encoders raise CIDEr to 133.2~\cite{stefanini2023showtotell}.
-
-\paragraph{Non-autoregressive generation.}
-All models above generate captions autoregressively, one token at a time. Exploiting the parallelism of Transformers, a few works explored non-autoregressive captioning, predicting all words in parallel to reduce inference time~\cite{fei2019fast,guo2020nonautoregressive}. These methods either refine parallel predictions over several stages or treat word positions as cooperating agents trained with a sentence-level reward, and they additionally rely on knowledge distillation and on post-processing that removes repeated tokens to recover caption quality~\cite{stefanini2023showtotell}. This line of work is the direct predecessor of diffusion-based captioning discussed in Section~\ref{sec:related-gap}.
-
-\subsubsection{Stage 4: Vision-and-Language Pre-training (2020--2022)}
-
-Because captioning models are data hungry, the last stage covered by~\cite{stefanini2023showtotell} pre-trains models on large collections of image-text pairs before fine-tuning on COCO. Unified VLP~\cite{zhou2020unifiedvlp} merged encoder and decoder into a single BERT-like stream in which region and word tokens are fused early, and Oscar~\cite{li2020oscar} added detected object tags as anchor points that ease the alignment between image regions and words, pre-training on 6.5 million image-text pairs with masked-token and contrastive losses. \textbf{VinVL}~\cite{zhang2021vinvl} built on Oscar but argued that visual features are the bottleneck: it trained a stronger object detector on large-scale data and used it with modified pre-training objectives, with masked language modeling and reinforcement learning during fine-tuning. VinVL achieves the best scores on all standard metrics in the unified evaluation of~\cite{stefanini2023showtotell} and generalizes best when tested on Flickr30K, describing unusual concepts more accurately than non-pre-trained models; the cost is 369.6M parameters and continued dependence on a detector. \textbf{SimVLM}~\cite{wang2022simvlm} took the opposite direction: it removed the detector, encoded image patches with a ViT-style encoder trained from scratch on large-scale noisy web data, and pre-trained an encoder-decoder with a simple prefix language modeling objective, reaching state-of-the-art results without reinforcement learning fine-tuning. LEMON~\cite{hu2022lemon} further scaled model and data size following VinVL. On average, pre-trained models reach a CIDEr of 140.4~\cite{stefanini2023showtotell}.
-
-\subsection{Comparative Analysis}
+\subsection{So sánh các công trình theo Framework 3 công đoạn}
 \label{sec:related-comparison}
 
-Table~\ref{tab:overview} summarizes all 25 surveyed works, Table~\ref{tab:pipeline} compares the nine representative works along the three stages of the general pipeline of Section~1, and Table~\ref{tab:contrib} contrasts their main contributions with the limitations they leave open. The quantitative results in Table~\ref{tab:overview} are those reported in the original papers, as compiled in~\cite{stefanini2023showtotell}; since early works were evaluated with different settings, Table~\ref{tab:pipeline} also reports the unified re-evaluation of~\cite{stefanini2023showtotell} whenever it is available.
+Bảng~\ref{tab:overview} tóm lược các công trình tiêu biểu qua 5 giai đoạn; Bảng~\ref{tab:pipeline} đặt \textbf{cả 9 đại diện giai đoạn 2015--2022 lẫn 3 đại diện SOTA hiện đại} lên cùng ba cột tiêu chí tương ứng với 3 công đoạn ở Mục~\ref{sec:intro-problem}; và Bảng~\ref{tab:contrib} đối chiếu đóng góp với khuyết điểm tồn đọng theo hai trục \textbf{độ chính xác} và \textbf{độ phức tạp tính toán}.
 
 \begin{table*}[t]
 \centering
-\caption{Overview of the 25 surveyed captioning works, grouped by developmental stage. Representative works are in bold. Enc.: visual encoding (G = global CNN feature, Grid = CNN grid, Reg. = detector regions, Patch = ViT patches, +Gr = graph, +SA = self-attention). LM: language model. Train.: training strategy (XE = cross-entropy, RL = reinforcement learning, MLM = masked language model, VLP = vision-language pre-training). Scores on the COCO Karpathy test split as reported in the original papers and compiled in~\cite{stefanini2023showtotell}; B-4 = BLEU-4, M = METEOR, C = CIDEr; ``--'' = not reported.}
+\caption{Tổng quan các công trình sinh chú thích ảnh tiêu biểu qua 5 giai đoạn (công trình đại diện in đậm; điểm trên hàng gộp tương ứng với công trình in đậm hoặc đứng đầu). Mã hóa (Enc.): G = CNN toàn cục, Grid = lưới CNN, Reg. = vùng detector, Patch = mảnh ViT, +Gr = đồ thị, +SA = tự chú ý. Huấn luyện: XE = Cross-Entropy, RL = học tăng cường, MLM = ngôn ngữ có mặt nạ, VLP = tiền huấn luyện thị giác--ngôn ngữ, VIT = tinh chỉnh chỉ dẫn thị giác, Diff = khuếch tán. Điểm COCO Karpathy test (B-4 = BLEU-4, M = METEOR, C = CIDEr) tổng hợp từ~\cite{stefanini2023showtotell,li2023blip2,wang2024ladic,sarto2025evaluation}; ``--'' = không báo cáo.}
 \label{tab:overview}
 \footnotesize
 \begin{tabular}{@{}lllllrrr@{}}
 \toprule
-Stage & Work & Enc. & LM & Train. & B-4 & M & C \\
+GĐ & Công trình & Mã hóa (Enc.) & Bộ giải mã (LM) & Huấn luyện & B-4 & M & C \\
 \midrule
-1 & \textbf{Show and Tell}~\cite{vinyals2015show} & G & LSTM & XE & 24.6 & -- & -- \\
- & Deep Visual-Semantic Alignments~\cite{karpathy2015deep} & G & RNN & XE & 23.0 & 19.5 & 66.0 \\
- & m-RNN~\cite{mao2015mrnn} & G & RNN & XE & 25.0 & -- & -- \\
- & LRCN~\cite{donahue2015lrcn} & G & 2-layer LSTM & XE & 21.0 & -- & -- \\
+1 & \textbf{Show and Tell}~\cite{vinyals2015show} & G (GoogleNet) & LSTM & XE & 24,6 & -- & -- \\
+  & Karpathy \& Fei-Fei~\cite{karpathy2015deep}; m-RNN~\cite{mao2015mrnn}; LRCN~\cite{donahue2015lrcn} & G (AlexNet/VGG) & RNN / 2-LSTM & XE & 23,0 & 19,5 & 66,0 \\
 \midrule
-2 & \textbf{Show, Attend and Tell}~\cite{xu2015show} & Grid & LSTM & XE & 24.3 & 23.9 & -- \\
- & MIXER~\cite{ranzato2016mixer} & G & RNN & XE+RL & 29.0 & -- & -- \\
- & Adaptive Attention~\cite{lu2017knowing} & Grid & LSTM & XE & 33.2 & 26.6 & 108.5 \\
- & \textbf{SCST (Att2in)}~\cite{rennie2017scst} & Grid & LSTM & XE+RL & 33.3 & 26.3 & 111.4 \\
- & \textbf{Up-Down}~\cite{anderson2018updown} & Reg. & 2-layer LSTM & XE+RL & 36.3 & 27.7 & 120.1 \\
- & Neural Baby Talk~\cite{lu2018nbt} & Reg. & 2-layer LSTM & XE & 34.7 & 27.1 & 107.2 \\
+2 & \textbf{Show, Attend and Tell}~\cite{xu2015show} & Grid (VGG) & LSTM & XE & 24,3 & 23,9 & -- \\
+  & Adaptive Attention~\cite{lu2017knowing}; MIXER~\cite{ranzato2016mixer} & Grid / G & LSTM / RNN & XE / XE+RL & 33,2 & 26,6 & 108,5 \\
+  & \textbf{SCST (Att2in)}~\cite{rennie2017scst} & Grid (ResNet) & LSTM & XE+RL & 33,3 & 26,3 & 111,4 \\
+  & \textbf{Up-Down}~\cite{anderson2018updown}; Neural Baby Talk~\cite{lu2018nbt} & Reg. (Faster R-CNN) & 2-layer LSTM & XE+RL & 36,3 & 27,7 & 120,1 \\
 \midrule
-3 & \textbf{GCN-LSTM}~\cite{yao2018gcnlstm} & Reg.+Gr & 2-layer LSTM & XE+RL & 38.3 & 28.6 & 128.7 \\
- & \textbf{SGAE}~\cite{yang2019sgae} & Reg.+Gr & 2-layer LSTM & XE+RL & 39.0 & 28.4 & 129.1 \\
- & ORT~\cite{herdade2019ort} & Reg.+SA & Transformer & XE+RL & 38.6 & 28.7 & 128.3 \\
- & AoANet~\cite{huang2019aoanet} & Reg.+SA & LSTM & XE+RL & 38.9 & 29.2 & 129.8 \\
- & Non-autoregressive~\cite{fei2019fast,guo2020nonautoregressive} & -- & NAR Transformer & XE/RL & -- & -- & -- \\
- & X-Transformer~\cite{pan2020xlinear} & Reg.+SA & Transformer & XE+RL & 39.7 & 29.5 & 132.8 \\
- & \textbf{$\mathcal{M}^2$ Transformer}~\cite{cornia2020m2} & Reg.+SA & Transformer & XE+RL & 39.1 & 29.2 & 131.2 \\
- & DLCT~\cite{luo2021dlct} & Grid+Reg.+SA & Transformer & XE+RL & 39.8 & 29.5 & 133.8 \\
- & RSTNet~\cite{zhang2021rstnet} & Grid+SA & Transformer & XE+RL & 40.1 & 29.8 & 135.6 \\
- & CPTR~\cite{liu2021cptr} & Patch+SA & Transformer & XE+RL & 40.0 & 29.1 & 129.4 \\
+3 & \textbf{GCN-LSTM}~\cite{yao2018gcnlstm}; \textbf{SGAE}~\cite{yang2019sgae} & Reg.+Gr & 2-layer LSTM & XE+RL & 39,0 & 28,4 & 129,1 \\
+  & ORT~\cite{herdade2019ort}; AoANet~\cite{huang2019aoanet}; X-Transformer~\cite{pan2020xlinear} & Reg.+SA & Transformer/LSTM & XE+RL & 39,7 & 29,5 & 132,8 \\
+  & \textbf{$\mathcal{M}^2$ Transformer}~\cite{cornia2020m2} & Reg.+SA & Transformer & XE+RL & 39,1 & 29,2 & 131,2 \\
+  & DLCT~\cite{luo2021dlct}; RSTNet~\cite{zhang2021rstnet}; CPTR~\cite{liu2021cptr} & Grid/Patch+SA & Transformer & XE+RL & 40,1 & 29,8 & 135,6 \\
+  & Non-Autoregressive (NAR)~\cite{fei2019fast,guo2020nonautoregressive} & Reg. & NAR Transformer & XE+RL & -- & -- & -- \\
 \midrule
-4 & Unified VLP~\cite{zhou2020unifiedvlp} & Reg.+SA & BERT-like & XE+RL+VLP & 39.5 & 29.3 & 129.3 \\
- & Oscar~\cite{li2020oscar} & Reg.+SA & BERT-like & MLM+RL+VLP & 41.7 & 30.6 & 140.0 \\
- & \textbf{VinVL}~\cite{zhang2021vinvl} & Reg.+SA & BERT-like & MLM+RL+VLP & 41.0 & 31.1 & 140.9 \\
- & \textbf{SimVLM}~\cite{wang2022simvlm} & Patch+SA & Transformer & XE+VLP & 40.6 & \textbf{33.7} & 143.3 \\
- & LEMON~\cite{hu2022lemon} & Reg.+SA & BERT-like & MLM+RL+VLP & \textbf{42.6} & 31.4 & \textbf{145.5} \\
+4 & Unified VLP~\cite{zhou2020unifiedvlp}; Oscar~\cite{li2020oscar} & Reg.+SA & BERT-like & MLM+RL+VLP & 41,7 & 30,6 & 140,0 \\
+  & \textbf{VinVL}~\cite{zhang2021vinvl}; LEMON~\cite{hu2022lemon} & Reg.+SA & BERT-like & MLM+RL+VLP & 41,0 & 31,1 & 140,9 \\
+  & \textbf{SimVLM}~\cite{wang2022simvlm}; BLIP~\cite{li2022blip} & Patch+SA (ViT) & Transformer & XE+VLP & 40,6 & \textbf{33,7} & 143,3 \\
+\midrule
+5 & \textbf{BLIP-2} (ViT-g + FlanT5-XL)~\cite{li2023blip2,sarto2025evaluation} & Patch (Frozen ViT) & Frozen LLM & VLP+XE & \textbf{43,8} & 31,7 & \textbf{146,0} \\
+  & \textbf{LLaVA-1.5} (Vicuna-7B, ngắn / dài)~\cite{liu2024llava15,sarto2025evaluation} & Patch (Frozen CLIP) & Instruction LLM & VLP+VIT (XE) & 8,1 / 8,3 & 28,0 / 23,0 & 69,6 / 0,3$^*$ \\
+  & \textbf{Diffusion} (\textbf{LaDiC}~\cite{wang2024ladic}; SCD-Net~\cite{luo2023scdnet}) & Patch / Reg. & Diffusion Transformer & Diff (NAR) & 38,2 & -- & 126,2 \\
 \bottomrule
+\multicolumn{8}{@{}p{17.2cm}@{}}{\scriptsize $^*$Lưu ý: Điểm CIDEr thấp của LLaVA-1.5 phản ánh độ lệch độ dài câu sinh chi tiết (14,5--49,5 từ) so với câu tham chiếu ngắn COCO ($\sim$10 từ), trong khi độ đo ngữ nghĩa ảnh--văn bản CLIP-S đạt 0,813 vượt BLIP-2 (0,782)~\cite{sarto2025evaluation} (phân tích chi tiết tại Chương~\ref{sec:exp}). Bản BLIP-2 OPT-2.7B báo cáo gốc đạt B-4 = 43,7 và CIDEr = 145,8~\cite{li2023blip2}.}
 \end{tabular}
 \end{table*}
 
 \begin{table*}[t]
 \centering
-\caption{Comparison of the nine representative works along the three stages of the general captioning pipeline (Section~1). The last column reports the unified re-evaluation on the COCO Karpathy test split by~\cite{stefanini2023showtotell} (B-4 / C / SPICE / CLIP-S / number of parameters); $^\dagger$ marks scores taken from the original paper because no re-evaluation is available.}
+\caption{Đối chiếu các giải pháp tiêu biểu trên cùng hệ trục 3 công đoạn của Framework tổng quát (Mục~\ref{sec:intro-problem}). Cột cuối tổng hợp hiệu năng COCO (B-4 / CIDEr / CLIP-S) và quy mô tham số (tổng hoặc tham số huấn luyện) từ~\cite{stefanini2023showtotell,li2023blip2,liu2024llava15,wang2024ladic,sarto2025evaluation}.}
 \label{tab:pipeline}
 \footnotesize
-\begin{tabular}{@{}p{2.1cm}p{3.3cm}p{3.6cm}p{3.6cm}p{3.2cm}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.35cm}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{3.55cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{3.35cm}@{}}
 \toprule
-Work & Stage 1: Visual encoding & Stage 2: Cross-modal connection and context modeling & Stage 3: Caption generation and training & Performance \\
+Công trình & Công đoạn 1: Mã hóa thị giác ($f_{\phi_v}$) & Công đoạn 2: Liên kết đa phương thức ($g_{\phi_b}$) & Công đoạn 3: Giải mã \& Huấn luyện ($h_{\phi_l}$) & Hiệu năng (B-4 / C / CLIP-S) \& Quy mô \\
 \midrule
-Show and Tell~\cite{vinyals2015show} & Single global vector from GoogleNet & No attention; image vector initializes the LSTM hidden state (seen only once) & Single-layer LSTM, autoregressive; XE; beam search & 31.4 / 97.2 / 18.1 / 0.697 / 13.6M \\
-Show, Attend and Tell~\cite{xu2015show} & Spatial grid of the last VGG convolutional layer & Additive attention guided by the previous hidden state; context vector changes per word & Single-layer LSTM + MLP; XE & 33.4 / 104.6 / 19.3 / 0.710 / 18.1M \\
-SCST~\cite{rennie2017scst} & Global ResNet-101 (FC) or grid (Att2in) & None (FC) or additive attention (Att2in) & LSTM; XE, then RL with CIDEr reward and greedy-decoding baseline & Att2in: 35.3 / 117.4 / 20.5 / 0.712 / 14.5M \\
-Up-Down~\cite{anderson2018updown} & Faster R-CNN regions pre-trained on Visual Genome with attribute loss & Additive attention over regions; the first LSTM layer acts as top-down attention & Two-layer LSTM (attention + language); XE + RL & 36.7 / 122.7 / 21.5 / 0.723 / 52.1M \\
-GCN-LSTM~\cite{yao2018gcnlstm} & Detector regions & GCN over a semantic graph (predicted interactions) and a spatial graph (IoU, distance, angle) & Two-layer attentive LSTM; XE + RL & $^\dagger$38.3 / 128.7 / -- / -- / -- \\
-SGAE~\cite{yang2019sgae} & Detector regions + image scene graph & Scene graphs for both images and sentences inject language priors into the image encoding & Two-layer attentive LSTM; XE + RL & 39.0 / 129.1 / 22.2 / 0.734 / 125.7M \\
-$\mathcal{M}^2$ Transformer~\cite{cornia2020m2} & Detector regions; self-attention with learnable memory slots & Meshed cross-attention over all encoder layers, gated by the text query & Transformer decoder; XE + RL (mean beam reward as baseline) & 39.1 / 131.2 / 22.6 / 0.734 / 38.4M \\
-VinVL~\cite{zhang2021vinvl} & Stronger detector trained on large-scale data & Early fusion of word tokens, object tags, and region features in one BERT-like stream & Shared Transformer; VLP (MLM + contrastive), then MLM + RL & \textbf{41.0 / 140.9 / 25.2 / 0.766} / 369.6M \\
-SimVLM~\cite{wang2022simvlm} & ViT-style patches, trained from scratch on noisy web data & Bidirectional attention within a prefix, unidirectional generation after it & Encoder-decoder; PrefixLM (XE) pre-training, no RL & $^\dagger$40.6 / 143.3 / -- / -- / -- \\
+Show and Tell~\cite{vinyals2015show} & 1 vector toàn cục GoogleNet ($N_v=1$) & Không chú ý; vector ảnh khởi tạo trạng thái ẩn LSTM duy nhất 1 lần & LSTM 1 tầng tự hồi quy; học XE; Beam Search & 31,4 / 97,2 / 0,715 \newline (13,6M tham số) \\
+Show, Attend and Tell~\cite{xu2015show} & Lưới không gian tầng tích chập cuối VGG & Chú ý cộng theo trạng thái ẩn LSTM tạo ngữ cảnh động từng từ & LSTM 1 tầng + MLP; học XE & 33,4 / 104,6 / 0,710 \newline (18,1M tham số) \\
+SCST~\cite{rennie2017scst} & Toàn cục ResNet-101 hoặc lưới không gian & Chú ý cộng (Att2in) & LSTM tự hồi quy; XE sau đó RL tối ưu phần thưởng CIDEr & 35,3 / 117,4 / 0,712 \newline (14,5M tham số) \\
+Up-Down~\cite{anderson2018updown} & Vùng đối tượng Faster R-CNN (Visual Genome) & Chú ý cộng trên tập vùng; LSTM tầng 1 đóng vai trò chú ý & LSTM 2 tầng tự hồi quy; XE + RL (SCST) & 36,7 / 122,7 / 0,740 \newline (52,1M tham số) \\
+GCN-LSTM~\cite{yao2018gcnlstm} / SGAE~\cite{yang2019sgae} & Vùng detector (+ đồ thị cảnh ngôn ngữ) & Mạng tích chập đồ thị (GCN) trên đồ thị ngữ nghĩa \& hình học & LSTM 2 tầng có chú ý; XE + RL & 39,0 / 129,1 / 0,734 \newline (125,7M -- SGAE) \\
+$\mathcal{M}^2$ Transformer~\cite{cornia2020m2} & Vùng detector + tự chú ý kèm khe bộ nhớ & Chú ý chéo dạng lưới (\emph{meshed}) kết nối mọi tầng mã hóa có cổng lọc & Bộ giải mã Transformer tự hồi quy; XE + RL & 39,1 / 131,2 / 0,757 \newline (38,4M tham số) \\
+VinVL~\cite{zhang2021vinvl} & Vùng từ bộ phát hiện quy mô lớn hơn & Hòa trộn sớm (\emph{early fusion}) token từ, nhãn vật thể và đặc trưng vùng & Transformer kiểu BERT dùng chung; VLP (MLM) + RL & 41,0 / 140,9 / 0,784 \newline (369,6M tham số) \\
+SimVLM~\cite{wang2022simvlm} & Mảnh ảnh ViT huấn luyện từ đầu trên dữ liệu web & Chú ý hai chiều trong tiền tố ảnh--chữ, một chiều cho phần hậu tố & Encoder--Decoder Transformer; VLP PrefixLM (XE, không RL) & 40,6 / 143,3 / -- \newline ($\sim$1,4B tham số) \\
+\midrule
+\textbf{BLIP-2}~\cite{li2023blip2} & \textbf{Frozen ViT-g/14} ($N_v=257$ mảnh ảnh) & \textbf{Q-Former + FC} nén xuống $M=32$ truy vấn học được & \textbf{Frozen LLM} (OPT / FlanT5) tự hồi quy; VLP 2 giai đoạn + FT XE & \textbf{43,8 / 146,0} / 0,782 \newline (188M S1; 1,1B FT / 4,1B tổng) \\
+\textbf{LLaVA-1.5}~\cite{liu2024llava15} & \textbf{Frozen CLIP ViT-L/14} ($N_v=576$ ở $336^2$) & \textbf{MLP 2 tầng} chiếu trực tiếp $M=576$ mảnh ảnh sang không gian LLM & \textbf{Instruction LLM} (Vicuna-7B) tự hồi quy; căn chỉnh $W$ + VIT (XE) & 8,3 / 0,3 / \textbf{0,813} \newline (chi tiết 49,5 từ; 7B tổng) \\
+\textbf{Diffusion} (LaDiC~\cite{wang2024ladic}) & Mảnh ảnh ViT (BLIP/CLIP đóng băng) & Chú ý chéo nối đặc trưng ảnh vào mạng khử nhiễu văn bản & \textbf{Diffusion Transformer phi tự hồi quy}; khử nhiễu song song $K$ bước & 38,2 / 126,2 / -- \newline (giải mã song song) \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
 \begin{table*}[t]
 \centering
-\caption{Main contributions and remaining limitations of the representative works (based on~\cite{stefanini2023showtotell}).}
+\caption{Đóng góp chính và khuyết điểm còn tồn đọng của các nhóm giải pháp, phân loại rõ theo hai trục \emph{Độ chính xác / Chất lượng} và \emph{Độ phức tạp tính toán}.}
 \label{tab:contrib}
 \footnotesize
-\begin{tabular}{@{}p{2.4cm}p{7.0cm}p{7.0cm}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{5.4cm}>{\raggedright\arraybackslash}p{8.5cm}@{}}
 \toprule
-Work & Main contribution & Remaining limitation \\
+Nhóm / Công trình & Đóng góp chính & Khuyết điểm còn tồn đọng (Độ chính xác vs. Độ phức tạp) \\
 \midrule
-Show and Tell~\cite{vinyals2015show} & Established the end-to-end CNN$\rightarrow$LSTM encoder-decoder framework. & One vector for the whole image loses detail; word-level XE causes exposure bias. \\
-Show, Attend and Tell~\cite{xu2015show} & First visual attention for captioning: time-varying, finer-grained visual input. & Fixed grid geometry, unaware of object locations (purely top-down). \\
-SCST~\cite{rennie2017scst} & Practical sentence-level optimization of CIDEr; became the dominant training strategy. & Optimizing CIDEr reduces lexical diversity; still requires XE pre-training. \\
-Up-Down~\cite{anderson2018updown} & Object-level bottom-up features; de-facto standard visual input for years. & Depends on a separately trained detector; regions are attended independently. \\
-GCN-LSTM~\cite{yao2018gcnlstm} & First explicit modeling of semantic and spatial object relations with graphs. & Hand-designed graph limits interactions to adjacent nodes. \\
-SGAE~\cite{yang2019sgae} & Transfers language-derived semantic priors into image encoding via scene graphs. & Many parameters (125.7M); relies on scene-graph quality. \\
-$\mathcal{M}^2$ Transformer~\cite{cornia2020m2} & Multi-level relations via memory-augmented self-attention and meshed decoding; strong results with few parameters and many novel captions. & No large-scale pre-training; limited generalization (CIDEr drops to 47.4 when trained on COCO and tested on Flickr30K). \\
-VinVL~\cite{zhang2021vinvl} & Shows that better visual features plus pre-training improve accuracy and generalization to unusual concepts. & Very large (369.6M parameters); still detector-dependent. \\
-SimVLM~\cite{wang2022simvlm} & Detector-free generative pre-training on noisy web data; state-of-the-art without RL. & Massive model and private pre-training data hinder reproducibility. \\
+CNN--RNN toàn cục (Show and Tell~\cite{vinyals2015show}) & Định hình khung Encoder--Decoder đầu-cuối cho sinh chú thích ảnh. & \textbf{Chính xác:} Mất chi tiết không gian; gặp \emph{exposure bias}. \textbf{Phức tạp:} Gọn nhẹ (13,6M) nhưng tuần tự khó song song hóa. \\
+Chú ý lưới/vùng + RL (Up-Down~\cite{anderson2018updown}, SCST~\cite{rennie2017scst}) & Đặc trưng cấp đối tượng và tối ưu trực tiếp CIDEr ở mức câu. & \textbf{Chính xác:} Vùng độc lập thiếu quan hệ; tối ưu CIDEr làm nghèo từ vựng. \textbf{Phức tạp:} Nặng thêm chi phí suy luận của Faster R-CNN tách rời. \\
+Đồ thị \& Tự chú ý (GCN-LSTM~\cite{yao2018gcnlstm}, $\mathcal{M}^2$~\cite{cornia2020m2}) & Mô hình hóa quan hệ đối tượng đa tầng; $\mathcal{M}^2$ cân bằng tốt giữa hiệu năng và kích thước. & \textbf{Chính xác:} Kém tổng quát hóa ngoài miền (CIDEr $\mathcal{M}^2$ giảm còn 47,4 trên Flickr30K). \textbf{Phức tạp:} Nhóm đồ thị nhiều tham số (SGAE 125,7M) và vẫn cần detector. \\
+VLP tiền huấn luyện toàn phần (VinVL~\cite{zhang2021vinvl}, SimVLM~\cite{wang2022simvlm}) & Dữ liệu cặp ảnh--chữ quy mô lớn nâng mạnh độ chính xác và mô tả khái niệm hiếm. & \textbf{Chính xác:} Chỉ sinh câu ngắn khuôn mẫu COCO ($\sim$10 từ), không nghe lệnh người dùng. \textbf{Phức tạp:} Chi phí tiền huấn luyện end-to-end cực đắt đỏ ($\sim$0,37B--1,4B tham số cập nhật). \\
+\midrule
+VLM đóng băng (\textbf{BLIP-2}~\cite{li2023blip2}) & Đóng băng cả ViT lẫn LLM, dùng Q-Former nén 32 token vừa tiết kiệm tính toán vừa đạt đỉnh CIDEr/NoCaps. & \textbf{Chính xác:} Nén còn 32 token làm mờ chi tiết cực nhỏ; chưa tối ưu tuân thủ chỉ dẫn phức tạp/mô tả dài. \textbf{Phức tạp:} Rất hiệu quả (chỉ 188M tham số ở Stage 1; $M=32$ token vào LLM). \\
+MLLM theo chỉ dẫn (\textbf{LLaVA}~\cite{liu2023llava,liu2024llava15}) & Sinh chú thích linh hoạt từ ngắn đến mô tả chi tiết, suy luận ngữ cảnh theo câu lệnh \emph{prompt}. & \textbf{Chính xác:} Dễ phát sinh ảo giác chi tiết/tổ hợp thuộc tính; sụp đổ trên độ đo n-gram ngắn. \textbf{Phức tạp:} Đưa thẳng $M=256$--$576$ visual tokens vào LLM 7B/13B làm tăng mạnh chi phí chú ý $\mathcal{O}((M+L)^2)$ và VRAM. \\
+Diffusion Captioning (SCD-Net~\cite{luo2023scdnet}, LaDiC~\cite{wang2024ladic}) & Phá vỡ giới hạn sinh tuần tự bằng khử nhiễu song song toàn bộ câu chú thích. & \textbf{Chính xác:} Độ trôi chảy và CIDEr (126,2) vẫn tụt hậu so với VLM/MLLM tự hồi quy; khó điều khiển độ dài động. \textbf{Phức tạp:} Cần nhiều bước khử nhiễu lặp ($K$ bước) nếu không áp dụng chưng cất tăng tốc. \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
-The comparison highlights three trends. First, \textbf{progress has been driven mainly by richer visual encoding}: moving from a global vector to grids, regions, and relational encodings consistently increases accuracy, with average BLEU-4 growing from 25.1 (global features) to 35.3 (attention), 40.0 (self-attention), and 42.6 (pre-training)~\cite{stefanini2023showtotell}. Second, \textbf{training strategy matters as much as architecture}: SCST-style reinforcement learning and, later, large-scale pre-training each brought gains comparable to a change of encoder. Third, \textbf{larger models are not necessarily better}: $\mathcal{M}^2$ outperforms SGAE with less than a third of its parameters, and the survey's analysis of CIDEr versus model size confirms that complexity alone does not explain performance~\cite{stefanini2023showtotell}. At the same time, the analysis exposes shared weaknesses: all surveyed models produce short, COCO-style captions with similar structure, struggle to count objects, and describe unusual concepts with more frequent ones (e.g., a ferret described as a cat), with VinVL being the least affected~\cite{stefanini2023showtotell}.
-
-\subsection{Discussion: What Has Been Done and What We Aim to Do}
+\subsection{Tổng kết: Người ta đã làm gì và Đồ án làm gì?}
 \label{sec:related-gap}
 
-\paragraph{What has been done.}
-Between 2015 and 2022, image captioning matured from CNN-LSTM pipelines into fully attentive, pre-trained models that exceed 140 CIDEr on COCO. Three characteristics are shared by virtually all of these works. (1)~Captions are generated \emph{autoregressively}; non-autoregressive alternatives remain a niche that requires distillation and post-processing to approach autoregressive quality. (2)~Models are trained and evaluated on \emph{short, COCO-style captions} with n-gram metrics such as BLEU and CIDEr, and reinforcement learning directly optimizes these metrics. (3)~The open problems identified by~\cite{stefanini2023showtotell} concern the cost and reproducibility of large-scale pre-training, the unresolved choice between early-fusion and encoder-decoder designs, generalization to long-tail concepts and diverse caption styles, and the need for reliable, reference-free evaluation metrics.
-
-\paragraph{What has changed since.}
-The landscape reviewed above stops before three developments that define current Image2Text research. Vision-language models such as \textbf{BLIP-2}~\cite{li2023blip2} connect a frozen image encoder to a frozen large language model through a lightweight querying module. Multimodal large language models such as \textbf{LLaVA}~\cite{liu2023llava,liu2024llava15} use visual instruction tuning to follow prompts and generate long, detailed descriptions. Finally, \textbf{diffusion models} have been adapted to text generation as a non-autoregressive alternative, first as task-specific captioners~\cite{chen2023bitdiffusion,luo2023scdnet,wang2024ladic} and more recently as diffusion-based multimodal large language models~\cite{you2026lladav}. The longer captions produced by multimodal LLMs also call into question the evaluation practices summarized above, since metrics such as CIDEr were designed for short reference captions~\cite{sarto2025evaluation}.
-
-\paragraph{What we aim to do.}
-These gaps define the scope of this survey. Building on the pipeline-oriented comparison of this section, we aim to:
+\paragraph{Người ta đã làm gì rồi và còn khuyết điểm gì ở từng công đoạn?}
+Từ năm 2015 đến 2022, chất lượng sinh chú thích ngắn trên COCO tăng mạnh (BLEU-4 tăng từ 25,1 lên 42,6 và CIDEr vượt 140~\cite{stefanini2023showtotell}) nhờ ba động lực: giàu hóa đặc trưng ở Công đoạn 1, thay LSTM bằng Transformer ở Công đoạn 2--3, và tiền huấn luyện quy mô lớn. Tuy nhiên, phân tích trên Bảng~\ref{tab:pipeline} và Bảng~\ref{tab:contrib} cho thấy các nút thắt còn tồn đọng rõ rệt ở từng công đoạn:
 \begin{itemize}
-    \item extend the analysis to the three modern paradigms (diffusion-based captioners, VLMs such as BLIP-2, and MLLMs such as LLaVA), using the same pipeline stages (visual encoding, cross-modal connection, caption generation) as comparison axes;
-    \item contrast autoregressive decoding with parallel iterative denoising, revisiting the non-autoregressive line of work in light of recent diffusion models;
-    \item examine how evaluation behaves when captions become longer and more detailed, complementing n-gram metrics with reference-free and hallucination-oriented measures; and
-    \item select one representative method for detailed presentation in Section~3 and experimental illustration in Section~4.
+    \item \emph{Công đoạn 1 \& 2 (Độ phức tạp tính toán):} Tiền huấn luyện toàn phần VLP tiêu tốn tài nguyên khổng lồ và gây hiện tượng quên thảm khốc (\emph{catastrophic forgetting}) khi ghép với LLM quy mô tỷ tham số.
+    \item \emph{Công đoạn 2 \& 3 (Độ chính xác ngữ nghĩa \& khả năng điều khiển):} Các mô hình truyền thống bị bó buộc trong câu ngắn 9--10 từ kiểu COCO, không thể điều chỉnh độ chi tiết hay trọng tâm theo yêu cầu người dùng; ngược lại, MLLM thế hệ mới giải quyết được khả năng điều khiển nhưng lại tốn lượng lớn token thị giác và dễ sinh ảo giác.
+    \item \emph{Công đoạn 3 (Độ phức tạp giải mã tuần tự):} Cơ chế sinh tự hồi quy từ trái sang phải có độ trễ tuyến tính theo độ dài câu $\mathcal{O}(T)$, mở ra hướng nghiên cứu mô hình khuếch tán song song.
 \end{itemize}
 
+\paragraph{Đồ án hướng tới nội dung gì?}
+Bám sát các khoảng trống trên, đồ án tập trung vào bốn mục tiêu trọng tâm cho bài toán \textbf{Image Captioning}:
+\begin{enumerate}
+    \item Phân tích sâu nguyên lý và thiết kế kiến trúc của hai đại diện tiêu biểu giải quyết trực tiếp hai nút thắt lớn nhất hiện nay: \textbf{BLIP-2} (tối ưu hiệu quả tham số và nén token thị giác) và \textbf{LLaVA / LLaVA-1.5} (tối ưu tính linh hoạt và mô tả chi tiết theo chỉ dẫn), đồng thời đặt khung định vị gọn cho nhánh \textbf{Diffusion} ở giai đoạn mở rộng kế tiếp;
+    \item Làm rõ tường minh \textbf{cấu trúc dữ liệu huấn luyện, quy trình gán nhãn/làm sạch, trạng thái đóng băng--mở khóa tham số và hàm mất mát} qua từng giai đoạn học;
+    \item Chỉ rõ \textbf{quy trình vận hành thực tế khi thực hiện sinh chú thích ảnh} (đặc biệt là vai trò của tiền tố/câu lệnh \emph{prompt}) và \textbf{chiến lược huấn luyện thích nghi sang một miền dữ liệu khác} (\emph{Domain Adaptation});
+    \item Tổng hợp thực nghiệm đối chiếu định lượng--định tính, phân tích quan hệ giữa hàm mất mát với hệ thống độ đo mới và cung cấp kịch bản mã nguồn minh họa.
+\end{enumerate}
 
-\section{Methodologies}
-% Chọn lấy một giải pháp tiên tiến để trình bày.
+%% =====================================================================
+%% CHƯƠNG 3: PHƯƠNG PHÁP
+%% =====================================================================
+\section{Phương pháp}
+\label{sec:method}
 
-% Theo trình tự sơ đồ chung của hệ thống, mỗi pp theo: 
-% nguyên lý -> phương pháp ->  giải thuật ->  minh họa.
+Bám sát khung bài toán 3 công đoạn ở Mục~\ref{sec:intro-problem}, chương này đi sâu phân tích hai đại diện tiêu biểu cho hai triết lý thiết kế đối lập nhưng bổ trợ nhau trong bài toán \textbf{sinh câu chú thích từ ảnh (Image Captioning)}: \textbf{BLIP-2}~\cite{li2023blip2} (mô hình ngôn ngữ trực quan dùng cầu nối nén Q-Former giữa hai mạng đóng băng) và \textbf{LLaVA / LLaVA-1.5}~\cite{liu2023llava,liu2024llava15} (mô hình ngôn ngữ lớn đa phương thức dùng tinh chỉnh theo chỉ dẫn thị giác). Toàn bộ trình bày bám chặt mạch \emph{sơ đồ hệ thống $\rightarrow$ nguyên lý \& kiến trúc 3 công đoạn $\rightarrow$ dữ liệu \& quy trình huấn luyện $\rightarrow$ quy trình thực thi suy luận (prompting) $\rightarrow$ chiến lược thích nghi miền mới}, tập trung thuần túy vào bài toán Image Captioning.
 
- 
-\section{Experiments}
-% Tận dụng source code có sẵn và tự viết để minh họa giải pháp ở chương 3.
+\subsection{Sơ đồ tổng quát ánh xạ vào Framework 3 công đoạn}
+\label{sec:method-overview}
 
-% Xác định mục đích thử nghiệm, kết quả thử nghiệm, bàn luận về kết quả đạt được.
+Hình~\ref{fig:blip2-vs-llava} đặt song song dòng chảy tensor và trạng thái tham số (\emph{đóng băng} so với \emph{huấn luyện}) của BLIP-2 và LLaVA trên cùng hệ trục 3 công đoạn. Điểm khác biệt bản chất nằm ở Công đoạn 2 và Công đoạn 3:
+\begin{itemize}
+    \item \textbf{BLIP-2} đóng băng cả bộ mã hóa ảnh lẫn LLM, sử dụng \textbf{Q-Former} như một nút cổ chai thông tin nén $N_v$ mảnh ảnh xuống cố định $M = 32$ vector truy vấn ngữ nghĩa trước khi ghép vào LLM.
+    \item \textbf{LLaVA / LLaVA-1.5} đóng băng bộ mã hóa ảnh nhưng giữ nguyên toàn bộ lưới đặc trưng ($M = N_v = 256$ hoặc $576$ token) qua phép chiếu nhẹ $W$/MLP, đồng thời mở khóa tinh chỉnh LLM theo chỉ dẫn hội thoại để điều khiển câu chú thích bằng câu lệnh \emph{prompt} $X_q$.
+\end{itemize}
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+    node distance=0.45cm and 0.55cm,
+    frozen/.style={rectangle, draw=black!70, dashed, rounded corners=3pt, fill=gray!14, minimum height=1.15cm, text width=2.45cm, align=center, font=\scriptsize},
+    train/.style={rectangle, draw=blue!75!black, thick, rounded corners=3pt, fill=blue!10, minimum height=1.15cm, text width=2.75cm, align=center, font=\scriptsize},
+    io/.style={rectangle, draw=black!55, rounded corners=2pt, fill=white, minimum height=0.95cm, text width=1.85cm, align=center, font=\scriptsize},
+    prompt/.style={rectangle, draw=orange!75!black, rounded corners=2pt, fill=orange!10, minimum height=0.65cm, text width=2.55cm, align=center, font=\scriptsize},
+    arr/.style={-{Stealth[length=2mm]}, thick, black!75},
+    stage/.style={font=\scriptsize\bfseries, text=black!75, align=center, text width=3.15cm}
+]
+%% Tiêu đề 3 công đoạn phía trên (2 dòng gọn gàng, không chạm nhau)
+\node[stage] (st1) at (2.8, 2.42) {Công đoạn 1:\\Mã hóa thị giác ($f_{\phi_v}$)};
+\node[stage] (st2) at (6.5, 2.42) {Công đoạn 2:\\Căn chỉnh đa phương thức ($g_{\phi_b}$)};
+\node[stage] (st3) at (10.7, 2.42) {Công đoạn 3:\\Giải mã sinh chú thích ($h_{\phi_l}$)};
+
+%% Nhánh BLIP-2 (hàng trên)
+\node[io] (b_in) at (0, 1.35) {\textbf{BLIP-2}\\Ảnh $I$\\($224^2$ / $364^2$)};
+\node[frozen] (b_vit) at (2.8, 1.35) {\textbf{Frozen ViT-g/14}\\(EVA-CLIP)\\$V \in \mathbb{R}^{N_v \times 1408}$};
+\node[train] (b_qf) at (6.5, 1.35) {\textbf{Q-Former + FC ($W_{\text{FC}}$)}\\$K=32$ truy vấn học được\\$H_v \in \mathbb{R}^{32 \times d_{\text{LLM}}}$};
+\node[frozen] (b_llm) at (10.7, 1.35) {\textbf{Frozen LLM}\\(OPT / FlanT5)\\Giải mã Beam Search};
+\node[io] (b_out) at (13.85, 1.35) {Chú thích ngắn\\chuẩn COCO\\($\sim$10 từ)};
+\node[prompt] (b_pr) at (10.7, 0.25) {Tiền tố mồi: \emph{``a photo of''} (tùy chọn)};
+
+\draw[arr] (b_in) -- (b_vit);
+\draw[arr] (b_vit) -- node[above, font=\tiny]{$V$} (b_qf);
+\draw[arr] (b_qf) -- node[above, font=\tiny]{32 tokens} (b_llm);
+\draw[arr] (b_pr) -- (b_llm);
+\draw[arr] (b_llm) -- (b_out);
+
+%% Đường phân cách
+\draw[dotted, gray] (-1.0, -0.35) -- (14.9, -0.35);
+
+%% Nhánh LLaVA (hàng dưới)
+\node[io] (l_in) at (0, -1.35) {\textbf{LLaVA / 1.5}\\Ảnh $X_v$\\($224^2$ / $336^2$)};
+\node[frozen] (l_vit) at (2.8, -1.35) {\textbf{Frozen CLIP ViT-L/14}\\Đặc trưng tầng áp chót\\$Z_v \in \mathbb{R}^{N_v \times 1024}$};
+\node[train] (l_mlp) at (6.5, -1.35) {\textbf{Bộ chiếu $W$ / MLP 2 tầng}\\Giữ nguyên toàn bộ lưới\\$H_v \in \mathbb{R}^{256/576 \times 4096}$};
+\node[train] (l_llm) at (10.7, -1.35) {\textbf{Instruction LLM}\\(Vicuna-7B/13B)\\Cập nhật ở Giai đoạn 2};
+\node[io] (l_out) at (13.85, -1.35) {Chú thích ngắn\\hoặc chi tiết\\theo câu lệnh};
+\node[prompt] (l_pr) at (10.7, -2.45) {\textbf{Bắt buộc} Chat Template + Prompt $X_q$};
+
+\draw[arr] (l_in) -- (l_vit);
+\draw[arr] (l_vit) -- node[above, font=\tiny]{$Z_v$} (l_mlp);
+\draw[arr] (l_mlp) -- node[above, font=\tiny]{256/576 tokens} (l_llm);
+\draw[arr] (l_pr) -- (l_llm);
+\draw[arr] (l_llm) -- (l_out);
+
+%% Chú giải màu sắc
+\node[frozen, minimum height=0.45cm, text width=2.2cm] (leg1) at (3.6, -2.45) {Đóng băng (Frozen)};
+\node[train, minimum height=0.45cm, text width=2.6cm] (leg2) at (6.6, -2.45) {Huấn luyện (Trainable)};
+\end{tikzpicture}
+\caption{Đối chiếu kiến trúc và dòng chảy tensor của BLIP-2 và LLaVA/LLaVA-1.5 cho bài toán Image Captioning trên cùng Framework 3 công đoạn (Mục~\ref{sec:intro-problem}). Ở bước tinh chỉnh COCO của BLIP-2, ViT được mở khóa cùng Q-Former trong khi LLM vẫn giữ đóng băng.}
+\Description{Sơ đồ khối hai hàng so sánh kiến trúc BLIP-2 và LLaVA-1.5 qua 3 công đoạn, phân biệt bằng màu sắc giữa khối đóng băng và khối huấn luyện, kèm kích thước tensor và vị trí đầu vào tiền tố hoặc prompt.}
+\label{fig:blip2-vs-llava}
+\end{figure*}
+
+\subsection{Sinh câu chú thích ảnh với mô hình BLIP-2}
+\label{sec:method-blip2}
+
+\subsubsection{Nguyên lý và kiến trúc theo 3 công đoạn}
+BLIP-2~\cite{li2023blip2} giải quyết nút thắt chi phí tính toán khổng lồ của tiền huấn luyện thị giác--ngôn ngữ toàn phần (như SimVLM~\cite{wang2022simvlm}) bằng cách tái sử dụng hoàn toàn các bộ mã hóa ảnh và LLM đã tiền huấn luyện ở trạng thái \textbf{đóng băng}, tránh hiện tượng quên thảm khốc (\emph{catastrophic forgetting}) tri thức ngôn ngữ. Ba công đoạn của BLIP-2 được xác định cụ thể:
+\begin{enumerate}
+    \item \textbf{Công đoạn 1 ($f_{\phi_v}$):} Dùng bộ mã hóa ảnh đóng băng CLIP ViT-L/14~\cite{radford2021clip} ($d_v = 1024$) hoặc EVA-CLIP ViT-g/14~\cite{fang2023eva} ($d_v = 1408$). Tầng Transformer cuối cùng được loại bỏ, chỉ lấy đặc trưng tầng áp chót $V \in \mathbb{R}^{N_v \times d_v}$ ($N_v = 257$ mảnh ảnh với ảnh $224^2$) vì tầng này lưu giữ thông tin thị giác tổng quát tốt hơn tầng cuối vốn bị chuyên biệt hóa cho tác vụ đối chiếu ảnh--chữ.
+    \item \textbf{Công đoạn 2 ($g_{\phi_b}$ -- Q-Former và tầng chiếu $W_{\text{FC}}$):} \emph{Querying Transformer (Q-Former)} (188M tham số, khởi tạo từ $\text{BERT}_{\text{base}}$~\cite{devlin2019bert}) gồm hai nhánh Transformer dùng chung các tầng tự chú ý (\emph{Self-Attention}): nhánh ảnh tương tác với đặc trưng đóng băng $V$ qua các tầng chú ý chéo (\emph{Cross-Attention}) chèn cách tầng, còn nhánh văn bản xử lý chuỗi chú thích trong Giai đoạn 1. Đầu vào của nhánh ảnh là $K = 32$ vector truy vấn học được $Q \in \mathbb{R}^{32 \times 768}$. Sau khi tương tác với $V$, Q-Former xuất biểu diễn nén $Z \in \mathbb{R}^{32 \times 768}$ rồi chiếu qua một tầng tuyến tính $W_{\text{FC}} \in \mathbb{R}^{768 \times d_{\text{LLM}}}$ tạo 32 \emph{soft visual prompts}:
+    \begin{equation}
+        H_v = W_{\text{FC}}(Z) \in \mathbb{R}^{32 \times d_{\text{LLM}}}.
+        \label{eq:blip2-proj}
+    \end{equation}
+    Vì $32 \ll N_v$, Q-Former đóng vai trò một \emph{nút cổ chai thông tin} buộc mô hình chỉ chọn lọc các khái niệm thị giác hữu ích nhất cho việc sinh câu chú thích.
+    \item \textbf{Công đoạn 3 ($h_{\phi_l}$):} Ghép $H_v$ vào đầu chuỗi token văn bản để điều kiện hóa một LLM đóng băng thuộc họ chỉ giải mã (\emph{Decoder-only}, như OPT-2.7B/6.7B~\cite{zhang2022opt}) hoặc mã hóa--giải mã (\emph{Encoder--Decoder}, như FlanT5-XL/XXL~\cite{chung2024flant5}).
+\end{enumerate}
+
+\subsubsection{Dữ liệu huấn luyện và quy trình huấn luyện 3 bước cho Image Captioning}
+Để hiểu rõ cách BLIP-2 học sinh chú thích ảnh chất lượng cao với ít tham số cập nhật, cần tách bạch \textbf{bản chất dữ liệu huấn luyện} và \textbf{ba bước tối ưu tham số}:
+
+\paragraph{Nguồn dữ liệu và làm sạch nhãn bằng CapFilt (129 triệu ảnh).}
+Tập tiền huấn luyện gồm hai nguồn: (i) dữ liệu gán nhãn thủ công sạch gồm MS-COCO~\cite{lin2014coco} và Visual Genome~\cite{krishna2017visualgenome}; (ii) dữ liệu thu thập từ thẻ \texttt{alt-text} trên web gồm CC3M~\cite{sharma2018cc3m}, CC12M, SBU và 115M ảnh từ LAION-400M~\cite{schuhmann2021laion}. Do chú thích web rất nhiễu và hay lệch nội dung ảnh, BLIP-2 áp dụng cơ chế \textbf{CapFilt}~\cite{li2022blip}: dùng mô hình $\text{BLIP}_{\text{large}}$ sinh thêm 10 câu chú thích tổng hợp cho mỗi ảnh web, sau đó dùng CLIP ViT-L/14 chấm điểm tương đồng ảnh--văn bản để xếp hạng toàn bộ (10 câu sinh + 1 câu web gốc), chỉ \textbf{giữ lại Top-2 câu sát ảnh nhất} làm nhãn xác thực (\emph{ground-truth}) và lấy ngẫu nhiên 1 câu ở mỗi bước lặp.
+
+\paragraph{Bước 1 -- Tiền huấn luyện học biểu diễn (Stage 1, 250k bước, ảnh $224^2$).}
+Đầu vào là cặp $(I, T)$ gồm ảnh và câu chú thích $T = (t_1, \dots, t_L)$. Hệ thống \textbf{đóng băng ViT ($\phi_v$)} và \textbf{chỉ cập nhật Q-Former ($\theta_{\text{Q-Former}}$, 188M tham số)} bằng tổng ba hàm mất mát dùng chung trọng số nhưng khác mặt nạ chú ý (\emph{attention mask}):
+\begin{equation}
+    \mathcal{L}_{\text{S1}}(\theta_{\text{Q-Former}}) = \mathcal{L}_{\text{ITC}} + \mathcal{L}_{\text{ITG}} + \mathcal{L}_{\text{ITM}}.
+    \label{eq:blip2-s1}
+\end{equation}
+Cả ba thành phần đều phục vụ trực tiếp cho bài toán Image Captioning thông qua quy tắc hiển thị giữa tập truy vấn $Q$ và chuỗi từ $T$:
+\begin{itemize}
+    \item \emph{Image-Text Grounded Generation ($\mathcal{L}_{\text{ITG}}$, mặt nạ nhân quả đa phương thức với token \texttt{[DEC]}):} Các truy vấn $Q$ tự chú ý toàn phần lẫn nhau, trong khi mỗi từ $t_i$ chỉ nhìn thấy $Q$ và các từ trước $t_{<i}$ (nhưng $Q$ không nhìn thấy $T$). Nhờ đó, hàm Cross-Entropy sinh câu chú thích $T$ ép mọi thông tin thị giác cần thiết để diễn đạt ảnh phải đi qua 32 truy vấn.
+    \item \emph{Image-Text Contrastive ($\mathcal{L}_{\text{ITC}}$, mặt nạ đơn phương thức):} $Q$ và $T$ chỉ tự chú ý nội bộ (không nhìn thấy nhau); tối đa hóa độ tương đồng lớn nhất giữa 32 vector đầu ra $Z$ với biểu diễn \texttt{[CLS]} của câu khớp $T_i$ và đẩy xa các cặp âm trong batch lớn (1680--2320 mẫu), giúp lọc bỏ đặc trưng nền không mang ngữ nghĩa.
+    \item \emph{Image-Text Matching ($\mathcal{L}_{\text{ITM}}$, mặt nạ hai chiều):} $Q$ và $T$ chú ý hai chiều toàn phần để phân loại nhị phân $y \in \{0, 1\}$ (khớp/không khớp) kết hợp \emph{lấy mẫu cặp âm khó (hard negative mining)} theo điểm ITC, buộc Q-Former phân biệt các chi tiết thuộc tính và quan hệ tinh vi giữa đối tượng.
+\end{itemize}
+
+\paragraph{Bước 2 -- Tiền huấn luyện học sinh ngôn ngữ từ LLM đóng băng (Stage 2, 80k bước, ảnh $224^2$).}
+Hệ thống nối Q-Former vào LLM qua $W_{\text{FC}}$, \textbf{đóng băng cả ViT lẫn LLM}, chỉ cập nhật nhánh thị giác của Q-Former cùng $W_{\text{FC}}$ ($\sim$107M tham số). Cách định dạng nhãn xác thực và hàm mất mát phụ thuộc họ LLM:
+\begin{itemize}
+    \item \emph{Với Decoder-only LLM (OPT):} Đưa 32 token $H_v$ làm điều kiện đầu chuỗi; nhãn xác thực là toàn bộ câu chú thích $T = (y_1, \dots, y_L)$, tối ưu hàm mất mát ngôn ngữ tự hồi quy:
+    \begin{equation}
+        \mathcal{L}_{\text{LM}} = -\sum_{t=1}^{L} \log P(y_t \mid H_v, y_{<t}).
+        \label{eq:blip2-lm}
+    \end{equation}
+    \item \emph{Với Encoder--Decoder LLM (FlanT5):} Tách ngẫu nhiên câu $T$ thành tiền tố $T_{\text{pre}}$ và hậu tố $T_{\text{suf}}$; đưa $[H_v; T_{\text{pre}}]$ vào bộ mã hóa FlanT5 và tối ưu $\mathcal{L}_{\text{PrefixLM}}$ dự đoán $T_{\text{suf}}$ ở bộ giải mã.
+\end{itemize}
+Nhờ đóng băng cả hai mạng nền, toàn bộ Stage 1 và Stage 2 cho cấu hình lớn nhất (ViT-g + FlanT5-XXL) chỉ tốn chưa đầy 9 ngày trên một máy 16 GPU A100~\cite{li2023blip2}.
+
+\paragraph{Bước 3 -- Tinh chỉnh chuyên biệt cho Image Captioning (MS-COCO, 5 epoch).}
+Khi chuyển xuống tác vụ chú thích ảnh chuẩn MS-COCO (113.287 ảnh huấn luyện, mỗi ảnh 5 câu ngắn do người gán nhãn), BLIP-2 tăng độ phân giải ảnh lên $364 \times 364$ ($N_v = 677$ mảnh ảnh), thêm tiền tố mồi cố định $P_{\text{init}} = \text{\emph{``a photo of''}}$ và tối ưu thuần túy hàm $\mathcal{L}_{\text{LM}}$ tính trên các token chú thích theo sau $P_{\text{init}}$ (không dùng RL/SCST, tốc độ học $10^{-5}$, batch 256). Một điểm kỹ thuật quan trọng thường bị bỏ sót là ở bước tinh chỉnh này, BLIP-2 \textbf{vẫn giữ đóng băng LLM ($\phi_l$)} nhưng \textbf{mở khóa cập nhật đồng thời cả ViT ($\phi_v$) lẫn Q-Former và $W_{\text{FC}}$} ($\sim$1,1B tham số) nhằm giúp bộ mã hóa thị giác thích ứng với độ phân giải cao $364^2$ và phong cách mô tả chi tiết của COCO~\cite{li2023blip2}. Ví dụ cụ thể về cấu trúc một mẫu dữ liệu huấn luyện qua các bước của BLIP-2 được minh họa ở nửa trên Bảng~\ref{tab:data-examples}.
+
+\subsubsection{Quy trình thực hiện Image Captioning khi suy luận với BLIP-2}
+Khi triển khai sinh chú thích cho một ảnh mới, người dùng thực hiện theo Giải thuật~\ref{alg:blip2-infer}. Điểm thuận tiện của BLIP-2 là \textbf{không đòi hỏi kỹ thuật viết prompt phức tạp}: với bản \emph{fine-tune COCO} (như OPT-2.7B-COCO), chỉ cần truyền chuỗi rỗng hoặc tiền tố ngắn \emph{``a photo of''} để LLM tự hoàn thiện câu chú thích ngắn chuẩn mực ($\sim$9--11 từ); với bản \emph{zero-shot} dùng FlanT5, có thể truyền câu lệnh ngắn tiếng Anh (như \emph{``Describe this image:''}) nhưng kết quả vẫn thiên về mô tả ngắn gọn và ít linh hoạt khi đổi yêu cầu cấu trúc so với LLaVA. Quá trình giải mã sử dụng \emph{Beam Search} (độ rộng chùm $B = 5$) để cực đại hóa xác suất cả câu rồi cắt bỏ phần tiền tố mồi.
+
+\begin{algorithm}[t]
+\caption{Tiến trình suy luận sinh chú thích ảnh của BLIP-2}
+\label{alg:blip2-infer}
+\footnotesize
+\begin{algorithmic}[1]
+\Require Ảnh $I$, tiền tố $P_{\text{init}}$ (mặc định \texttt{"a photo of"}), độ rộng chùm $B=5$, độ dài tối đa $T_{\max}$.
+\Ensure Câu chú thích $\hat{Y}$.
+\State Chuẩn hóa ảnh $I$ về $224^2$ (zero-shot) hoặc $364^2$ (fine-tune COCO).
+\State Trích xuất đặc trưng tầng áp chót: $V \gets \text{ViT}_{\phi_v}(I) \in \mathbb{R}^{N_v \times d_v}$.
+\State Nén đặc trưng qua Q-Former với $32$ truy vấn $Q$: $Z \gets \text{Q-Former}(Q, V) \in \mathbb{R}^{32 \times 768}$.
+\State Chiếu sang không gian LLM: $H_v \gets W_{\text{FC}}(Z) \in \mathbb{R}^{32 \times d_{\text{LLM}}}$.
+\State Mã hóa tiền tố $H_p \gets \text{Embed}_{\text{LLM}}(P_{\text{init}})$ và ghép đầu vào $E_0 \gets [H_v; H_p]$.
+\State Sinh chuỗi token $\hat{Y}_{\text{raw}} \gets \text{BeamSearch}(\text{LLM}_{\phi_l}, E_0, B, T_{\max})$.
+\State Hậu xử lý: chuyển token sang văn bản, loại bỏ $P_{\text{init}}$ và token kết thúc $\rightarrow \hat{Y}$.
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Sinh câu chú thích ảnh theo chỉ dẫn với LLaVA và LLaVA-1.5}
+\label{sec:method-llava}
+
+\subsubsection{Nguyên lý và kiến trúc theo 3 công đoạn}
+Trái với BLIP-2 tối ưu cho chú thích ngắn kiểu truyền thống, \textbf{LLaVA}~\cite{liu2023llava} và bản nâng cấp \textbf{LLaVA-1.5}~\cite{liu2024llava15} đưa kỹ thuật \emph{tinh chỉnh theo chỉ dẫn thị giác (Visual Instruction Tuning)} vào mô hình đa phương thức, cho phép người dùng \textbf{điều khiển trực tiếp kiểu câu chú thích} (từ một câu tóm tắt ngắn gọn đến đoạn mô tả giàu chi tiết và suy luận ngữ cảnh) thông qua câu lệnh văn bản $X_q$. Kiến trúc ba công đoạn của LLaVA rất gọn nhẹ:
+\begin{enumerate}
+    \item \textbf{Công đoạn 1 ($f_{\phi_v}$):} Dùng bộ mã hóa ảnh đóng băng \textbf{CLIP ViT-L/14}~\cite{radford2021clip} trích xuất toàn bộ lưới đặc trưng tầng áp chót $Z_v = g(X_v) \in \mathbb{R}^{N_v \times 1024}$. Ở LLaVA-1.0, ảnh $224^2$ tạo ra $N_v = 16 \times 16 = 256$ mảnh ảnh; ở LLaVA-1.5, nâng lên độ phân giải $336^2$ tạo $N_v = 24 \times 24 = 576$ mảnh ảnh giúp quan sát rõ vật thể nhỏ và chữ viết.
+    \item \textbf{Công đoạn 2 ($g_{\phi_b}$ -- Bộ chiếu nhẹ không nén):} Không sử dụng nút cổ chai truy vấn mà chiếu thẳng từng mảnh ảnh sang không gian từ vựng của LLM:
+    \begin{equation}
+        \begin{aligned}
+            H_v &= W \cdot Z_v && (\text{LLaVA-1.0}), \\
+            H_v &= \text{MLP}_{\text{2-layer}}(Z_v) && (\text{LLaVA-1.5}),
+        \end{aligned}
+        \label{eq:llava-proj}
+    \end{equation}
+    trong đó $\text{MLP}_{\text{2-layer}}$ dùng hàm kích hoạt GELU, xuất $H_v \in \mathbb{R}^{N_v \times d_{\text{LLM}}}$ ($d_{\text{LLM}} = 4096$ với Vicuna-7B, $5120$ với Vicuna-13B). Giữ nguyên $M = N_v$ token bảo toàn chi tiết không gian cục bộ tốt hơn nhiều so với nén xuống 32 token, nhưng làm tăng chi phí tự chú ý trong LLM.
+    \item \textbf{Công đoạn 3 ($h_{\phi_l}$):} LLM tự hồi quy \textbf{Vicuna}~\cite{chiang2023vicuna} (7B hoặc 13B) xử lý chuỗi ghép $[H_v; H_q]$ để sinh câu chú thích $X_a$.
+\end{enumerate}
+
+\subsubsection{Dữ liệu huấn luyện và quy trình huấn luyện 2 giai đoạn}
+Sức mạnh mô tả chi tiết của LLaVA không đến từ bộ nối phức tạp mà đến từ \textbf{quy trình xây dựng dữ liệu huấn luyện có cấu trúc chỉ dẫn} qua hai giai đoạn tách biệt:
+
+\paragraph{Giai đoạn 1 -- Tiền huấn luyện căn chỉnh đặc trưng (Feature Alignment).}
+\begin{itemize}
+    \item \emph{Nguồn và định dạng dữ liệu:} LLaVA-1.0 lọc tập Conceptual Captions 3M~\cite{sharma2018cc3m} thành \textbf{CC-595K} cặp (\emph{Ảnh}, \emph{Caption}) có phân phối cụm danh từ cân bằng (loại khái niệm quá hiếm $<3$ lần và cắt ngưỡng khái niệm quá phổ biến $>100$ lần); LLaVA-1.5 dùng tập \textbf{LCS-558K} có chú thích BLIP. Mỗi cặp được biến đổi thành mẫu hội thoại 1 lượt:
+    \begin{quote}
+        \footnotesize\ttfamily
+        Human: <image>\textbackslash n <$X_q$: yêu cầu mô tả ngắn> \#\#\# \\
+        Assistant: <$X_c$: câu caption gốc> \#\#\#
+    \end{quote}
+    trong đó $X_q$ lấy ngẫu nhiên từ danh sách các câu lệnh yêu cầu mô tả ngắn gọn bức ảnh, còn nhãn xác thực $X_a = X_c$.
+    \item \emph{Trạng thái tham số và tối ưu:} \textbf{Đóng băng cả CLIP ViT lẫn LLM Vicuna}, \textbf{chỉ cập nhật bộ chiếu $W$/MLP} bằng hàm Cross-Entropy có mặt nạ chỉ tính trên các token câu chú thích $X_c$ (1 epoch, lr $2 \times 10^{-3}$, batch 128, tốn $\sim$4 giờ trên 8 GPU A100~\cite{liu2023llava}). Mục đích là biến $W$ thành một ``bộ mã hóa từ vựng thị giác'' tương thích trực tiếp với không gian từ của LLM đóng băng.
+\end{itemize}
+
+\paragraph{Giai đoạn 2 -- Tinh chỉnh toàn trình theo chỉ dẫn thị giác (End-to-End Visual Instruction Tuning).}
+\begin{itemize}
+    \item \emph{Tạo nhãn Ground-truth mô tả chi tiết bằng GPT-4 (\texttt{LLaVA-Instruct-158K}):} Vì GPT-4 thuần văn bản không đọc trực tiếp điểm ảnh, tác giả biểu diễn mỗi ảnh COCO thành \textbf{hai nguồn thông tin ký hiệu xác thực}: (1) 5 câu chú thích của người gán nhãn và (2) danh sách tọa độ khung bao đối tượng chuẩn hóa (\texttt{nhãn: [x1, y1, x2, y2]}). Từ biểu diễn ký hiệu này và một số mẫu hạt giống, GPT-4 sinh ra 158K mẫu chuẩn gồm: \textbf{23K mẫu Mô tả chi tiết (\emph{Detailed Description})} trực tiếp phục vụ sinh chú thích giàu ngữ cảnh (vị trí, thuộc tính, màu sắc, bố cục), kết hợp \textbf{58K Hội thoại (\emph{Conversation})} và \textbf{77K Suy luận phức tạp (\emph{Complex Reasoning})} giúp mô hình học chính xác quan hệ không gian--hành động giữa các vật thể khi diễn giải ảnh.
+    \item \emph{Bổ sung câu lệnh định dạng ở LLaVA-1.5 (665K mẫu):} LLaVA-1.0 có nhược điểm là luôn trả lời dài dòng ngay cả khi người dùng cần một câu chú thích ngắn. LLaVA-1.5 khắc phục bằng cách trộn thêm dữ liệu học thuật (như 22K mẫu TextCaps~\cite{sidorov2020textcaps} và dữ liệu mô tả vùng RefCOCO/Visual Genome) gắn kèm \textbf{câu lệnh quy định định dạng đầu ra (\emph{response-format prompt})}, tiêu biểu là \emph{``Provide a one-sentence caption for the provided image.''}~\cite{liu2024llava15}.
+    \item \emph{Trạng thái tham số và mặt nạ hàm mất mát (Loss Masking):} \textbf{Giữ đóng băng CLIP ViT}, \textbf{mở khóa cập nhật đồng thời cả bộ chiếu $W$/MLP lẫn toàn bộ trọng số LLM Vicuna ($\phi_l$)} (3 epochs ở LLaVA-1.0 / 1 epoch ở LLaVA-1.5, lr $2 \times 10^{-5}$, tốn $\sim$10 giờ trên 8 GPU A100). Với chuỗi đa lượt độ dài $L$, hàm mất mát Cross-Entropy tự hồi quy chỉ tính trên tập chỉ số token thuộc phản hồi của Assistant ($\mathcal{I}_{\text{ans}}$) và token dừng \texttt{\#\#\#}:
+    \begin{equation}
+        \mathcal{L}_{\text{LLaVA}}(\theta) = -\sum_{i \in \mathcal{I}_{\text{ans}}} \log p_\theta\!\left(x_i \mid X_v, X_{\text{instruct}, <i}, X_{a, <i}\right),
+        \label{eq:llava-loss}
+    \end{equation}
+    trong đó $\theta = \{W, \phi_l\}$; mọi token ảnh $H_v$ và câu lệnh người dùng $X_q$ đều bị đánh mặt nạ (\texttt{ignore\_index}) để tránh mô hình học dự đoán lại câu hỏi. Nửa dưới Bảng~\ref{tab:data-examples} minh họa trực quan quy trình chuyển đổi cùng một bức ảnh sang các mẫu huấn luyện thực tế của LLaVA và LLaVA-1.5, phân biệt rõ vùng bị đánh mặt nạ với vùng tính hàm mất mát.
+\end{itemize}
+
+\begin{table*}[t]
+\centering
+\caption{Ví dụ minh họa cấu trúc một mẫu dữ liệu huấn luyện trên \textbf{cùng một ảnh giả định} (\emph{người đàn ông đạp xe cạnh xe buýt màu vàng trên phố}) qua các giai đoạn của BLIP-2 và LLaVA/LLaVA-1.5. Chữ \textcolor{black!55}{màu xám} là phần điều kiện/đánh mặt nạ (không tính loss); chữ \textcolor{blue!75!black}{màu xanh} là nhãn xác thực dùng tính hàm mất mát.}
+\label{tab:data-examples}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.95cm}>{\raggedright\arraybackslash}p{13.85cm}@{}}
+\toprule
+Giai đoạn / Cơ chế & Ví dụ cụ thể về cấu trúc mẫu dữ liệu huấn luyện (Input $\rightarrow$ Ground-truth) \\
+\midrule
+\multicolumn{2}{@{}l}{\textbf{(a) BLIP-2: Dữ liệu cặp ảnh--chú thích ngắn và lọc nhiễu web}} \\
+\midrule
+Làm sạch web (\textbf{CapFilt}) & \emph{Alt-text web gốc (nhiễu, bị loại):} \texttt{"DSC\_0482\_city\_trip\_2022.jpg"}. \newline \emph{$\text{BLIP}_{\text{large}}$ sinh 10 câu $\rightarrow$ CLIP giữ Top-2:} $T =$ \emph{``a man riding a bicycle next to a yellow bus on a city street''}. \\
+\textbf{Stage 1} (ITC, ITG, ITM) & \emph{Cặp dương ($y=1$):} Ảnh $I$ ($224^2$) + \textcolor{blue!75!black}{$T =$ \emph{``a man riding a bicycle next to a yellow bus on a city street''}} (học $\mathcal{L}_{\text{ITC}}$, sinh $T$ từ \texttt{[DEC]} ở $\mathcal{L}_{\text{ITG}}$, và $\mathcal{L}_{\text{ITM}}$). \newline \emph{Cặp âm khó ($y=0$ cho $\mathcal{L}_{\text{ITM}}$):} Ảnh $I$ + $T^- =$ \emph{``a woman walking a dog next to a yellow bus''} (chọn theo điểm ITC cao nhất trong batch). \\
+\textbf{Stage 2} (OPT vs. FlanT5) & \emph{OPT (Decoder-only):} Đầu vào \textcolor{black!55}{$[H_v]$} $\rightarrow$ \textcolor{blue!75!black}{\textbf{Loss $\mathcal{L}_{\text{LM}}$:} \emph{``a man riding a bicycle next to a yellow bus on a city street''}}. \newline \emph{FlanT5 (Enc--Dec):} Encoder \textcolor{black!55}{$[H_v;\text{\emph{``a man riding a''}}]$} $\rightarrow$ \textcolor{blue!75!black}{\textbf{Loss $\mathcal{L}_{\text{PrefixLM}}$:} \emph{``bicycle next to a yellow bus on a city street''}}. \\
+\textbf{Stage 3} (FT COCO) & Ảnh $I$ ($364^2$) + tiền tố \textcolor{black!55}{\emph{``a photo of''}} $\rightarrow$ \textcolor{blue!75!black}{\textbf{Loss $\mathcal{L}_{\text{LM}}$:} \emph{``a man riding a bicycle beside a yellow bus''}} (1 trong 5 câu người viết). \\
+\midrule
+\multicolumn{2}{@{}l}{\textbf{(b) LLaVA / LLaVA-1.5: Dữ liệu hội thoại theo chỉ dẫn và đánh mặt nạ hàm mất mát (Loss Masking)}} \\
+\midrule
+\textbf{Stage 1} (CC-595K / LCS-558K) & \textcolor{black!55}{\texttt{Human: <image>\textbackslash n Provide a brief description of the given image. \#\#\#}} \emph{(che mặt nạ)} \newline \textcolor{blue!75!black}{\textbf{Loss $\mathcal{L}_{\text{XE}}$:} \texttt{Assistant: A man riding a bicycle next to a yellow bus on a city street. \#\#\#}} \\
+\textbf{Stage 2} -- Tạo nhãn \emph{Detailed Description} bằng \textbf{GPT-4} (158K) & \emph{Ngữ cảnh ký hiệu nạp vào GPT-4 (thay pixel ảnh):} 5 câu COCO + khung bao chuẩn hóa \texttt{person:[0.32,0.28,0.54,0.89]}, \texttt{bicycle:[0.30,0.55,0.58,0.92]}, \texttt{bus:[0.55,0.12,0.98,0.85]}. \newline \emph{Mẫu huấn luyện sinh ra:} \textcolor{black!55}{\texttt{Human: <image>\textbackslash n Describe the following image in detail. \#\#\#}} \emph{(che mặt nạ)} \newline \textcolor{blue!75!black}{\textbf{Loss $\mathcal{L}_{\text{LLaVA}}$:} \texttt{Assistant: The scene captures a busy city street where a man on the left is riding a bicycle alongside a large yellow bus occupying the right side of the frame... \#\#\#}} \\
+\textbf{Stage 2 mở rộng} ở \textbf{LLaVA-1.5} (665K) & \textcolor{black!55}{\texttt{Human: <image>\textbackslash n Provide a one-sentence caption for the provided image. \#\#\#}} \emph{(che mặt nạ)} \newline \textcolor{blue!75!black}{\textbf{Loss $\mathcal{L}_{\text{LLaVA}}$:} \texttt{Assistant: A man rides a bicycle beside a yellow bus on a city street. \#\#\#}} \emph{(dạy ép câu ngắn)} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsubsection{Quy trình thực hiện Image Captioning khi suy luận với LLaVA}
+Khác hoàn toàn với mô hình chú thích ảnh truyền thống hay BLIP-2, \textbf{khi thực hiện Image Captioning với LLaVA, người dùng bắt buộc phải đóng gói đầu vào đúng khuôn mẫu đối thoại (\emph{Chat Template}) và cung cấp một câu lệnh Prompt $X_q$ rõ ràng} (Giải thuật~\ref{alg:llava-infer}). Nếu thiếu câu lệnh hoặc sai định dạng template, LLM sẽ sinh văn bản tự do không kiểm soát. Trong thực tế, việc chọn prompt $X_q$ quyết định trực tiếp kiểu chú thích đầu ra:
+\begin{itemize}
+    \item \emph{Chú thích ngắn chuẩn 1 câu (Concise / COCO-style):} \emph{``Provide a one-sentence caption for the provided image.''} hoặc \emph{``Briefly describe the image.''}
+    \item \emph{Chú thích chi tiết toàn cảnh (Detailed Captioning):} \emph{``Describe this image in detail, including objects, attributes, and spatial relationships.''}
+    \item \emph{Chú thích có trọng tâm (Aspect-controlled):} Chỉ định rõ yếu tố cần ưu tiên (ví dụ hành động con người, biển báo hoặc chữ viết trên ảnh).
+\end{itemize}
+Để hạn chế ảo giác chi tiết trong Image Captioning, nên ưu tiên giải mã tham lam (\texttt{temperature = 0}) hoặc lấy mẫu nhiệt độ thấp (\texttt{temperature = 0,2}) kết hợp giới hạn \texttt{max\_new\_tokens} tương ứng với kiểu chú thích mong muốn. Cần lưu ý rằng nếu dùng câu hỏi mở mơ hồ (như \emph{``What is in this image?''}), mô hình thường kéo dài đoạn văn lên 45--60 từ và dễ suy diễn thêm chi tiết; ngược lại, thêm ràng buộc định dạng ngắn gọn sẽ đồng thời thu gọn câu chú thích và giảm tỷ lệ ảo giác (minh chứng định lượng ở Chương~\ref{sec:exp}).
+
+\begin{algorithm}[t]
+\caption{Tiến trình suy luận sinh chú thích ảnh của LLaVA / LLaVA-1.5}
+\label{alg:llava-infer}
+\footnotesize
+\begin{algorithmic}[1]
+\Require Ảnh $X_v$, câu lệnh điều khiển $X_q$ (ngắn / chi tiết / hướng trọng tâm), nhiệt độ lấy mẫu $\tau$, giới hạn độ dài $T_{\max}$.
+\Ensure Câu chú thích $\hat{X}_a$.
+\State Đệm vuông (\emph{pad-to-square}) và chuẩn hóa ảnh $X_v$ về $224^2$ (v1.0) hoặc $336^2$ (v1.5).
+\State Trích xuất lưới mảnh ảnh tầng áp chót: $Z_v \gets \text{CLIP-ViT}_{\phi_v}(X_v) \in \mathbb{R}^{N_v \times 1024}$.
+\State Chiếu sang không gian LLM: $H_v \gets g_{\phi_b}(Z_v) \in \mathbb{R}^{N_v \times d_{\text{LLM}}}$ ($N_v = 256$ hoặc $576$).
+\State Định dạng chuỗi hội thoại $S \gets \text{\texttt{"USER: <image>\textbackslash n"}} + X_q + \text{\texttt{"\textbackslash nASSISTANT:"}}$.
+\State Token hóa $S$ thành chuỗi embedding và thay thế vị trí token \texttt{<image>} bằng toàn bộ chuỗi $H_v$.
+\State Sinh tự hồi quy từng token bằng Vicuna $f_{\phi_l}$ với nhiệt độ $\tau$ (ưu tiên $\tau=0$ giảm ảo giác) cho tới token dừng hoặc $T_{\max}$.
+\State Hậu xử lý: trích xuất phần văn bản sau \texttt{ASSISTANT:} $\rightarrow \hat{X}_a$.
+\end{algorithmic}
+\end{algorithm}
+
+Bảng~\ref{tab:train-infer-compare} tổng hợp trực diện toàn bộ điểm khác biệt về dữ liệu học, trạng thái đóng băng tham số, hàm mất mát và quy trình suy luận giữa BLIP-2 và LLaVA cho bài toán Image Captioning.
+
+\begin{table*}[t]
+\centering
+\caption{Đối chiếu trực diện quy trình huấn luyện, dữ liệu học và thao tác suy luận Image Captioning giữa BLIP-2 và LLaVA / LLaVA-1.5.}
+\label{tab:train-infer-compare}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.85cm}>{\raggedright\arraybackslash}p{6.75cm}>{\raggedright\arraybackslash}p{7.1cm}@{}}
+\toprule
+Tiêu chí & \textbf{BLIP-2}~\cite{li2023blip2} (VLM -- Q-Former) & \textbf{LLaVA / LLaVA-1.5}~\cite{liu2023llava,liu2024llava15} (MLLM -- Visual Instruction) \\
+\midrule
+Dữ liệu tiền huấn luyện & 129M cặp (\emph{Ảnh}, \emph{Caption}) từ COCO, VG, CC3M/12M, SBU, LAION-115M; lọc nhiễu web bằng \textbf{CapFilt} (sinh 10 câu $\rightarrow$ CLIP giữ Top-2). & 595K (v1.0, lọc cân bằng khái niệm từ CC3M) hoặc 558K (v1.5, LAION-CC-SBU có nhãn BLIP) định dạng hội thoại 1 lượt (\emph{Prompt ngắn} $\rightarrow$ \emph{Caption}). \\
+Dữ liệu tinh chỉnh cho Captioning & MS-COCO (113K ảnh $\times$ 5 câu người gán nhãn ngắn $\sim$10 từ) ở độ phân giải $364^2$ kèm tiền tố \texttt{"a photo of"}. & LLaVA-Instruct-158K do \textbf{GPT-4} sinh từ (5 COCO captions + bounding boxes), gồm 23K mô tả chi tiết + 135K hội thoại/suy luận; v1.5 trộn lên 665K kèm \emph{response-format prompt} (TextCaps 22K). \\
+Trạng thái tham số theo giai đoạn & \textbf{S1:} Mở Q-Former (188M); khóa ViT. \newline \textbf{S2:} Mở Q-Former+$W_{\text{FC}}$ (107M); khóa ViT \& LLM. \newline \textbf{FT COCO:} Mở ViT+Q-Former+$W_{\text{FC}}$ (1,1B); \textbf{khóa LLM}. & \textbf{S1:} Mở riêng bộ chiếu $W$/MLP; khóa ViT \& LLM. \newline \textbf{S2:} Mở đồng thời \textbf{$W$/MLP + toàn bộ LLM} (7B/13B); \textbf{khóa ViT}. \\
+Hàm mất mát (Loss) & \textbf{S1:} $\mathcal{L}_{\text{ITC}}+\mathcal{L}_{\text{ITG}}+\mathcal{L}_{\text{ITM}}$ (3 mặt nạ chú ý). \newline \textbf{S2 \& FT:} $\mathcal{L}_{\text{LM}}$ (OPT) hoặc $\mathcal{L}_{\text{PrefixLM}}$ (FlanT5). & Cross-Entropy tự hồi quy $\mathcal{L}_{\text{LLaVA}}$ \textbf{chỉ tính trên token trả lời của Assistant} và token dừng (đánh mặt nạ bỏ qua token ảnh và prompt). \\
+Số token ảnh vào LLM & Cố định \textbf{$M = 32$} token nén $\rightarrow$ chi phí chú ý thấp. & Giữ nguyên \textbf{$M = 256$} (v1.0) / \textbf{$576$} (v1.5) token $\rightarrow$ giữ chi tiết tốt nhưng nặng tính toán $\mathcal{O}((M+L)^2)$. \\
+Thao tác khi chạy Image Captioning & Truyền ảnh ($224^2/364^2$) + chuỗi rỗng hoặc tiền tố \texttt{"a photo of"}; giải mã Beam Search ($B=5$). & \textbf{Bắt buộc} dùng Chat Template + cung cấp \textbf{Prompt $X_q$} chỉ rõ độ dài/mức độ chi tiết; giải mã Greedy/nhiệt độ thấp ($\tau \le 0,2$). \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Chiến lược huấn luyện thích nghi sang miền dữ liệu khác (Domain Adaptation)}
+\label{sec:method-domain}
+
+Khi cần triển khai sinh câu chú thích ảnh trên một \textbf{miền dữ liệu mới} khác biệt với ảnh đời sống tiếng Anh của MS-COCO (ví dụ: mô tả ảnh y tế X-quang/CT, ảnh giao thông đường bộ Việt Nam, ảnh vệ tinh viễn thám hay sản phẩm thương mại điện tử), việc huấn luyện lại từ đầu trên hàng trăm triệu ảnh là bất khả thi. Dựa trên cấu trúc mô-đun của BLIP-2 và LLaVA, quy trình chuyển miền chuẩn gồm \textbf{3 bước thực tiễn}:
+
+\paragraph{Bước 1 -- Chuẩn bị và định dạng dữ liệu miền đích.}
+\begin{itemize}
+    \item \emph{Đối với BLIP-2:} Thu thập tập cặp (\emph{Ảnh miền đích}, \emph{Chú thích chuẩn}) và chọn một tiền tố ngữ cảnh phù hợp miền (ví dụ \emph{``a chest X-ray showing''} cho ảnh X-quang). Nếu dữ liệu thu thập bán tự động có độ nhiễu cao, có thể lọc nhãn tương tự cơ chế CapFilt bằng mô hình đối chiếu ảnh--chữ cùng miền.
+    \item \emph{Đối với LLaVA:} Bắt buộc chuyển dữ liệu miền đích sang định dạng JSON hội thoại chỉ dẫn gồm cặp (\texttt{<image>} + \emph{Prompt miền đích} $\rightarrow$ \emph{Chú thích chuyên ngành}). Khi miền đích đã có siêu dữ liệu hoặc báo cáo chuyên gia sẵn có (như mô tả bệnh án trong LLaVA-Med~\cite{li2023llavamed}, hay thông số sản phẩm), có thể dùng LLM sinh song song hai loại nhãn từ cùng một ảnh: \emph{chú thích tóm tắt ngắn} (1 câu) và \emph{mô tả chi tiết có cấu trúc}, gắn kèm prompt quy định định dạng tương ứng như cách làm của LLaVA-1.5.
+\end{itemize}
+
+\paragraph{Bước 2 -- Chọn thành phần cập nhật và PEFT/LoRA theo độ lệch miền.}
+Chiến lược đóng băng/mở khóa tham số được quyết định theo hai kịch bản chính:
+\begin{enumerate}
+    \item \emph{Kịch bản A -- Miền gần ảnh tự nhiên, dữ liệu vừa/nhỏ ($10^3$--$10^4$ ảnh, ví dụ giao thông, thương mại điện tử, du lịch):} Các đặc trưng hình học và vật thể cơ bản của ViT đóng băng vẫn còn giá trị cao nên \textbf{giữ đóng băng Visual Encoder}. Trên \textbf{BLIP-2}, đóng băng cả ViT lẫn LLM và \textbf{chỉ tinh chỉnh Q-Former + $W_{\text{FC}}$} ($\sim$107M tham số) để thích nghi từ vựng miền mới mà không làm quá khớp (\emph{overfitting}). Trên \textbf{LLaVA}, cập nhật toàn bộ bộ chiếu \textbf{MLP $W$} kết hợp gắn bộ thích nghi hạng thấp \textbf{LoRA / QLoRA}~\cite{hu2022lora} (hạng $r \in \{16, 64\}$) lên các ma trận chiếu attention/FFN của LLM: chỉ cần cập nhật $<2\%$ tổng tham số (chạy được trên một GPU 16--24GB VRAM) mà vẫn học trọn vẹn văn phong và thuật ngữ miền mới.
+    \item \emph{Kịch bản B -- Miền lệch xa ảnh tự nhiên (y tế X-quang/MRI, viễn thám) hoặc chuyển sang ngôn ngữ mới (chú thích Tiếng Việt):}
+    \begin{itemize}
+        \item \emph{Xử lý lệch miền thị giác (Công đoạn 1):} CLIP ViT huấn luyện trên ảnh web dễ bỏ sót dấu hiệu bệnh lý tinh vi hoặc phổ ảnh vệ tinh. Cần mở khóa tinh chỉnh các tầng cuối của ViT với tốc độ học nhỏ ($\sim 10^{-5}$, tương tự bước fine-tune COCO của BLIP-2) hoặc thay trực tiếp bằng bộ mã hóa tiền huấn luyện cùng miền (như BiomedCLIP cho y sinh).
+        \item \emph{Xử lý ngôn ngữ mới (Công đoạn 3, ví dụ Tiếng Việt):} Thay LLM gốc bằng LLM hỗ trợ tốt Tiếng Việt. Lưu ý quan trọng: bất kỳ khi nào \textbf{thay đổi Visual Encoder hoặc thay LLM mới}, hệ thống \textbf{bắt buộc phải chạy lại Giai đoạn 1 (Feature Alignment)} --- đóng băng cả hai mạng nền và chỉ huấn luyện cầu nối ($W$/MLP hoặc Q-Former) trên tập cặp ảnh--câu miền/ngôn ngữ đích --- trước khi chuyển sang Giai đoạn 2 (tinh chỉnh LoRA theo chỉ dẫn).
+    \end{itemize}
+\end{enumerate}
+
+\paragraph{Bước 3 -- Kiểm soát quá khớp và ảo giác thuật ngữ chuyên ngành.}
+Ở miền chuyên biệt (đặc biệt là y tế hoặc kiểm lỗi công nghiệp), hiện tượng mô hình ``bịa'' thêm chi tiết quen thuộc theo xác suất ngôn ngữ gây hậu quả nghiêm trọng hơn lỗi ngữ pháp. Do đó, cần áp dụng dừng sớm (\emph{early stopping}) theo độ chính xác thực thể chuyên ngành trên tập kiểm định độc lập, giữ tỷ lệ dữ liệu phủ định/bình thường cân bằng trong tập học, và cố định nhiệt độ giải mã thấp ($\tau \in [0;\, 0,2]$) khi suy luận. Bảng~\ref{tab:domain-adapt} tóm tắt nhanh ma trận ra quyết định khi thích nghi mô hình sang từng nhóm miền dữ liệu mới.
+
+\begin{table*}[t]
+\centering
+\caption{Ma trận quyết định chiến lược huấn luyện thích nghi sang miền dữ liệu mới (Domain Adaptation) cho bài toán Image Captioning.}
+\label{tab:domain-adapt}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{5.5cm}>{\raggedright\arraybackslash}p{3.5cm}@{}}
+\toprule
+Kịch bản miền đích & Dữ liệu cần chuẩn bị & Thành phần cập nhật (BLIP-2 / LLaVA) & Cần chạy lại Stage 1 Alignment? \\
+\midrule
+\textbf{Miền gần ảnh tự nhiên}, dữ liệu vừa/nhỏ (giao thông, sản phẩm) & Cặp (\emph{Ảnh}, \emph{Caption}) hoặc JSON Prompt miền đích ($10^3$--$10^4$ mẫu). & Khóa ViT. \textbf{BLIP-2:} mở Q-Former+$W_{\text{FC}}$ (khóa LLM). \textbf{LLaVA:} mở MLP $W$ + gắn \textbf{LoRA/QLoRA} ($r=16$--$64$) lên LLM. & \textbf{Không} (giữ nguyên căn chỉnh sẵn có). \\
+\textbf{Miền lệch thị giác mạnh} (X-quang/CT, ảnh vệ tinh viễn thám) & Báo cáo chuyên gia chuẩn hóa thành cặp mô tả ngắn và chi tiết (như LLaVA-Med~\cite{li2023llavamed}). & Mở khóa tầng cuối ViT (lr $\sim 10^{-5}$) hoặc \textbf{thay ViT chuyên miền} (vd. BiomedCLIP) + cầu nối + LoRA LLM. & \textbf{Có} nếu thay Visual Encoder mới. \\
+\textbf{Đổi ngôn ngữ đầu ra} (vd. chú thích Tiếng Việt chuyên ngành) & Tập cặp ảnh--chú thích Tiếng Việt + bộ mẫu Prompt Tiếng Việt. & Thay backbone sang \textbf{LLM Tiếng Việt} + mở cầu nối ($W$/Q-Former) + tinh chỉnh LoRA ở Stage 2. & \textbf{Bắt buộc Có} (căn chỉnh sang không gian từ vựng mới). \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Khung định vị mở rộng cho Mô hình Khuếch tán (Diffusion)}
+\label{sec:method-diffusion}
+
+Trong phạm vi ưu tiên hiện tại của đồ án là hai trụ cột tự hồi quy BLIP-2 và LLaVA, nhánh thứ ba trong tên đề tài --- \textbf{Mô hình khuếch tán cho sinh chú thích ảnh (Diffusion Captioning)} --- được định vị gọn như phần mở rộng kế tiếp ở Công đoạn 3. Khác với giải mã tuần tự từng từ $y_1 \rightarrow \dots \rightarrow y_T$ có độ trễ $\mathcal{O}(T)$, các mô hình như Bit Diffusion~\cite{chen2023bitdiffusion}, SCD-Net~\cite{luo2023scdnet} và LaDiC~\cite{wang2024ladic} ánh xạ chuỗi token văn bản rời rạc sang biểu diễn bit tương tự hoặc không gian nhúng liên tục, thêm nhiễu dần ở chiều thuận và học mạng Transformer khử nhiễu song song toàn bộ câu $Y_K \rightarrow Y_{K-1} \rightarrow \dots \rightarrow Y_0$ có điều kiện trên đặc trưng ảnh $V$. Hướng phát triển mới nhất là kết hợp khuếch tán mặt nạ rời rạc với tinh chỉnh chỉ dẫn thị giác (như LLaDA-V~\cite{you2026lladav}). Dù giàu tiềm năng tăng tốc song song và sửa lỗi hai chiều toàn câu, hướng này hiện vẫn cần nhiều bước khử nhiễu lặp và có độ trôi chảy câu dài kém ổn định hơn VLM/MLLM tự hồi quy, sẽ được triển khai thực nghiệm chi tiết ở giai đoạn sau của đồ án.
 
 
-\section{Conclusion}
-% Kết luận và hướng phát triển. 
+%% =====================================================================
+%% CHƯƠNG 4: CÀI ĐẶT VÀ THỬ NGHIỆM
+%% =====================================================================
+\section{Cài đặt và thử nghiệm}
+\label{sec:exp}
 
+\subsection{Mục đích thử nghiệm và môi trường cài đặt}
+\label{sec:exp-setup}
 
+Thực nghiệm được thiết kế xoay quanh ba mục tiêu trọng tâm của bài toán Image Captioning:
+\begin{enumerate}
+    \item Kiểm chứng chất lượng sinh chú thích ngắn chuẩn mực (in-domain) và khả năng tổng quát hóa sang đối tượng mới (out-of-domain) của BLIP-2 so với các thế hệ trước;
+    \item Đánh giá khả năng điều khiển độ dài, mức độ chi tiết theo câu lệnh (\emph{prompt}) của LLaVA / LLaVA-1.5, đồng thời làm rõ sự sụp đổ của độ đo $n$-gram truyền thống trên câu mô tả dài;
+    \item Đối chiếu sự đánh đổi giữa chất lượng mô tả, độ nhạy ảo giác đối tượng và độ phức tạp tính toán (số tham số huấn luyện, số visual tokens và tài nguyên suy luận).
+\end{enumerate}
 
+Để minh họa quy trình vận hành thực tế đã trình bày ở Mục~\ref{sec:method-blip2}--\ref{sec:method-llava}, nhóm xây dựng kịch bản thực nghiệm Python mã nguồn mở (\texttt{experiments/demo\_captioning.py}) sử dụng thư viện \texttt{PyTorch} và HuggingFace \texttt{transformers} trên hai checkpoint công khai đại diện: \texttt{\small Salesforce/blip2-\allowbreak opt-2.7b} (truyền tiền tố \emph{``a photo of''}, giải mã Beam Search $B=5$) và \texttt{\small llava-hf/llava-1.5-\allowbreak 7b-hf} (đóng gói đúng Chat Template kèm hai câu lệnh prompt ngắn và chi tiết, giải mã tham lam $\tau=0$). Kịch bản hỗ trợ nạp trọng số FP16 hoặc lượng tử hóa 4-bit (\texttt{bitsandbytes}), cho phép chạy minh họa trực tiếp trên 1 GPU phổ thông (12--16GB VRAM) và tự động đo độ trễ suy luận cùng độ dài câu sinh.
 
+\subsection{Tập dữ liệu học, tập kiểm thử và các thách thức}
+\label{sec:exp-datasets}
 
+Một đánh giá có giá trị khoa học đòi hỏi tập dữ liệu kiểm thử phải chứa đựng đầy đủ thách thức thực tế của bài toán; nếu dữ liệu quá đơn giản, điểm số cao không chứng minh được tính tổng quát của mô hình. Bảng~\ref{tab:datasets} tổng hợp quy mô, cách gán nhãn, tiêu chí xây dựng và các thách thức cốt lõi của bốn bộ dữ liệu chuẩn dùng cho bài toán Image Captioning.
 
+\begin{table*}[t]
+\centering
+\caption{Đặc tả các tập dữ liệu chuẩn và thách thức đặc thù cho bài toán sinh câu chú thích ảnh (Image Captioning).}
+\label{tab:datasets}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{6.0cm}@{}}
+\toprule
+Tập dữ liệu & Quy mô mẫu & Công tác đánh nhãn \& Tiêu chí xây dựng & Thách thức cốt lõi của dữ liệu \\
+\midrule
+\textbf{MS-COCO}~\cite{lin2014coco} (Karpathy~\cite{karpathy2015deep}) & 113.287 train / 5.000 val / 5.000 test (80 lớp đối tượng) & Crowdsourcing (Amazon Mechanical Turk), 5 câu/ảnh; quy tắc mô tả khách quan nội dung chính, không suy diễn tên riêng ($\sim$10,4 từ/câu). & Cảnh đời sống đông vật thể bị che khuất một phần (\emph{clutter/occlusion}), bài toán đếm số lượng và mô tả quan hệ tương tác đa đối tượng. \\
+\textbf{NoCaps}~\cite{agrawal2019nocaps} & 4.500 val / 10.600 test ($\sim$600 lớp từ OpenImages) & 10 câu người gán nhãn/ảnh; phân tầng thành 3 miền \emph{in-domain}, \emph{near-domain}, \emph{out-of-domain} (chứa vật thể không xuất hiện trong COCO). & Thử thách khái niệm đuôi dài (\emph{long-tail novel objects}): kiểm tra mô hình có gọi đúng vật thể mới hay đánh tráo bằng lớp quen thuộc của COCO. \\
+\textbf{LLaVA-Bench}~\cite{liu2023llava} (COCO \& In-the-Wild) & 30 ảnh COCO (90 mẫu) và 24 ảnh thực tế (60 mẫu) & Chuyên gia biên soạn câu mô tả chi tiết chuẩn và câu hỏi suy luận cho ảnh đa dạng (ngoài trời, ẩm thực, chữ viết, tranh vẽ, bối cảnh bất thường). & Đòi hỏi độ phân giải nhận diện chi tiết nhỏ, suy luận logic ngữ cảnh khác thường (\emph{out-of-context}), và tránh bẫy tổ hợp thuộc tính (\emph{bag-of-patches}). \\
+\textbf{FOIL}~\cite{shekhar2017foil} & 99.480 cặp câu kiểm thử (trên tập ảnh COCO) & Lấy câu chú thích đúng từ COCO và thay thế đúng 1 danh từ đối tượng bằng 1 danh từ sai gần nghĩa/ngữ cảnh để tạo cặp đối chiếu. & Kiểm tra trực tiếp khả năng chống \emph{ảo giác đối tượng} (\emph{object hallucination}) và độ nhạy ngữ nghĩa của cả mô hình lẫn độ đo. \\
+\bottomrule
+\end{tabular}
+\end{table*}
 
+Ngoài các tập đánh giá trên, giai đoạn tiền huấn luyện của BLIP-2 (129M ảnh với CapFilt) và LLaVA (CC-595K / LCS-558K + LLaVA-Instruct-158K / 665K) cho thấy hai tiêu chí xây dựng dữ liệu học rất khác nhau: BLIP-2 ưu tiên phủ rộng khái niệm thị giác ở quy mô lớn với nhãn ngắn đã lọc nhiễu, còn LLaVA ưu tiên cân bằng tần suất khái niệm ở Stage 1 và đa dạng hóa cấu trúc mô tả chi tiết/định dạng theo câu lệnh ở Stage 2.
 
+\subsection{Độ đo đánh giá và mối liên hệ với hàm mất mát}
+\label{sec:exp-metrics}
 
+\subsubsection{Độ đo chất lượng chú thích và độ phức tạp tính toán}
+Hệ thống đánh giá trong báo cáo kết hợp đồng thời hai nhóm chỉ số:
+\begin{itemize}
+    \item \textbf{Độ đo chất lượng câu chú thích:} (i) Nhóm truyền thống dựa trên câu tham chiếu gồm \textbf{BLEU-4}~\cite{papineni2002bleu}, \textbf{METEOR}~\cite{banerjee2005meteor}, \textbf{CIDEr}~\cite{vedantam2015cider} (đo độ tương đồng cosine TF-IDF của các $n$-gram nhằm đề cao từ ngữ đồng thuận giữa 5 câu người viết) và \textbf{SPICE}~\cite{anderson2016spice} (khớp đồ thị mệnh đề đối tượng--thuộc tính--quan hệ); (ii) Nhóm học biểu diễn đa phương thức hiện đại đo trực tiếp độ khớp ngữ nghĩa ảnh--văn bản gồm \textbf{CLIP-S}~\cite{hessel2021clipscore}, \textbf{PAC-S++}~\cite{sarto2023pacs,sarto2024pacspp} và \textbf{BRIDGE}~\cite{sarto2024bridge}; (iii) Nhóm đánh giá ảo giác và suy luận gồm \textbf{CHAIR}~\cite{rohrbach2018chair}, \textbf{ALOHa}~\cite{petryk2024aloha}, độ chính xác phát hiện từ sai trên FOIL và điểm chấm tương đối bằng GPT-4 trên LLaVA-Bench.
+    \item \textbf{Độ đo độ phức tạp tính toán:} Gồm tổng số tham số, số tham số huấn luyện (\emph{\#Trainable}), số token thị giác $M$ nạp vào LLM (quyết định độ phức tạp tự chú ý bậc hai $\mathcal{O}((M+L)^2)$ và bộ nhớ KV-cache), dung lượng VRAM suy luận và chi phí ngày--GPU huấn luyện.
+\end{itemize}
 
+\subsubsection{Mối liên hệ giữa hàm mất mát và độ đo đánh giá}
+Một sai lầm phổ biến trong đánh giá Image Captioning là áp dụng máy móc độ đo truyền thống mà không xét sự tương thích với hàm mất mát lúc học (\emph{``học một đằng, đánh giá một nẻo''}):
+\begin{enumerate}
+    \item \textbf{Lệch pha độ dài giữa Cross-Entropy ($\mathcal{L}_{\text{XE}}$) trên nhãn dài và CIDEr:} Cả BLIP-2 và LLaVA-1.5 đều tối ưu hàm Cross-Entropy mức từ ($\mathcal{L}_{\text{LM}}$ / $\mathcal{L}_{\text{LLaVA}}$), ép phân phối độ dài và từ vựng của câu sinh bám sát dữ liệu huấn luyện. Vì BLIP-2 tinh chỉnh trên nhãn COCO ($\sim$10,4 từ), câu sinh có độ dài trung bình \textbf{9,6 từ} khớp khít với CIDEr (đạt \textbf{146,0}, thậm chí cao hơn điểm đồng thuận giữa chính các câu người viết là 87,6). Ngược lại, LLaVA-1.5 học trên mô tả chi tiết của GPT-4 nên khi dùng prompt mặc định sẽ sinh đoạn văn trung bình \textbf{49,5 từ}: lúc chấm với câu tham chiếu ngắn COCO, cơ chế phạt chênh lệch độ dài và tỷ lệ $n$-gram của CIDEr kéo điểm sụp đổ xuống \textbf{0,3}~\cite{sarto2025evaluation} dù nội dung mô tả chính xác và chi tiết hơn nhiều!
+    \item \textbf{Tương thích của độ đo đa phương thức hiện đại:} Hàm mất mát tương phản $\mathcal{L}_{\text{ITC}}$ (trong BLIP-2) hay việc căn chỉnh trực tiếp đặc trưng CLIP ViT (trong LLaVA) tương đồng về bản chất với các độ đo nhúng ảnh--chữ không phụ thuộc tham chiếu ngắn như CLIP-S, PAC-S++ và BRIDGE. Nhờ đó, trên bảng kết quả của Sarto và cộng sự~\cite{sarto2025evaluation}, các độ đo này phản ánh đúng chất lượng mô tả dài của LLaVA-1.5 mà không bị thiên lệch độ dài như CIDEr.
+    \item \textbf{Đánh đổi khi tối ưu trực tiếp CIDEr bằng RL (SCST):} Như đã thấy ở Chương~\ref{sec:related}, dùng RL tối ưu trực tiếp phần thưởng CIDEr giúp đẩy cao điểm n-gram nhưng lại bóp nghẹt sự đa dạng từ vựng; ngược lại, BLIP-2 chỉ dùng Cross-Entropy kết hợp tiền huấn luyện chất lượng cao vẫn vượt trội hoàn toàn cả về CIDEr lẫn khả năng tổng quát hóa.
+\end{enumerate}
 
+\subsection{Kết quả định lượng, minh họa định tính và thảo luận}
+\label{sec:exp-results}
 
+\subsubsection{Hiệu năng định lượng trên MS-COCO, NoCaps và LLaVA-Bench}
+Bảng~\ref{tab:exp-coco} tổng hợp kết quả đánh giá thống nhất trên tập kiểm thử COCO Karpathy trích từ khảo sát IJCAI 2025~\cite{sarto2025evaluation}, đặt các thế hệ mô hình truyền thống cạnh BLIP-2 và LLaVA-1.5 ở cả hai chế độ prompt (ngắn và mặc định chi tiết). Bảng~\ref{tab:exp-nocaps-cost} đối chiếu tiếp khả năng tổng quát hóa đối tượng mới trên NoCaps~\cite{li2023blip2}, chất lượng mô tả chi tiết trên LLaVA-Bench~\cite{liu2023llava} và chi phí tham số/token của các cấu hình.
 
-%% The acknowledgments
-% \begin{acks}
-% Acknowledgements go here. Delete enclosing begin/end markers if there are no acknowledgements.
-% \end{acks}
+\begin{table*}[t]
+\centering
+\caption{Đánh giá thống nhất trên tập kiểm thử COCO Karpathy qua cả nhóm độ đo $n$-gram có tham chiếu và độ đo ngữ nghĩa đa phương thức hiện đại (nguồn: Sarto và cộng sự, IJCAI 2025~\cite{sarto2025evaluation}). Cột \emph{Độ dài} là số từ trung bình/câu chú thích.}
+\label{tab:exp-coco}
+\footnotesize
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Mô hình & Độ dài & B-4 & METEOR & CIDEr & CLIP-S & RefCLIP-S & PAC-S++ & BRIDGE \\
+\midrule
+Show and Tell~\cite{vinyals2015show} & 9,1 & 31,4 & 25,0 & 97,2 & 0,715 & 0,792 & 0,654 & 0,788 \\
+Up-Down~\cite{anderson2018updown} & 9,5 & 36,7 & 27,9 & 122,7 & 0,740 & 0,813 & 0,680 & 0,821 \\
+$\mathcal{M}^2$ Transformer~\cite{cornia2020m2} & 9,7 & 39,1 & 29,2 & 131,2 & 0,757 & 0,824 & 0,699 & 0,841 \\
+VinVL~\cite{zhang2021vinvl} & 10,0 & 41,0 & 31,1 & 140,9 & 0,784 & 0,836 & 0,715 & 0,865 \\
+\midrule
+\textbf{BLIP-2} (FlanT5-XL, FT COCO)~\cite{li2023blip2} & \textbf{9,6} & \textbf{43,8} & 31,7 & \textbf{146,0} & 0,782 & \textbf{0,838} & 0,719 & 0,868 \\
+InstructBLIP (Vicuna-7B, prompt ngắn)~\cite{dai2023instructblip} & 10,2 & 41,2 & \textbf{31,8} & 142,2 & 0,786 & 0,836 & 0,721 & 0,871 \\
+\textbf{LLaVA-1.5} (Vicuna-7B, prompt ngắn)~\cite{liu2024llava15} & 14,5 & 8,1 & 28,0 & 69,6 & 0,785 & 0,828 & 0,707 & 0,867 \\
+\textbf{LLaVA-1.5} (Vicuna-7B, prompt mặc định)~\cite{liu2024llava15} & 49,5 & 8,3 & 23,0 & 0,3 & \textbf{0,813} & 0,808 & \textbf{0,722} & \textbf{0,898} \\
+\midrule
+Con người (\emph{Humans}, 1 câu đối chiếu 4 câu còn lại) & 10,4 & -- & 24,1 & 87,6 & 0,782 & 0,822 & 0,710 & 0,856 \\
+\bottomrule
+\end{tabular}
+\end{table*}
 
-%%
-%% The next two lines define the bibliography style to be used, and
-%% the bibliography file.
+\begin{table*}[t]
+\centering
+\caption{Đối chiếu (a) khả năng tổng quát hóa ngoài miền trên NoCaps (zero-shot validation sau fine-tune COCO) cùng chi phí tham số/token thị giác~\cite{li2023blip2} và (b) chất lượng mô tả chi tiết--suy luận trên LLaVA-Bench (điểm tương đối theo GPT-4, \%)~\cite{liu2023llava}.}
+\label{tab:exp-nocaps-cost}
+\footnotesize
+\begin{tabular}{@{}lrrrrrr|lrrr@{}}
+\toprule
+\multicolumn{7}{c|}{\textbf{(a) NoCaps Zero-shot (CIDEr / SPICE) \& Chi phí tính toán}} & \multicolumn{4}{c}{\textbf{(b) LLaVA-Bench (In-the-Wild \& COCO, \%)}} \\
+\cmidrule(lr){1-7}\cmidrule(lr){8-11}
+Mô hình & Trainable & $M$ & In & Near & Out & All (S) & Mô hình & Detail & Reason. & All \\
+\midrule
+VinVL~\cite{zhang2021vinvl} & 345M & Reg. & 103,1 & 96,1 & 88,3 & 95,5 (13,5) & \multicolumn{4}{l}{\textit{LLaVA-Bench (COCO, 30 ảnh -- 90 mẫu):}} \\
+BLIP~\cite{li2022blip} & 446M & 577 & 114,9 & 112,1 & 115,3 & 113,2 (14,8) & LLaVA (Vicuna-13B) & \textbf{70,7} & \textbf{96,5} & \textbf{85,1} \\
+SimVLM~\cite{wang2022simvlm} & $\sim$1,4B & 256 & 113,7 & 110,9 & 115,2 & 112,2 (--) & LLaVA (không Stage 2) & 45,5 & 56,5 & 44,5 \\
+\cmidrule(lr){8-11}
+\textbf{BLIP-2} OPT-2.7B & 1,1B / 3,8B & \textbf{32} & 123,0 & 117,8 & 123,4 & 119,7 (15,4) & \multicolumn{4}{l}{\textit{LLaVA-Bench (In-the-Wild, 24 ảnh -- 60 mẫu):}} \\
+\textbf{BLIP-2} OPT-6.7B & 1,1B / 7,8B & \textbf{32} & \textbf{123,7} & 119,2 & 124,4 & 121,0 (15,3) & OpenFlamingo~\cite{alayrac2022flamingo} & -- & -- & 21,5 \\
+\textbf{BLIP-2} FlanT5-XL & 1,1B / 4,1B & \textbf{32} & \textbf{123,7} & \textbf{120,2} & \textbf{124,8} & \textbf{121,6 (15,8)} & \textbf{BLIP-2} (FlanT5-XXL) & -- & -- & 38,1 \\
+\textbf{LLaVA-1.5} (7B) & 7B (S2) & 576 & -- & -- & -- & -- & \textbf{LLaVA} (Vicuna-13B) & -- & -- & \textbf{67,3} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Từ hai bảng thực nghiệm, ta rút ra bốn nhận xét khoa học quan trọng:
+\begin{enumerate}
+    \item \textbf{BLIP-2 dẫn đầu tuyệt đối trên bài toán chú thích ngắn chuẩn mực và đối tượng mới:} Nhờ tiền huấn luyện 129M ảnh với CapFilt và nút cổ chai Q-Former, BLIP-2 (FlanT5-XL) đạt \textbf{146,0 CIDEr} trên COCO và đặc biệt bứt phá trên phân vùng \emph{out-of-domain} của NoCaps (\textbf{124,8 CIDEr}, vượt VinVL tới +36,5 điểm và vượt SimVLM +9,6 điểm), trong khi ở giai đoạn tiền huấn luyện chỉ cần cập nhật tối đa 188M tham số và chỉ đưa $M=32$ token vào LLM.
+    \item \textbf{LLaVA vượt trội về độ giàu thông tin, suy luận ngữ cảnh và tính điều khiển bằng prompt:} Trên tập ảnh thực tế \emph{In-the-Wild}, LLaVA đạt điểm tổng thể \textbf{67,3\%} so với mức \textbf{38,1\%} của BLIP-2 (+29,2\%), khẳng định lợi thế rõ rệt của Visual Instruction Tuning khi cần sinh mô tả chi tiết và diễn giải bối cảnh phức tạp. Khi bỏ Stage 2 (\emph{không tinh chỉnh chỉ dẫn}), điểm LLaVA trên COCO giảm mạnh từ 85,1\% xuống 44,5\%, chứng minh vai trò quyết định của dữ liệu chỉ dẫn 158K.
+    \item \textbf{Tác động trực tiếp của câu lệnh Prompt lên hiệu năng LLaVA-1.5:} Chỉ bằng cách đổi prompt từ mặc định (\emph{``What is the content of the image?''}) sang prompt ép ngắn (\emph{``Briefly describe the image''}), độ dài câu sinh của LLaVA-1.5 giảm từ 49,5 từ xuống 14,5 từ và CIDEr tăng vọt từ 0,3 lên 69,6; ngược lại ở chế độ mô tả đầy đủ, CLIP-S (0,813) và BRIDGE (0,898) đạt mức cao nhất toàn bảng~\cite{sarto2025evaluation}.
+    \item \textbf{Đánh đổi về độ phức tạp tính toán khi suy luận:} BLIP-2 chỉ cấp $M=32$ visual tokens cho LLM (giảm $\sim$18$\times$ chiều dài tiền tố thị giác so với $M=576$ của LLaVA-1.5), giúp tiết kiệm đáng kể độ trễ bước \emph{prefill} và bộ nhớ KV-cache. Ngược lại, LLaVA-1.5 đánh đổi chi phí $576$ token và LLM 7B/13B để giữ trọn độ mịn không gian cục bộ.
+\end{enumerate}
+
+\subsubsection{Phân tích định tính và các ca thất bại điển hình}
+Đối chiếu định tính giữa BLIP-2 và LLaVA trên các tình huống tiêu biểu~\cite{liu2023llava} làm rõ bản chất hoạt động của từng mô hình:
+\begin{itemize}
+    \item \textbf{Ảnh đời sống nhiều vật thể:} BLIP-2 tạo ra một câu gọn ghẽ, đúng trọng tâm vật thể chính (phù hợp gán thẻ tìm kiếm/SEO), trong khi LLaVA-1.5 có thể xuất câu ngắn tương đương khi được yêu cầu hoặc mở rộng thành đoạn văn mô tả chi tiết màu sắc, vị trí trái--phải và bối cảnh nền.
+    \item \textbf{Ảnh bối cảnh bất thường đòi hỏi suy luận (\emph{Extreme Ironing}):} Với bức ảnh người đàn ông đang đứng ủi quần áo trên bàn ủi gắn phía sau một chiếc taxi vàng đang chạy trên đường phố, BLIP-2 chỉ sinh câu bề mặt là \emph{``a man is sitting on the back of a yellow cab''} (bỏ sót hành động ủi đồ và tính bất thường); trái lại, LLaVA mô tả đầy đủ việc người đàn ông đang ủi quần áo ngay trên nóc xe taxi đang di chuyển và giải thích được yếu tố phi thường của cảnh.
+    \item \textbf{Ca thất bại ảo giác tổ hợp (\emph{Bag-of-Patches Hallucination}):} Khi gặp ảnh một khay dâu tây tươi đặt cạnh hộp sữa chua trong tủ lạnh~\cite{liu2023llava}, LLaVA có xu hướng nhận nhầm thành \emph{``sữa chua vị dâu''} do ghép nhầm thuộc tính của hai mảnh ảnh gần nhau theo xác suất ngôn ngữ quen thuộc của LLM. Đây là minh họa trực quan cho hạn chế ảo giác chi tiết ở MLLM khi sinh mô tả dài.
+\end{itemize}
+
+%% =====================================================================
+%% CHƯƠNG 5: KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN
+%% =====================================================================
+\section{Kết luận và hướng phát triển}
+\label{sec:conclusion}
+
+\subsection{Kết luận}
+Báo cáo đã hoàn thành khảo sát có trọng tâm bài toán sinh câu chú thích từ ảnh (\emph{Image2Text}) theo khung tổng quát 3 công đoạn gắn với các ẩn số toán học ở từng công đoạn, hệ thống hóa tiến trình phát triển từ mạng CNN--RNN truyền thống đến thế hệ mô hình nền tảng hiện đại, và đi sâu phân tích hai đại diện tiêu biểu cho bài toán Image Captioning là \textbf{BLIP-2} và \textbf{LLaVA / LLaVA-1.5}.
+
+Những kết luận cốt lõi và khuyến nghị lựa chọn kiến trúc gồm:
+\begin{itemize}
+    \item \textbf{BLIP-2 (VLM với Q-Former)} là lựa chọn tối ưu khi bài toán yêu cầu \emph{câu chú thích ngắn chuẩn mực, tốc độ suy luận nhanh và chi phí huấn luyện thấp}: cơ chế đóng băng ViT + LLM cùng nút cổ chai 32 truy vấn đạt hiệu năng dẫn đầu trên MS-COCO (146,0 CIDEr) và tổng quát hóa xuất sắc sang đối tượng mới trên NoCaps (124,8 CIDEr ở miền \emph{out-of-domain}).
+    \item \textbf{LLaVA / LLaVA-1.5 (MLLM theo chỉ dẫn)} là lựa chọn ưu tiên khi bài toán cần \emph{chú thích linh hoạt theo yêu cầu người dùng (từ 1 câu ngắn đến mô tả giàu chi tiết và suy luận ngữ cảnh)}: thành công đến từ dữ liệu chỉ dẫn tổng hợp chất lượng cao kết hợp câu lệnh định dạng, nhưng đòi hỏi bắt buộc phải cung cấp Chat Template cùng Prompt tường minh khi suy luận và chịu chi phí 256--576 visual tokens cùng rủi ro ảo giác chi tiết.
+    \item \textbf{Chuyển miền hiệu quả và đánh giá đúng đắn:} Khi đưa vào miền chuyên biệt, việc kết hợp đóng băng/mở khóa chọn lọc với \textbf{LoRA/QLoRA} (và chạy lại bước căn chỉnh đặc trưng nếu đổi Visual Encoder hoặc đổi sang LLM Tiếng Việt) giúp thích nghi với nguồn lực hạn chế. Đồng thời, đánh giá MLLM sinh câu dài bắt buộc phải bổ sung độ đo học biểu diễn đa phương thức (CLIP-S, PAC-S++, BRIDGE) và độ đo ảo giác (CHAIR/FOIL) bên cạnh CIDEr.
+\end{itemize}
+
+\subsection{Hướng phát triển tiếp theo}
+Tiếp nối kết quả khảo sát hiện tại, đồ án xác định ba hướng mở rộng cụ thể cho giai đoạn tiếp theo:
+\begin{enumerate}
+    \item \textbf{Khảo sát sâu và thực nghiệm nhánh Mô hình Khuếch tán (Diffusion Captioning):} Triển khai phân tích chi tiết cơ chế khử nhiễu song song phi tự hồi quy (Bit Diffusion, SCD-Net, LaDiC và LLaDA-V) và đối chiếu trực tiếp tốc độ suy luận, độ đa dạng từ vựng với BLIP-2 và LLaVA nhằm hoàn thiện trọn vẹn cả ba trụ cột trong tên Đề tài 2.4.
+    \item \textbf{Giảm ảo giác đối tượng và nén token thị giác cho MLLM:} Nghiên cứu các cơ chế nén token giữ chi tiết cục bộ (giảm từ 576 token xuống mức gọn nhẹ) kết hợp giải mã tương phản (\emph{contrastive decoding}) nhằm hạn chế ảo giác tổ hợp khi mô tả ảnh phức tạp.
+    \item \textbf{Thử nghiệm thích nghi miền thực tế cho Tiếng Việt:} Áp dụng quy trình Domain Adaptation 3 bước đã đề xuất ở Mục~\ref{sec:method-domain} để tinh chỉnh LoRA sinh câu chú thích ảnh Tiếng Việt trên miền dữ liệu giao thông hoặc thương mại điện tử, và đánh giá song song bằng các độ đo đa phương thức hiện đại.
+\end{enumerate}
+
 \bibliographystyle{ACM-Reference-Format}
-\bibliography{references.bib}
+\bibliography{references}
 
-%%
 \end{document}
 \endinput
-%%
-%% End of file `main.tex'.
