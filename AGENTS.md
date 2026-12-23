@@ -5,8 +5,14 @@
 ## Môi trường
 
 - GPU của nhóm: Colab A100 và Kaggle miễn phí.
-- Model chỉ chạy trên GPU của Colab hoặc Kaggle. Không nạp BLIP-2 hay LLaVA trên máy cá nhân: không có CUDA thì `--load-4bit` bị bỏ qua và script nạp float32.
+- Model chỉ chạy trên GPU của Colab hoặc Kaggle. Trên máy không có CUDA chỉ chạy LaDiC (`--models ladic`); BLIP-2 và LLaVA cần 16-28 GB RAM ở float32.
 - Lệnh chạy nằm trong `README.md`.
+
+## Code
+
+- App, script và notebook đều gọi model qua `captioning.ModelPool`. Không viết lại phần nạp model ở nơi khác.
+- `src/captioning/ladic.py` viết lại phần suy luận của LaDiC và đã được đối chiếu khớp với code gốc. Text decoder chỉ gồm `lm_head`, khác paper, là cố ý.
+- Khi so độ trễ, chạy từng model một và gọi `warm_up` trước. Không trộn độ trễ LaDiC trong `smoke_test.json` (code gốc) với số của bản viết lại.
 
 ## Tiêu chí chấm
 

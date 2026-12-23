@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "image2text-captioning"
+version = "0.1.0"
+description = "Image captioning với LaDiC, BLIP-2 và LLaVA-1.5"
+requires-python = ">=3.10"
+dependencies = [
+    "accelerate",
+    "bitsandbytes",
+    "gdown",
+    "gradio==6.34.0",
+    "pillow",
+    "sentencepiece",
+    "torch",
+    "torchvision",
+    "transformers==5.27.1",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
