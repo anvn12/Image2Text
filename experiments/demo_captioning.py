@@ -52,7 +52,8 @@ def main() -> None:
     pool.warm_up(dict.fromkeys(mode.split("-")[0] for mode in args.models))
 
     results = [r.to_dict() for mode in args.models for r in run_mode(pool, mode, image, args.ladic_steps)]
-    text = json.dumps(results, ensure_ascii=False, indent=2)
+    output = {"image": args.image.name, "environment": pool.runtime.describe(), "results": results}
+    text = json.dumps(output, ensure_ascii=False, indent=2)
     print(text)
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)

@@ -1,11 +1,13 @@
 """Những thứ dùng chung cho mọi model: cấu hình phần cứng, kết quả, cách đo độ trễ."""
 
+import platform
 import time
 from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any, TypeVar
 
 import torch
+import transformers
 
 T = TypeVar("T")
 
@@ -39,6 +41,19 @@ class Runtime:
         value = fn()
         self._synchronize()
         return value, time.perf_counter() - start
+
+    def describe(self) -> dict[str, Any]:
+        """Môi trường chạy, để ghi kèm mọi file kết quả."""
+        gpu = torch.cuda.get_device_properties(0) if self.device == "cuda" else None
+        return {
+            "gpu": gpu.name if gpu else None,
+            "vram_gb": round(gpu.total_memory / 1e9, 1) if gpu else None,
+            "dtype": str(self.dtype),
+            "llava_4bit": self.load_4bit,
+            "python": platform.python_version(),
+            "torch": torch.__version__,
+            "transformers": transformers.__version__,
+        }
 
     def _synchronize(self) -> None:
         if self.device == "cuda":

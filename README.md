@@ -29,6 +29,8 @@ python app/gradio_app.py
 python experiments/demo_captioning.py --image path/to/sample.jpg
 ```
 
+Nạp cả ba model cần khoảng 25 GB VRAM. GPU nhỏ hơn thì chạy từng model bằng `--models`.
+
 Máy không có GPU vẫn chạy được riêng LaDiC: thêm `--models ladic` vào một trong hai lệnh trên.
 
 `notebooks/smoke_test.ipynb` là bản chạy thử ban đầu, dùng code gốc của LaDiC. Kết quả của nó là `experiments/results/smoke_test.json`.

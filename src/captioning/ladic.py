@@ -3,8 +3,11 @@
 Viết lại phần suy luận của https://github.com/wangyuchi369/LaDiC (Wang et al., NAACL 2024),
 nạp trọng số do tác giả công bố. Tên các module giữ theo checkpoint.
 
-Paper mô tả text decoder là nửa trên của BERT, nhưng trong code công bố `BertHighEncoder` bỏ qua
-mọi lớp, nên decoder thực chất chỉ là `lm_head`. Bản này giữ đúng hành vi đó để khớp với checkpoint.
+Bản này theo đúng coco_eval.py của tác giả, vốn khác paper ở ba điểm:
+- Text decoder: paper dùng 6 lớp trên của BERT; trong code, `BertHighEncoder` bỏ qua mọi lớp nên
+  chỉ còn `lm_head`.
+- Lịch nhiễu: paper ghi cosine, code mặc định tuyến tính.
+- Back & Refine: có trong code nhưng bị tắt (`flag = False`).
 """
 
 import itertools
