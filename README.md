@@ -10,18 +10,25 @@ XLAV project: khảo sát sinh câu chú thích từ ảnh (Đồ án 2.4) với
 | Thư mục | Nội dung |
 |---|---|
 | `report/` | Báo cáo LaTeX (`main.tex`, `main.pdf`) |
-| `experiments/` | Script thực nghiệm được báo cáo trích dẫn |
+| `src/captioning/` | Package dùng chung: nạp và chạy LaDiC, BLIP-2, LLaVA-1.5 |
+| `app/` | App Gradio so sánh ba model |
+| `experiments/` | Script thực nghiệm được báo cáo trích dẫn, kết quả ở `results/` |
 | `notebooks/` | Notebook chạy trên Colab hoặc Kaggle |
 | `papers/` | Các paper tham khảo |
 | `docs/` | Hướng dẫn, tiêu chí của giảng viên và kế hoạch viết báo cáo |
 
-## Chạy thử
+## Chạy
 
-Cần GPU NVIDIA (Colab hoặc Kaggle). Mở `notebooks/smoke_test.ipynb` để chạy LaDiC, BLIP-2 và LLaVA-1.5 trên cùng một ảnh.
+**Trên Colab:** mở `notebooks/app.ipynb`, chọn runtime A100 và làm theo hướng dẫn trong notebook.
 
-Hoặc chạy script chỉ gồm BLIP-2 và LLaVA-1.5:
+**Trên máy có GPU NVIDIA:**
 
 ```bash
-pip install torch transformers accelerate bitsandbytes pillow
-python experiments/demo_captioning.py --image path/to/sample.jpg --load-4bit
+pip install -e .
+python app/gradio_app.py
+python experiments/demo_captioning.py --image path/to/sample.jpg
 ```
+
+Máy không có GPU vẫn chạy được riêng LaDiC: thêm `--models ladic` vào một trong hai lệnh trên.
+
+`notebooks/smoke_test.ipynb` là bản chạy thử ban đầu, dùng code gốc của LaDiC. Kết quả của nó là `experiments/results/smoke_test.json`.

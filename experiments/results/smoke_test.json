@@ -1,0 +1,68 @@
+{
+  "image": "http://images.cocodataset.org/val2017/000000039769.jpg",
+  "environment": {
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "vram_gb": 42.4,
+    "dtype": "torch.bfloat16",
+    "python": "3.13.18",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.27.1",
+    "ladic_env": "python 3.8, torch 1.13.1+cu117, float32"
+  },
+  "results": [
+    {
+      "model": "LaDiC",
+      "mode": "diffusion_5_steps",
+      "prompt": "",
+      "caption": "two cats laying on a couch with a remote control.",
+      "word_count": 10,
+      "latency_sec": 0.267,
+      "peak_vram_gb": 2.69
+    },
+    {
+      "model": "LaDiC",
+      "mode": "diffusion_10_steps",
+      "prompt": "",
+      "caption": "two cats laying on a couch with a remote control.",
+      "word_count": 10,
+      "latency_sec": 0.546,
+      "peak_vram_gb": 2.69
+    },
+    {
+      "model": "LaDiC",
+      "mode": "diffusion_34_steps",
+      "prompt": "",
+      "caption": "two cats laying on a couch with a remote control.",
+      "word_count": 10,
+      "latency_sec": 1.862,
+      "peak_vram_gb": 2.69
+    },
+    {
+      "model": "Salesforce/blip2-flan-t5-xl-coco",
+      "mode": "beam5",
+      "prompt": "a photo of",
+      "caption": "two cats laying on a pink blanket with remotes",
+      "word_count": 9,
+      "latency_sec": 0.937,
+      "peak_vram_gb": 7.95
+    },
+    {
+      "model": "llava-hf/llava-1.5-7b-hf",
+      "mode": "short",
+      "prompt": "Provide a one-sentence caption for the provided image.",
+      "caption": "Two cats are sleeping on a pink blanket.",
+      "word_count": 8,
+      "latency_sec": 0.651,
+      "peak_vram_gb": 14.53
+    },
+    {
+      "model": "llava-hf/llava-1.5-7b-hf",
+      "mode": "detail",
+      "prompt": "Describe this image in detail, including main objects, their attributes, spatial relationships, and background context.",
+      "caption": "The image features two cats lying on a pink couch, both of them sleeping peacefully. One cat is located on the left side of the couch, while the other cat is on the right side. The couch is covered with a pink blanket, providing a cozy and comfortable environment for the cats.\n\nIn the background, there is a TV remote placed on the couch, indicating that the cats' owners might have been watching TV or using the remote to control the television.",
+      "word_count": 82,
+      "latency_sec": 4.769,
+      "peak_vram_gb": 14.53
+    }
+  ]
+}
