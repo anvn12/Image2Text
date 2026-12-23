@@ -11,12 +11,15 @@ XLAV project: khảo sát sinh câu chú thích từ ảnh (Đồ án 2.4) với
 |---|---|
 | `report/` | Báo cáo LaTeX (`main.tex`, `main.pdf`) |
 | `experiments/` | Script thực nghiệm được báo cáo trích dẫn |
+| `notebooks/` | Notebook chạy trên Colab hoặc Kaggle |
 | `papers/` | Các paper tham khảo |
 | `docs/` | Hướng dẫn, tiêu chí của giảng viên và kế hoạch viết báo cáo |
 
 ## Chạy thử
 
-Cần GPU NVIDIA (Colab hoặc Kaggle).
+Cần GPU NVIDIA (Colab hoặc Kaggle). Mở `notebooks/smoke_test.ipynb` để chạy LaDiC, BLIP-2 và LLaVA-1.5 trên cùng một ảnh.
+
+Hoặc chạy script chỉ gồm BLIP-2 và LLaVA-1.5:
 
 ```bash
 pip install torch transformers accelerate bitsandbytes pillow
