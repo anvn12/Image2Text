@@ -12,8 +12,6 @@ Bản này theo đúng coco_eval.py của tác giả, vốn khác paper ở ba �
 
 import itertools
 import math
-import os
-from pathlib import Path
 
 import numpy as np
 import torch
@@ -22,14 +20,13 @@ from PIL import Image
 from torch import Tensor, nn
 from transformers import AutoTokenizer
 
-from captioning.core import CaptionResult, Runtime
+from captioning.core import CACHE_DIR, CaptionResult, Runtime, cached_download
 
 WEIGHTS_DRIVE_ID = "1oJptCY4oGkMP-LSTIgfx0mFJfMDpH0uG"
 STATS_URL = (
     "https://raw.githubusercontent.com/wangyuchi369/LaDiC/"
     "ab64b96267b42a941c0b9ac511f3411aec26338e/datasets/{name}_emb_split.pickle"
 )
-CACHE_DIR = Path(os.environ.get("IMAGE2TEXT_CACHE", Path.home() / ".cache" / "image2text"))
 
 IMAGE_SIZE = 224
 IMAGE_MEAN = (0.48145466, 0.4578275, 0.40821073)
@@ -241,8 +238,8 @@ def _load_network() -> LadicNetwork:
 
         gdown.download(id=WEIGHTS_DRIVE_ID, output=str(weights_path))
     stats = [
-        torch.hub.load_state_dict_from_url(
-            STATS_URL.format(name=name), model_dir=str(CACHE_DIR), map_location="cpu", weights_only=True
+        torch.load(
+            cached_download(STATS_URL.format(name=name), f"{name}_emb_split.pickle"), map_location="cpu", weights_only=True
         )
         for name in ("mean", "std")
     ]

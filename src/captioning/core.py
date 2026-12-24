@@ -1,9 +1,11 @@
 """Những thứ dùng chung cho mọi model: cấu hình phần cứng, kết quả, cách đo độ trễ."""
 
+import os
 import platform
 import time
 from collections.abc import Callable
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any, TypeVar
 
 import torch
@@ -11,8 +13,19 @@ import transformers
 
 T = TypeVar("T")
 
+CACHE_DIR = Path(os.environ.get("IMAGE2TEXT_CACHE", Path.home() / ".cache" / "image2text"))
+
 # LLaVA-1.5-7B ở 16-bit cần khoảng 14,5 GB VRAM.
 MIN_VRAM_GB_FOR_16BIT_LLAVA = 20
+
+
+def cached_download(url: str, relative_path: str) -> Path:
+    """Tải `url` vào CACHE_DIR nếu chưa có. File chỉ xuất hiện khi đã tải xong."""
+    path = CACHE_DIR / relative_path
+    if not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        torch.hub.download_url_to_file(url, str(path), progress=False)
+    return path
 
 
 @dataclass(frozen=True)
