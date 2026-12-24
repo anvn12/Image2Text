@@ -28,7 +28,6 @@
 
 ## Quy tắc
 
-- Mỗi số liệu ở Chương 4 phải có trích dẫn hoặc file kết quả trong `experiments/results/`.
 - Không so trực tiếp số của nhóm với số từ paper khi khác checkpoint, prompt hoặc tập ảnh.
 - `report/main.tex` nhắc tới `experiments/demo_captioning.py`. Đổi đường dẫn thì sửa cả hai.
 - Build báo cáo trong `report/`: `latexmk -pdf -outdir=build main.tex`. `build/` đã được ignore. Chỉ cập nhật `report/main.pdf` khi muốn phát hành bản báo cáo mới.
