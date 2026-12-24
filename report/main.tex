@@ -432,33 +432,22 @@ Tập tiền huấn luyện gồm hai nguồn: (i) dữ liệu gán nhãn thủ 
     \mathcal{L}_{\text{S1}}(\theta_{\text{Q-Former}}) = \mathcal{L}_{\text{ITC}} + \mathcal{L}_{\text{ITG}} + \mathcal{L}_{\text{ITM}}.
     \label{eq:blip2-s1}
 \end{equation}
-Cả ba thành phần đều phục vụ trực tiếp cho bài toán Image Captioning thông qua quy tắc hiển thị giữa tập truy vấn $Q$ và chuỗi từ $T$:
+Bài báo BLIP-2 chỉ mô tả các hàm này bằng lời, không đưa công thức~\cite{li2023blip2}. Ở cả ba hàm, ảnh $I$ đi qua ViT đóng băng rồi được 32 truy vấn $Q$ rút thành đầu ra $Z$. Các hàm khác nhau ở vai trò của câu chú thích $T$ và ở việc $Q$ với $T$ có nhìn thấy nhau hay không:
 \begin{itemize}
-    \item \emph{Image-Text Grounded Generation ($\mathcal{L}_{\text{ITG}}$, mặt nạ nhân quả đa phương thức với token \texttt{[DEC]}):} Các truy vấn $Q$ tự chú ý toàn phần lẫn nhau, trong khi mỗi từ $t_i$ chỉ nhìn thấy $Q$ và các từ trước $t_{<i}$ (nhưng $Q$ không nhìn thấy $T$). Nhờ đó, hàm Cross-Entropy sinh câu chú thích $T$ ép mọi thông tin thị giác cần thiết để diễn đạt ảnh phải đi qua 32 truy vấn.
-    \item \emph{Image-Text Contrastive ($\mathcal{L}_{\text{ITC}}$, mặt nạ đơn phương thức):} $Q$ và $T$ chỉ tự chú ý nội bộ (không nhìn thấy nhau); tối đa hóa độ tương đồng lớn nhất giữa 32 vector đầu ra $Z$ với biểu diễn \texttt{[CLS]} của câu khớp $T_i$ và đẩy xa các cặp âm trong batch lớn (1680--2320 mẫu), giúp lọc bỏ đặc trưng nền không mang ngữ nghĩa.
-    \item \emph{Image-Text Matching ($\mathcal{L}_{\text{ITM}}$, mặt nạ hai chiều):} $Q$ và $T$ chú ý hai chiều toàn phần để phân loại nhị phân $y \in \{0, 1\}$ (khớp/không khớp) kết hợp \emph{lấy mẫu cặp âm khó (hard negative mining)} theo điểm ITC, buộc Q-Former phân biệt các chi tiết thuộc tính và quan hệ tinh vi giữa đối tượng.
+    \item \emph{Image-Text Contrastive Learning ($\mathcal{L}_{\text{ITC}}$, mặt nạ đơn phương thức):} Đây là hàm \textbf{học tương phản} (\emph{contrastive learning}). Ảnh và caption được mã hóa riêng, $Q$ và $T$ không nhìn thấy nhau. Caption được biểu diễn bằng vector \texttt{[CLS]}. Độ tương đồng ảnh--caption là giá trị lớn nhất trong 32 độ tương đồng giữa từng vector của $Z$ và vector \texttt{[CLS]}. Hàm mất mát kéo ảnh lại gần caption đúng của nó và đẩy ra xa caption của các ảnh khác trong cùng batch.
+    \item \emph{Image-grounded Text Generation ($\mathcal{L}_{\text{ITG}}$, mặt nạ nhân quả đa phương thức):} Đây là hàm \textbf{sinh văn bản theo ảnh}, tương ứng với \emph{language modeling loss} trong BLIP~\cite{li2022blip}. Ảnh là điều kiện, caption là nhãn cần sinh. Mỗi từ của $T$ nhìn thấy $Q$ và các từ đứng trước nó, còn $Q$ không nhìn thấy $T$; token \texttt{[DEC]} thay cho \texttt{[CLS]} để báo hiệu tác vụ sinh. Vì các từ không truy cập trực tiếp đặc trưng ảnh, 32 truy vấn buộc phải giữ mọi thông tin thị giác cần để sinh ra caption.
+    \item \emph{Image-Text Matching ($\mathcal{L}_{\text{ITM}}$, mặt nạ hai chiều):} Đây là bài toán \textbf{phân loại nhị phân} (\emph{binary classification}). Ảnh và caption cùng là đầu vào, $Q$ và $T$ nhìn thấy nhau hoàn toàn. Nhãn là nhị phân: caption có khớp với ảnh hay không. Mỗi vector của $Z$ qua một bộ phân loại hai lớp, rồi lấy trung bình logit của 32 truy vấn làm điểm khớp. Cặp không khớp được chọn theo cách \emph{hard negative mining}, tức là ưu tiên các cặp dễ nhầm.
 \end{itemize}
-Viết tường minh theo mô tả trong~\cite{li2023blip2}, với một batch gồm $N$ cặp ảnh--câu:
-\begin{align}
-    \mathcal{L}_{\text{ITC}} &= -\frac{1}{2N}\sum_{i=1}^{N}\Bigl[\log\frac{e^{s_{ii}/\gamma}}{\sum_{j} e^{s_{ij}/\gamma}} + \log\frac{e^{s_{ii}/\gamma}}{\sum_{j} e^{s_{ji}/\gamma}}\Bigr], \label{eq:blip2-itc}\\
-    \mathcal{L}_{\text{ITG}} &= -\sum_{i=1}^{L} \log P(t_i \mid Q, I, t_{<i}), \label{eq:blip2-itg}\\
-    \mathcal{L}_{\text{ITM}} &= -\bigl[y \log p + (1-y)\log(1-p)\bigr]. \label{eq:blip2-itm}
-\end{align}
-Trong đó $s_{ij} = \max_{m} z_{i,m}^{\top} c_j$ là độ tương đồng lớn nhất giữa 32 vector truy vấn của ảnh $i$ và vector \texttt{[CLS]} $c_j$ của câu $j$, $\gamma$ là hệ số nhiệt độ, còn $p$ là xác suất cặp $(I, T)$ khớp nhau, tính từ logit trung bình của 32 truy vấn.
 
 \paragraph{Bước 2 -- Tiền huấn luyện học sinh ngôn ngữ từ LLM đóng băng (Stage 2, 80k bước, ảnh $224^2$).}
 Hệ thống nối Q-Former vào LLM qua $W_{\text{FC}}$, \textbf{đóng băng cả ViT lẫn LLM}, chỉ cập nhật nhánh thị giác của Q-Former cùng $W_{\text{FC}}$ ($\sim$107M tham số). Cách định dạng nhãn xác thực và hàm mất mát phụ thuộc họ LLM:
 \begin{itemize}
-    \item \emph{Với Decoder-only LLM (OPT):} Đưa 32 token $H_v$ làm điều kiện đầu chuỗi; nhãn xác thực là toàn bộ câu chú thích $T = (y_1, \dots, y_L)$, tối ưu hàm mất mát ngôn ngữ tự hồi quy:
+    \item \emph{Với Decoder-only LLM (OPT):} Đưa 32 token $H_v$ làm điều kiện đầu chuỗi; nhãn xác thực là toàn bộ câu chú thích $T = (y_1, \dots, y_L)$, tối ưu hàm mất mát mô hình ngôn ngữ (\emph{language modeling loss}). Ảnh chỉ là điều kiện, mất mát tính trên từng từ của caption (bài báo không in công thức, dưới đây là dạng chuẩn):
     \begin{equation}
         \mathcal{L}_{\text{LM}} = -\sum_{t=1}^{L} \log P(y_t \mid H_v, y_{<t}).
         \label{eq:blip2-lm}
     \end{equation}
-    \item \emph{Với Encoder--Decoder LLM (FlanT5):} Tách ngẫu nhiên câu $T$ thành tiền tố $T_{\text{pre}}$ và hậu tố $T_{\text{suf}}$; đưa $[H_v; T_{\text{pre}}]$ vào bộ mã hóa FlanT5 và dự đoán $T_{\text{suf}}$ ở bộ giải mã. Với $T_{\text{pre}}$ gồm $L_p$ từ đầu:
-    \begin{equation}
-        \mathcal{L}_{\text{PrefixLM}} = -\sum_{t=L_p+1}^{L} \log P(y_t \mid H_v, T_{\text{pre}}, y_{L_p+1:t-1}).
-        \label{eq:blip2-prefixlm}
-    \end{equation}
+    \item \emph{Với Encoder--Decoder LLM (FlanT5):} Caption $T$ được tách thành tiền tố $T_{\text{pre}}$ và hậu tố $T_{\text{suf}}$. Ảnh ($H_v$) ghép với $T_{\text{pre}}$ làm đầu vào của bộ mã hóa, còn $T_{\text{suf}}$ là nhãn mà bộ giải mã phải sinh. Hàm mất mát $\mathcal{L}_{\text{PrefixLM}}$ (\emph{prefix language modeling loss}) vì vậy chỉ tính trên $T_{\text{suf}}$.
 \end{itemize}
 Nhờ đóng băng cả hai mạng nền, toàn bộ Stage 1 và Stage 2 cho cấu hình lớn nhất (ViT-g + FlanT5-XXL) chỉ tốn chưa đầy 9 ngày trên một máy 16 GPU A100~\cite{li2023blip2}.
 
@@ -525,7 +514,7 @@ Hiệu năng mô tả đa mức độ chi tiết của LLaVA-1.5 đến từ \te
         \mathcal{L}_{\text{LLaVA}}(\theta) = -\sum_{i \in \mathcal{I}_{\text{ans}}} \log p_\theta\!\left(x_i \mid X_v, X_{\text{instruct}, <i}, X_{a, <i}\right),
         \label{eq:llava-loss}
     \end{equation}
-    trong đó $\theta = \{\phi_b, \phi_l\}$; mọi token ảnh $H_v$ và câu lệnh người dùng $X_q$ đều bị đánh mặt nạ (\texttt{ignore\_index}). Phần (b) của Hình~\ref{fig:data-examples} minh họa trực quan trên một ảnh MS-COCO thật quy trình xây dựng dữ liệu huấn luyện của LLaVA-1.5, phân biệt rõ vùng đánh mặt nạ với vùng tính hàm mất mát.
+    trong đó $\theta = \{\phi_b, \phi_l\}$; mọi token ảnh $H_v$ và câu lệnh người dùng $X_q$ đều bị đánh mặt nạ (\texttt{ignore\_index}). Như vậy, ảnh $X_v$ chỉ là điều kiện, còn caption (câu trả lời $X_a$) là phần duy nhất được tính mất mát. Phần (b) của Hình~\ref{fig:data-examples} minh họa trực quan trên một ảnh MS-COCO thật quy trình xây dựng dữ liệu huấn luyện của LLaVA-1.5, phân biệt rõ vùng đánh mặt nạ với vùng tính hàm mất mát.
 \end{itemize}
 
 \begin{figure*}[t]
@@ -626,7 +615,7 @@ Diffuser $f_\phi$ dự đoán trực tiếp biểu diễn sạch $\hat{x}_0 = f_
     \mathcal{L} = \underbrace{\lVert \hat{x}_0 - x_0 \rVert^2}_{\mathcal{L}_{\text{latent}}} \; + \; \lambda \underbrace{\Bigl(-\sum_{i=1}^{n} \log p_\theta(w_i \mid \hat{x}_0^{\,i})\Bigr)}_{\mathcal{L}_{\text{caption}}}, \quad \lambda = 0{,}2.
     \label{eq:ladic-loss}
 \end{equation}
-$\mathcal{L}_{\text{latent}}$ kéo biểu diễn dự đoán về gần biểu diễn của câu thật, còn $\mathcal{L}_{\text{caption}}$ buộc biểu diễn đó giải mã ra đúng từ và đồng thời huấn luyện \texttt{LM-head}. Trong lúc huấn luyện, ảnh được bỏ ngẫu nhiên với xác suất 0,1 để dùng \emph{classifier-free guidance} khi suy luận.
+$\mathcal{L}_{\text{latent}}$ là sai số bình phương trung bình (\emph{Mean Squared Error -- MSE}), kéo biểu diễn dự đoán về gần biểu diễn của câu thật. $\mathcal{L}_{\text{caption}}$ là \emph{cross-entropy loss}, buộc biểu diễn đó giải mã ra đúng từ và đồng thời huấn luyện \texttt{LM-head}. Trong cả hai thành phần, caption là đích cần khớp (dạng biểu diễn $x_0$ và dạng từ $w_i$), còn ảnh chỉ tham gia làm điều kiện $V$ khi Diffuser tính $\hat{x}_0$. Trong lúc huấn luyện, ảnh được bỏ ngẫu nhiên với xác suất 0,1 để dùng \emph{classifier-free guidance} khi suy luận.
 
 \subsubsection{Quy trình thực hiện Image Captioning khi suy luận với LaDiC}
 LaDiC không cần prompt: đầu vào chỉ gồm ảnh và nhiễu ngẫu nhiên (Giải thuật~\ref{alg:ladic-infer}). Mỗi bước khử nhiễu kết hợp dự đoán có ảnh và không có ảnh với hệ số $w = 1$:
@@ -671,7 +660,7 @@ Tiêu chí & \textbf{BLIP-2}~\cite{li2023blip2} (VLM -- Q-Former) & \textbf{LLaV
 Dữ liệu tiền huấn luyện & 129M cặp (\emph{Ảnh}, \emph{Caption}) từ COCO, VG, CC3M/12M, SBU, LAION-115M; lọc nhiễu web bằng \textbf{CapFilt} (sinh 10 câu $\rightarrow$ CLIP giữ Top-2). & \textbf{LCS-558K} (LAION-CC-SBU có nhãn BLIP, lọc cân bằng khái niệm) định dạng hội thoại 1 lượt (\emph{Prompt ngắn} $\rightarrow$ \emph{Caption}). & Không có bước tiền huấn luyện riêng. Dùng lại $\text{BLIP}_{\text{base}}$ (ảnh) và $\text{BERT}_{\text{base}}$ (văn bản); Diffuser khởi tạo ngẫu nhiên. \\
 Dữ liệu học Captioning & MS-COCO (113K ảnh $\times$ 5 câu người gán nhãn ngắn $\sim$10 từ) ở độ phân giải $364^2$ kèm tiền tố \texttt{"a photo of"}. & \textbf{665K mẫu}: kế thừa LLaVA-Instruct-158K do \textbf{GPT-4} sinh từ COCO~\cite{liu2023llava} (23K mô tả chi tiết) trộn cùng TextCaps (22K), RefCOCO/VG và dữ liệu học thuật kèm \emph{response-format prompt}. & MS-COCO (113K ảnh $\times$ 5 câu người viết) ở độ phân giải $224^2$, không kèm prompt. \\
 Trạng thái tham số theo giai đoạn & \textbf{S1:} Mở Q-Former (188M); khóa ViT. \newline \textbf{S2:} Mở Q-Former+$W_{\text{FC}}$ (107M); khóa ViT \& LLM. \newline \textbf{FT COCO:} Mở ViT+Q-Former+$W_{\text{FC}}$ (1,1B); \textbf{khóa LLM}. & \textbf{S1:} Mở riêng bộ chiếu MLP 2 tầng ($\sim$6h / 8×A100); khóa ViT \& LLM. \newline \textbf{S2:} Mở đồng thời \textbf{MLP + toàn bộ Vicuna-v1.5} 7B/13B ($\sim$20h / 8×A100); \textbf{khóa ViT}. & \textbf{Một giai đoạn} (60 epoch / 8×V100): mở Diffuser và \texttt{LM-head}; \textbf{khóa ViT và BERT}. \\
-Hàm mất mát (Loss) & \textbf{S1:} $\mathcal{L}_{\text{ITC}}+\mathcal{L}_{\text{ITG}}+\mathcal{L}_{\text{ITM}}$ \eqref{eq:blip2-s1}--\eqref{eq:blip2-itm}. \newline \textbf{S2 \& FT:} $\mathcal{L}_{\text{LM}}$ \eqref{eq:blip2-lm} với OPT hoặc $\mathcal{L}_{\text{PrefixLM}}$ \eqref{eq:blip2-prefixlm} với FlanT5. & \textbf{S1 \& S2:} Cross-Entropy tự hồi quy $\mathcal{L}_{\text{LLaVA}}$ \eqref{eq:llava-loss}, \textbf{chỉ tính trên token trả lời của Assistant} và token dừng (bỏ qua token ảnh và prompt). & $\mathcal{L}_{\text{latent}} + \lambda \mathcal{L}_{\text{caption}}$ \eqref{eq:ladic-loss}, $\lambda = 0{,}2$: sai số bình phương trên biểu diễn câu cộng Cross-Entropy trên từng từ. \\
+Hàm mất mát (Loss) & \textbf{S1:} $\mathcal{L}_{\text{ITC}}$ (\emph{contrastive learning}) $+\,\mathcal{L}_{\text{ITG}}$ (sinh caption từ ảnh) $+\,\mathcal{L}_{\text{ITM}}$ (\emph{binary classification}: cặp khớp/không khớp). \newline \textbf{S2:} $\mathcal{L}_{\text{LM}}$ \eqref{eq:blip2-lm} (\emph{language modeling}) với OPT hoặc $\mathcal{L}_{\text{PrefixLM}}$ (\emph{prefix language modeling}) với FlanT5. \newline \textbf{FT COCO:} $\mathcal{L}_{\text{LM}}$. & \textbf{S1 \& S2:} Cross-Entropy tự hồi quy $\mathcal{L}_{\text{LLaVA}}$ \eqref{eq:llava-loss}, \textbf{chỉ tính trên token trả lời của Assistant} và token dừng (bỏ qua token ảnh và prompt). & $\mathcal{L}_{\text{latent}} + \lambda \mathcal{L}_{\text{caption}}$ \eqref{eq:ladic-loss}, $\lambda = 0{,}2$: \emph{MSE} trên biểu diễn câu cộng \emph{cross-entropy} trên từng từ. \\
 Cách đưa ảnh vào bộ sinh câu & Cố định \textbf{$M = 32$} token nén $\rightarrow$ chi phí chú ý thấp. & Giữ nguyên lưới $336^2$ với \textbf{$M = 576$} token $\rightarrow$ giữ chi tiết tốt nhưng nặng tính toán $\mathcal{O}((M+L)^2)$. & Không ghép token ảnh vào chuỗi; đưa lưới đặc trưng $V$ qua \textbf{chú ý chéo} ở mọi tầng Diffuser. \\
 Thao tác khi chạy Image Captioning & Truyền ảnh ($224^2/364^2$) + chuỗi rỗng hoặc tiền tố \texttt{"a photo of"}; giải mã Beam Search ($B=5$). & \textbf{Bắt buộc} dùng Chat Template + cung cấp \textbf{Prompt $X_q$} chỉ rõ độ dài/mức độ chi tiết; giải mã Greedy ($\tau = 0$). & Chỉ truyền ảnh ($224^2$) và nhiễu Gauss, \textbf{không có prompt}; chọn số bước khử nhiễu $K$, sinh song song 24 vị trí. \\
 \bottomrule
