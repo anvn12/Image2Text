@@ -1,0 +1,22 @@
+[
+  {
+    "sample_id": "89a5e7e2b8e869f3",
+    "image_id": 2499,
+    "source_dataset": "NoCaps Validation (HuggingFaceM4/NoCaps)",
+    "image_file": "nocaps.jpg",
+    "width": 1024,
+    "height": 1024,
+    "captions": [
+      "A lighthouse and boat in the river beside a mountain.",
+      "A red and white lighthouse in the middle of a lake.",
+      "white and red warning buoy in the middle of the water",
+      "The lighthouse is white and red and has a cage at the top. ",
+      "A lighthouse sits above the water with a sailboat off in the distance.",
+      "A red and white lighthouse sitting in the middle of the water.",
+      "A small lighthouse sits partially submerged in a body of water. ",
+      "A red and white water marker in the water with a mountain beside it.",
+      "A lighthouse that is white and red is sticking out of the water. ",
+      "Red and white buoy in the middle of the ocean."
+    ]
+  }
+]

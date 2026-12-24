@@ -1,0 +1,17 @@
+[
+  {
+    "sample_id": "caef3d1e97c2cf15",
+    "source_dataset": "TextCaps (via lmms-lab-encoder/TextCaps, split=val)",
+    "image_file": "textcaps.jpg",
+    "width": 1024,
+    "height": 1024,
+    "ocr_tokens": [],
+    "reference_captions": [
+      "A book about CEOs is sitting on top of a box.",
+      "a book called CEO (Customer Engagement Officer) by Mark Hillary.",
+      "A book titled CEO (Customer Engagement Officer) on top of a cardboard box.",
+      "A book by Mark Hillary titled CEO sits on top of a box",
+      "a book labeled 'CEO(cusotmer engagement officer) by mark hillary"
+    ]
+  }
+]

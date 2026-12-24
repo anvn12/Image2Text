@@ -1,0 +1,12 @@
+[
+  {
+    "question_id": 30,
+    "source_dataset": "LLaVA-Bench (In-the-Wild) — liuhaotian/llava-bench-in-the-wild",
+    "original_image_name": "011.jpg",
+    "image_file": "llava_bench.jpg",
+    "category": "detail",
+    "prompt_question": "Describe this photo in detail.",
+    "gpt4_reference_answer": "The image shows an open refrigerator filled with various food items. In the left part of the compartment, you can see a plastic box of strawberries with a small bag of baby carrots on top, and towards the back, there is a stack of sauce containers. In the middle of the compartment, there is a green plastic box towards the front, with an unidentified plastic bag resting on it. A carton of milk is located towards the back of this section. \n\nOn the right side of the compartment, there is a box of blueberries with three yogurts stacked on top. The large bottle of yogurt is Fage non-fat yogurt, and one of the smaller cups is Fage blueberry yogurt. The brand and flavor of the other smaller cup are unknown. Towards the back of this section, there is a container with an unknown content.",
+    "context_caption": "An open refrigerator filled with a variety of food items. In the left part of the compartment, towards the front, there is a plastic box of strawberries with a small bag of baby carrots on top. Towards the back, there is a stack of sauce containers. In the middle part of the compartment, towards the front, there is a green plastic box, and there is an unidentified plastic bag placed on it. Towards the back, there is a carton of milk. In the right part of the compartment, towards the front, there is a box of blueberries with three yogurts stacked on top. The large bottle of yogurt is Fage non-fat yogurt, and one of the smaller cups is Fage blueberry yogurt. The brand and flavor of the other smaller cup are unknown. Towards the back, there is a container with an unknown content."
+  }
+]

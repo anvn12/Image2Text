@@ -1,0 +1,16 @@
+[
+  {
+    "sample_id": "COCO_val2017_000000039769",
+    "image_id": 39769,
+    "source_dataset": "MS-COCO 2017 Validation",
+    "image_file": "ms_coco.jpg",
+    "coco_image_url": "http://images.cocodataset.org/val2017/000000039769.jpg",
+    "captions": [
+      "A couple of cats laying on top of a pink blanket.",
+      "There are two cats laying down with two remotes",
+      "Two cats sleeping with a remote control near each of them.",
+      " two cats lying near two remotes on a purple sheets",
+      "Two cats asleep on a sofa with a blanket on it."
+    ]
+  }
+]
