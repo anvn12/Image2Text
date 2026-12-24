@@ -1,22 +1,24 @@
 """
-Chấm caption của LaDiC, BLIP-2 và LLaVA-1.5 trên một mẫu ảnh COCO Karpathy test, bằng các độ đo
-của bảng kết quả COCO trong Chương 4 (trừ BRIDGE, xem captioning/metrics.py).
+Chấm caption trên COCO Karpathy test (5.000 ảnh) bằng các độ đo của bảng kết quả COCO trong
+Chương 4 (trừ BRIDGE, xem captioning/metrics.py). Mặc định chấm câu của người và LaDiC 5, 30 bước.
 
-    python experiments/evaluate.py --output experiments/results/eval_smoke.json
-    python experiments/evaluate.py --configs human ladic-5 ladic-34     # không cần GPU
+    python experiments/evaluate.py --output experiments/results/eval_ladic.json
+    python experiments/evaluate.py --num-images 20     # chạy thử
 
-CIDEr tính IDF trên chính tập ảnh được chấm, nên điểm trên mẫu nhỏ chỉ dùng để so các cấu hình
-trong cùng một lần chạy, không so với số trong paper (5.000 ảnh).
+CIDEr tính IDF trên chính tập ảnh được chấm, nên chỉ so với số trong paper khi chạy đủ 5.000 ảnh.
 """
 
 import argparse
 import json
 import random
+import shutil
 from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from statistics import mean
 
 from PIL import Image
+from tqdm import tqdm
 
 from captioning import CaptionResult, ModelPool, Runtime
 from captioning.core import cached_download
@@ -31,10 +33,12 @@ LLAVA_DEFAULT_PROMPT = "What is the content of the image?"
 LLAVA_MAX_TOKENS = 180
 
 HUMAN = "human"
+DEFAULT_CONFIGS = [HUMAN, "ladic-5", "ladic-30"]
+TEST_SIZE = 5000
+DOWNLOAD_THREADS = 16
 MODEL_CONFIGS: dict[str, Callable[[ModelPool, Image.Image], CaptionResult]] = {
     "ladic-5": lambda pool, image: pool.ladic.caption(image, steps=5),
-    "ladic-10": lambda pool, image: pool.ladic.caption(image, steps=10),
-    "ladic-34": lambda pool, image: pool.ladic.caption(image, steps=34),
+    "ladic-30": lambda pool, image: pool.ladic.caption(image, steps=30),
     "blip2": lambda pool, image: pool.blip2.caption(image),
     "llava-short": lambda pool, image: pool.llava.caption(
         image, prompt=LLAVA_SHORT_PROMPT, max_new_tokens=LLAVA_MAX_TOKENS
@@ -68,10 +72,9 @@ def print_table(metrics: dict[str, dict[str, float]]) -> None:
 
 
 def parse_args() -> argparse.Namespace:
-    names = [HUMAN, *MODEL_CONFIGS]
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--configs", nargs="+", choices=names, default=names)
-    parser.add_argument("--num-images", type=int, default=20)
+    parser.add_argument("--configs", nargs="+", choices=[HUMAN, *MODEL_CONFIGS], default=DEFAULT_CONFIGS)
+    parser.add_argument("--num-images", type=int, default=TEST_SIZE)
     parser.add_argument("--seed", type=int, default=0, help="Seed chọn ảnh.")
     parser.add_argument("--load-4bit", action="store_true", default=None, help="Ép LLaVA chạy 4-bit.")
     parser.add_argument("--output", type=Path, help="File JSON lưu điểm và mọi caption.")
@@ -80,9 +83,12 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> None:
     args = parse_args()
+    if shutil.which("java") is None:
+        raise SystemExit("Cần cài Java để tính BLEU, METEOR và CIDEr.")
     runtime = Runtime.detect(args.load_4bit)
     samples = load_samples(args.num_images, args.seed)
-    images = [load_image(s["image"]) for s in samples]
+    with ThreadPoolExecutor(DOWNLOAD_THREADS) as threads:
+        images = list(tqdm(threads.map(load_image, (s["image"] for s in samples)), "Tải ảnh", len(samples)))
     references = [s["caption"] for s in samples]
 
     pool = ModelPool(runtime)
@@ -90,8 +96,7 @@ def main() -> None:
     results: dict[str, list[CaptionResult]] = {}
     for name in args.configs:
         if name != HUMAN:
-            print(f"Sinh caption: {name}", flush=True)
-            results[name] = [MODEL_CONFIGS[name](pool, image) for image in images]
+            results[name] = [MODEL_CONFIGS[name](pool, image) for image in tqdm(images, name)]
 
     print("Chấm điểm...", flush=True)
     scorer = CaptionScorer(runtime.device)
