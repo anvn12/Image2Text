@@ -4,15 +4,16 @@
 %%
 \documentclass[sigconf,nonacm]{acmart}
 
-%% Cấu hình Tiếng Việt tương thích cả pdfLaTeX (Overleaf/MiKTeX) và XeLaTeX/LuaLaTeX
+%% Cấu hình Tiếng Việt đồng nhất font có chân (Times / TeX Gyre Termes) cho pdfLaTeX & XeLaTeX
 \usepackage{iftex}
 \ifPDFTeX
   \usepackage[utf8]{inputenc}
   \usepackage[T5]{fontenc}
   \usepackage{tgtermes}
-  \usepackage[scale=0.92]{tgheros}
   \usepackage[scale=0.88]{tgcursor}
+  \AtBeginDocument{\renewcommand{\liningnums}[1]{#1}}
 \fi
+\renewcommand{\sfdefault}{\rmdefault}
 \usepackage[vietnamese]{babel}
 
 %% Các gói hỗ trợ bảng biểu, thuật toán và sơ đồ vector

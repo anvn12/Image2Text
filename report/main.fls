@@ -225,8 +225,6 @@ INPUT C:\Users\An\AppData\Local\Programs\MiKTeX\tex\latex\cmap\t5.cmap
 INPUT C:\Users\An\AppData\Local\Programs\MiKTeX\tex\latex\cmap\t5.cmap
 INPUT C:\Users\An\AppData\Local\Programs\MiKTeX\tex\latex\tex-gyre\tgtermes.sty
 INPUT C:\Users\An\AppData\Local\Programs\MiKTeX\tex\latex\tex-gyre\tgtermes.sty
-INPUT C:\Users\An\AppData\Local\Programs\MiKTeX\tex\latex\tex-gyre\tgheros.sty
-INPUT C:\Users\An\AppData\Local\Programs\MiKTeX\tex\latex\tex-gyre\tgheros.sty
 INPUT C:\Users\An\AppData\Local\Programs\MiKTeX\tex\latex\tex-gyre\tgcursor.sty
 INPUT C:\Users\An\AppData\Local\Programs\MiKTeX\tex\latex\tex-gyre\tgcursor.sty
 INPUT C:\Users\An\AppData\Local\Programs\MiKTeX\tex\generic\babel\babel.sty
@@ -454,11 +452,7 @@ INPUT C:\Users\An\AppData\Local\Programs\MiKTeX\tex\latex\00miktex\epstopdf-sys.
 INPUT C:\Users\An\AppData\Local\Programs\MiKTeX\tex\latex\upquote\upquote.sty
 INPUT C:\Users\An\AppData\Local\Programs\MiKTeX\tex\latex\upquote\upquote.sty
 INPUT C:\Users\An\AppData\Local\Programs\MiKTeX\fonts\tfm\public\tex-gyre\t5-qtmr.tfm
-INPUT C:\Users\An\AppData\Local\Programs\MiKTeX\tex\latex\tex-gyre\t5qhv.fd
-INPUT C:\Users\An\AppData\Local\Programs\MiKTeX\tex\latex\tex-gyre\t5qhv.fd
-INPUT C:\Users\An\AppData\Local\Programs\MiKTeX\tex\latex\tex-gyre\t5qhv.fd
-INPUT C:\Users\An\AppData\Local\Programs\MiKTeX\fonts\tfm\public\tex-gyre\t5-qhvr.tfm
-INPUT C:\Users\An\AppData\Local\Programs\MiKTeX\fonts\tfm\public\tex-gyre\t5-qhvb.tfm
+INPUT C:\Users\An\AppData\Local\Programs\MiKTeX\fonts\tfm\public\tex-gyre\t5-qtmb.tfm
 INPUT C:\Users\An\AppData\Local\Programs\MiKTeX\fonts\tfm\public\tex-gyre\t5-qtmr.tfm
 INPUT C:\Users\An\AppData\Local\Programs\MiKTeX\fonts\tfm\public\libertine\LinLibertineT-tlf-ot1.tfm
 INPUT C:\Users\An\AppData\Local\Programs\MiKTeX\fonts\tfm\public\libertine\LinLibertineT-tlf-ot1.tfm
@@ -516,8 +510,6 @@ INPUT C:\Users\An\AppData\Local\Programs\MiKTeX\fonts\tfm\public\tex-gyre\ts1-qt
 INPUT C:\Users\An\AppData\Local\Programs\MiKTeX\fonts\tfm\public\tex-gyre\t5-qtmb.tfm
 INPUT C:\Users\An\AppData\Local\Programs\MiKTeX\fonts\tfm\public\tex-gyre\t5-qtmb.tfm
 INPUT C:\Users\An\AppData\Local\Programs\MiKTeX\fonts\tfm\public\tex-gyre\t5-qtmri.tfm
-INPUT C:\Users\An\AppData\Local\Programs\MiKTeX\fonts\tfm\public\tex-gyre\t5-qhvr.tfm
-INPUT C:\Users\An\AppData\Local\Programs\MiKTeX\fonts\tfm\public\tex-gyre\t5-qhvri.tfm
 INPUT C:\Users\An\AppData\Local\Programs\MiKTeX\fonts\tfm\public\libertine\LinLibertineT-tlf-ot1.tfm
 INPUT C:\Users\An\AppData\Local\Programs\MiKTeX\fonts\tfm\public\newtx\nxlmi.tfm
 INPUT C:\Users\An\AppData\Local\Programs\MiKTeX\fonts\tfm\public\newtx\ntxsy.tfm
@@ -540,7 +532,6 @@ INPUT C:\Users\An\AppData\Local\Programs\MiKTeX\fonts\tfm\public\newtx\NewTXMI.t
 INPUT C:\Users\An\AppData\Local\Programs\MiKTeX\fonts\tfm\public\newtx\stxscr.tfm
 INPUT C:\Users\An\AppData\Local\Programs\MiKTeX\fonts\tfm\public\tex-gyre\t5-qtmb.tfm
 INPUT C:\Users\An\AppData\Local\Programs\MiKTeX\fonts\tfm\public\tex-gyre\t5-qtmri.tfm
-INPUT C:\Users\An\AppData\Local\Programs\MiKTeX\fonts\tfm\public\tex-gyre\t5-qhvr.tfm
 INPUT C:\Users\An\AppData\Local\Programs\MiKTeX\fonts\vf\public\newtx\nxlmi7.vf
 INPUT C:\Users\An\AppData\Local\Programs\MiKTeX\fonts\tfm\public\newtx\LibertineMathMI7.tfm
 INPUT C:\Users\An\AppData\Local\Programs\MiKTeX\fonts\tfm\public\newtx\NewTXMI7.tfm
@@ -684,12 +675,6 @@ INPUT C:\Users\An\AppData\Local\Programs\MiKTeX\fonts\type1\public\tex-gyre\qcrr
 INPUT C:\Users\An\AppData\Local\Programs\MiKTeX\fonts\type1\public\tex-gyre\qcrr.pfb
 INPUT C:\Users\An\AppData\Local\Programs\MiKTeX\fonts\type1\public\tex-gyre\qcrri.pfb
 INPUT C:\Users\An\AppData\Local\Programs\MiKTeX\fonts\type1\public\tex-gyre\qcrri.pfb
-INPUT C:\Users\An\AppData\Local\Programs\MiKTeX\fonts\type1\public\tex-gyre\qhvb.pfb
-INPUT C:\Users\An\AppData\Local\Programs\MiKTeX\fonts\type1\public\tex-gyre\qhvb.pfb
-INPUT C:\Users\An\AppData\Local\Programs\MiKTeX\fonts\type1\public\tex-gyre\qhvr.pfb
-INPUT C:\Users\An\AppData\Local\Programs\MiKTeX\fonts\type1\public\tex-gyre\qhvr.pfb
-INPUT C:\Users\An\AppData\Local\Programs\MiKTeX\fonts\type1\public\tex-gyre\qhvri.pfb
-INPUT C:\Users\An\AppData\Local\Programs\MiKTeX\fonts\type1\public\tex-gyre\qhvri.pfb
 INPUT C:\Users\An\AppData\Local\Programs\MiKTeX\fonts\type1\public\tex-gyre\qtmb.pfb
 INPUT C:\Users\An\AppData\Local\Programs\MiKTeX\fonts\type1\public\tex-gyre\qtmb.pfb
 INPUT C:\Users\An\AppData\Local\Programs\MiKTeX\fonts\type1\public\tex-gyre\qtmbi.pfb

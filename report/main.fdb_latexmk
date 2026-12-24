@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex main"] 1798107760.93135 "main.aux" "main.bbl" "main" 1798107764.73828 0
+["bibtex main"] 1798107760.93135 "main.aux" "main.bbl" "main" 1798108456.56131 0
   "./ACM-Reference-Format.bst" 1797755624 90332 18dc4e5c9b5c2ddd337e9f97727d04f1 ""
   "./references.bib" 1798106566 17756 23bae213bc234cb1604e079ef0c43a3f ""
-  "main.aux" 1798107763 28415 5997e2b9e87d8469b3d0a60781ed5ded "pdflatex"
+  "main.aux" 1798108455 28415 5997e2b9e87d8469b3d0a60781ed5ded "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1798107761.24578 "d:/uni-2026/Image2Text/report/main.tex" "main.pdf" "main" 1798107764.73907 0
+["pdflatex"] 1798108453.10829 "d:/uni-2026/Image2Text/report/main.tex" "main.pdf" "main" 1798108456.56195 0
   "C:/Users/An/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1797759043 234040 e3a9927eaad93362e134e83f750ec784 ""
   "C:/Users/An/AppData/Local/MiKTeX/miktex/data/le/pdftex/pdflatex.fmt" 1782287869 13348820 b2772296007bfe0ee471b9e2c662a198 ""
   "C:/Users/An/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/libertine/lbtn_oexx6f.enc" 1497089888 2807 3bc923a7d38598e901b235df221224cb ""
@@ -54,9 +54,6 @@
   "C:/Users/An/AppData/Local/Programs/MiKTeX/fonts/tfm/public/tex-gyre/t5-qcrb.tfm" 1256929440 1440 6da3b1aeeb7174b44efe218d6db5dd8c ""
   "C:/Users/An/AppData/Local/Programs/MiKTeX/fonts/tfm/public/tex-gyre/t5-qcrr.tfm" 1256929440 1392 fbfee2c7d33057b28e789ba80299426f ""
   "C:/Users/An/AppData/Local/Programs/MiKTeX/fonts/tfm/public/tex-gyre/t5-qcrri.tfm" 1256929440 1612 5a02ab5efc38f0ac0ee1a0456207d1b3 ""
-  "C:/Users/An/AppData/Local/Programs/MiKTeX/fonts/tfm/public/tex-gyre/t5-qhvb.tfm" 1256929440 8424 69d0d4ad1fb3e105e954489048778c58 ""
-  "C:/Users/An/AppData/Local/Programs/MiKTeX/fonts/tfm/public/tex-gyre/t5-qhvr.tfm" 1256929440 8496 dbad51255e8459e694c7126251744c1c ""
-  "C:/Users/An/AppData/Local/Programs/MiKTeX/fonts/tfm/public/tex-gyre/t5-qhvri.tfm" 1256929440 9032 0b72506952253e421d2264aeea0c7af5 ""
   "C:/Users/An/AppData/Local/Programs/MiKTeX/fonts/tfm/public/tex-gyre/t5-qtmb.tfm" 1254938640 8204 a8b7fcb9ce2e654885e3c4887529e2bb ""
   "C:/Users/An/AppData/Local/Programs/MiKTeX/fonts/tfm/public/tex-gyre/t5-qtmbi.tfm" 1254938640 8168 c9e8a5e3a62f190543dec9c6432e700b ""
   "C:/Users/An/AppData/Local/Programs/MiKTeX/fonts/tfm/public/tex-gyre/t5-qtmr.tfm" 1254938640 8132 b885873c520fb9c6b021a7735c78c005 ""
@@ -76,9 +73,6 @@
   "C:/Users/An/AppData/Local/Programs/MiKTeX/fonts/type1/public/tex-gyre/qcrb.pfb" 1256929440 130211 ceb4541c7287faee7e52cb720a0b7627 ""
   "C:/Users/An/AppData/Local/Programs/MiKTeX/fonts/type1/public/tex-gyre/qcrr.pfb" 1256929440 125953 81a0e3f10c7788fe7b2124896bb4fa4d ""
   "C:/Users/An/AppData/Local/Programs/MiKTeX/fonts/type1/public/tex-gyre/qcrri.pfb" 1256929440 123966 e0afd1abef64c00652620401a7c862fc ""
-  "C:/Users/An/AppData/Local/Programs/MiKTeX/fonts/type1/public/tex-gyre/qhvb.pfb" 1256929440 112164 9a008608d864b5b2b3e09f1772eadc4f ""
-  "C:/Users/An/AppData/Local/Programs/MiKTeX/fonts/type1/public/tex-gyre/qhvr.pfb" 1256929440 110045 c7ff88f51a7375dc708c2420cc515d9e ""
-  "C:/Users/An/AppData/Local/Programs/MiKTeX/fonts/type1/public/tex-gyre/qhvri.pfb" 1256929440 107228 8d6182a3a8bfd40e126fb0ccf7325b5b ""
   "C:/Users/An/AppData/Local/Programs/MiKTeX/fonts/type1/public/tex-gyre/qtmb.pfb" 1254938640 131776 4be3e220f990dc716f91bb7965c09237 ""
   "C:/Users/An/AppData/Local/Programs/MiKTeX/fonts/type1/public/tex-gyre/qtmbi.pfb" 1254938640 129616 c6d6063558a4f2ae754fafd43663aa60 ""
   "C:/Users/An/AppData/Local/Programs/MiKTeX/fonts/type1/public/tex-gyre/qtmr.pfb" 1254938640 133302 c4942f65edfb6dde8dac434e6a2388b0 ""
@@ -279,10 +273,8 @@
   "C:/Users/An/AppData/Local/Programs/MiKTeX/tex/latex/tex-gyre/ot1qtm.fd" 1254938640 1658 6498913f3cf87f63c3ecc1bc62cc901f ""
   "C:/Users/An/AppData/Local/Programs/MiKTeX/tex/latex/tex-gyre/t1qtm.fd" 1254938640 1638 7cc855d1dc7c12c1858f209a4ef88c4a ""
   "C:/Users/An/AppData/Local/Programs/MiKTeX/tex/latex/tex-gyre/t5qcr.fd" 1256929440 1638 40a3c5237254399b3d7b9091f2c0880c ""
-  "C:/Users/An/AppData/Local/Programs/MiKTeX/tex/latex/tex-gyre/t5qhv.fd" 1256929440 2378 e54c5d5e5922c5ea45895379264488db ""
   "C:/Users/An/AppData/Local/Programs/MiKTeX/tex/latex/tex-gyre/t5qtm.fd" 1254938640 1638 fe6522265e35cd6eb3420eef0336e513 ""
   "C:/Users/An/AppData/Local/Programs/MiKTeX/tex/latex/tex-gyre/tgcursor.sty" 1256929440 2075 4f7caba3a8868d380e224c271d88a586 ""
-  "C:/Users/An/AppData/Local/Programs/MiKTeX/tex/latex/tex-gyre/tgheros.sty" 1256929440 2130 2b41e80713f78d339e74c19d96fe70a1 ""
   "C:/Users/An/AppData/Local/Programs/MiKTeX/tex/latex/tex-gyre/tgtermes.sty" 1254938640 2211 af9b7d12507105a58a3e8e926996b827 ""
   "C:/Users/An/AppData/Local/Programs/MiKTeX/tex/latex/tex-gyre/ts1qtm.fd" 1254938640 1160 de7b1cf70edab73c9f1704df2a9fdbbd ""
   "C:/Users/An/AppData/Local/Programs/MiKTeX/tex/latex/textcase/textcase.sty" 1740138976 3164 6b6fe33a41126007f2392b3b931bd33f ""
@@ -298,13 +290,13 @@
   "C:/Users/An/AppData/Local/Programs/MiKTeX/tex/latex/xkeyval/xkeyval.sty" 1656236919 4937 4ce600ce9bd4ec84d0250eb6892fcf4f ""
   "C:/Users/An/AppData/Local/Programs/MiKTeX/tex/latex/xstring/xstring.sty" 1693735632 123 a302f2c651a95033260db60e51527ae8 ""
   "acmart.cls" 1797755624 119402 7d3e43c6942ada4777b1e2cee00dd44b ""
-  "d:/uni-2026/Image2Text/report/main.tex" 1798107755 112404 05f739faadc7c03abcfb5d3469db1630 ""
+  "d:/uni-2026/Image2Text/report/main.tex" 1798108452 112473 d79cdd8a3306027de6b37c2e7cc57439 ""
   "images/sample_capfilt_blip.jpg" 1797760856 20113 23b28606455f1bb83f5908fab6b38cd6 ""
   "images/sample_coco_llava.jpg" 1797760856 190264 78bc2ae1921f973ca2f98ab1a157224d ""
-  "main.aux" 1798107763 28415 5997e2b9e87d8469b3d0a60781ed5ded "pdflatex"
+  "main.aux" 1798108455 28415 5997e2b9e87d8469b3d0a60781ed5ded "pdflatex"
   "main.bbl" 1798107761 29520 606991a12b3c792653d9296cef545a5f "bibtex main"
-  "main.out" 1798107763 7205 45f03c30c6e87cf2e10960458890ca05 "pdflatex"
-  "main.tex" 1798107755 112404 05f739faadc7c03abcfb5d3469db1630 ""
+  "main.out" 1798108455 7205 45f03c30c6e87cf2e10960458890ca05 "pdflatex"
+  "main.tex" 1798108452 112473 d79cdd8a3306027de6b37c2e7cc57439 ""
   (generated)
   "main.aux"
   "main.log"

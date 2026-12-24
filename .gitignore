@@ -3,6 +3,9 @@ an/
 *.bbl
 *.blg
 *.out
+*.fdb_latexmk
+*.fls
+*.synctex.gz
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
