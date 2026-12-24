@@ -1,0 +1,22 @@
+[
+  {
+    "sample_id": "004539375",
+    "source_dataset": "BLIP-LAION-CC-SBU-558K (liuhaotian/LLaVA-Pretrain — blip_laion_cc_sbu_558k.json)",
+    "original_image_path": "00453/004539375.jpg",
+    "original_web_url": "http://ec1.ostkcdn.com/images/products/8111140/P15459545.jpg",
+    "image_file": "laion.jpg",
+    "width": 320,
+    "height": 320,
+    "blip_caption": "select luxury furniture 3 - inch gel memory foam mattress topper",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Render a clear and concise summary of the photo.\n<image>"
+      },
+      {
+        "from": "gpt",
+        "value": "select luxury furniture 3 - inch gel memory foam mattress topper"
+      }
+    ]
+  }
+]
