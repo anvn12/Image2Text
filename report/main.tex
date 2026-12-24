@@ -109,12 +109,7 @@ Sinh câu chú thích từ ảnh (\emph{Image Captioning} hay \emph{Image2Text})
 
 Sinh câu chú thích từ ảnh (\emph{Image Captioning}, hay \emph{Image2Text}) là bài toán trọng tâm nằm ở giao điểm giữa Thị giác Máy tính (\emph{Computer Vision}) và Xử lý Ngôn ngữ Tự nhiên (\emph{Natural Language Processing}), hướng tới mục tiêu tự động tạo ra mô tả bằng ngôn ngữ tự nhiên phản ánh chính xác nội dung của một bức ảnh đầu vào. Khác với các tác vụ nhận dạng rời rạc như phân loại ảnh hay phát hiện đối tượng chỉ xuất nhãn lớp hoặc khung giới hạn (\emph{bounding box}), bài toán sinh chú thích ảnh đòi hỏi hệ thống đồng thời nhận diện thực thể, hiểu thuộc tính, nắm bắt quan hệ không gian--hành động giữa các đối tượng và diễn đạt thành câu đúng ngữ pháp.
 
-Về mặt kiến trúc, sự phát triển của lĩnh vực Image2Text trải qua ba bước chuyển lớn:
-\begin{itemize}
-    \item \textbf{Giai đoạn truyền thống (CNN--RNN):} Dựa trên khung mã hóa--giải mã (\emph{Encoder--Decoder}), sử dụng mạng tích chập (CNN) trích xuất đặc trưng ảnh và mạng hồi quy (RNN/LSTM) sinh tuần tự từng từ~\cite{vinyals2015show,xu2015show}.
-    \item \textbf{Giai đoạn Transformer và tiền huấn luyện quy mô lớn (VLP):} Ứng dụng cơ chế tự chú ý (\emph{Self-Attention}), Vision Transformer (ViT) và tiền huấn luyện trên hàng triệu cặp ảnh--văn bản giúp cải thiện mạnh căn chỉnh ngữ nghĩa và chất lượng câu ngắn chuẩn mực~\cite{cornia2020m2,zhang2021vinvl,wang2022simvlm}.
-    \item \textbf{Giai đoạn mô hình nền tảng đa phương thức và tạo sinh hiện đại:} Nổi bật với ba hướng tiếp cận chính: (1) \textbf{Mô hình ngôn ngữ trực quan (VLM)} như \textbf{BLIP-2}~\cite{li2023blip2}, sử dụng cầu nối gọn nhẹ (Q-Former) liên kết bộ mã hóa ảnh và mô hình ngôn ngữ lớn (LLM) đang đóng băng; (2) \textbf{Mô hình ngôn ngữ lớn đa phương thức (MLLM)} như \textbf{LLaVA}~\cite{liu2023llava,liu2024llava15}, áp dụng tinh chỉnh theo chỉ dẫn thị giác (\emph{Visual Instruction Tuning}) để sinh chú thích có thể điều khiển độ dài và mức độ chi tiết qua câu lệnh; và (3) \textbf{Mô hình khuếch tán (Diffusion Models)}~\cite{luo2023scdnet,wang2024ladic}, mở ra hướng sinh câu song song phi tự hồi quy thông qua quá trình khử nhiễu lặp.
-\end{itemize}
+Về mặt kiến trúc, lĩnh vực Image2Text đã dịch chuyển qua ba giai đoạn lớn: từ khung mã hóa--giải mã truyền thống (CNN--RNN) sang kiến trúc Transformer và tiền huấn luyện thị giác--ngôn ngữ quy mô lớn (VLP)~\cite{stefanini2023showtotell}, và gần đây hội tụ vào thế hệ mô hình nền tảng đa phương thức cùng mô hình tạo sinh hiện đại. Trong đó nổi bật ba hướng tiếp cận chủ đạo: (1) \textbf{Mô hình ngôn ngữ trực quan (VLM)} tiêu biểu là \textbf{BLIP-2}~\cite{li2023blip2}, sử dụng cầu nối nén nhẹ liên kết bộ mã hóa ảnh và mô hình ngôn ngữ lớn (LLM) đóng băng; (2) \textbf{Mô hình ngôn ngữ lớn đa phương thức (MLLM)} tiêu biểu là \textbf{LLaVA}~\cite{liu2023llava,liu2024llava15}, áp dụng tinh chỉnh theo chỉ dẫn thị giác để điều khiển độ dài và mức độ chi tiết qua câu lệnh; và (3) \textbf{Mô hình khuếch tán (Diffusion Models)} tiêu biểu là \textbf{LaDiC}~\cite{wang2024ladic}, mở ra hướng sinh câu song song phi tự hồi quy thông qua quá trình khử nhiễu lặp.
 
 \subsection{Động lực nghiên cứu}
 \label{sec:intro-motivation}
@@ -249,7 +244,7 @@ Giai đoạn 4 để lại hai nút thắt: chi phí tiền huấn luyện toàn
 \begin{itemize}
     \item \emph{VLM đóng băng với cầu nối nén:} \textbf{BLIP-2}~\cite{li2023blip2} giữ đóng băng cả ViT lẫn LLM, chỉ huấn luyện cầu nối Q-Former (188M tham số) nén đặc trưng ảnh thành 32 truy vấn ngữ nghĩa, đạt CIDEr 145,8--146,0 trên COCO và tổng quát vượt trội trên NoCaps.
     \item \emph{MLLM tinh chỉnh theo chỉ dẫn thị giác:} Phát triển từ LLaVA~\cite{liu2023llava}, \textbf{LLaVA-1.5}~\cite{liu2024llava15} chiếu trực tiếp toàn bộ lưới đặc trưng CLIP ViT sang không gian từ của LLM (Vicuna) và tinh chỉnh trên dữ liệu chỉ dẫn kèm câu lệnh định dạng, cho phép điều khiển linh hoạt từ câu ngắn đến mô tả chi tiết qua \emph{prompt}.
-    \item \emph{Mô hình khuếch tán phi tự hồi quy:} Chuyển quá trình sinh câu thành khử nhiễu song song (như Bit Diffusion~\cite{chen2023bitdiffusion}, SCD-Net~\cite{luo2023scdnet}, LLaDA-V~\cite{you2026lladav}), tiêu biểu là \textbf{LaDiC}~\cite{wang2024ladic} thực hiện khử nhiễu song song trong không gian ẩn để phá bỏ độ trễ tuần tự $\mathcal{O}(T)$.
+    \item \emph{Mô hình khuếch tán phi tự hồi quy:} Chuyển quá trình sinh câu thành khử nhiễu song song toàn câu để phá bỏ độ trễ tuần tự $\mathcal{O}(T)$, tiêu biểu là \textbf{LaDiC}~\cite{wang2024ladic} (khử nhiễu trong không gian ẩn) và hướng mở rộng đa phương thức theo chỉ dẫn LLaDA-V~\cite{you2026lladav}.
 \end{itemize}
 
 \subsection{So sánh các công trình theo Framework 3 công đoạn}
@@ -654,7 +649,7 @@ Kịch bản miền đích & Dữ liệu cần chuẩn bị & Thành phần cậ
 \subsection{Khung định vị mở rộng cho Mô hình Khuếch tán (Diffusion)}
 \label{sec:method-diffusion}
 
-Trong phạm vi ưu tiên hiện tại của đồ án là hai trụ cột tự hồi quy BLIP-2 và LLaVA, nhánh thứ ba trong tên đề tài --- \textbf{Mô hình khuếch tán cho sinh chú thích ảnh (Diffusion Captioning)} --- được định vị gọn như phần mở rộng kế tiếp ở Công đoạn 3. Khác với giải mã tuần tự từng từ $y_1 \rightarrow \dots \rightarrow y_T$ có độ trễ $\mathcal{O}(T)$, các mô hình như Bit Diffusion~\cite{chen2023bitdiffusion}, SCD-Net~\cite{luo2023scdnet} và LaDiC~\cite{wang2024ladic} ánh xạ chuỗi token văn bản rời rạc sang biểu diễn bit tương tự hoặc không gian nhúng liên tục, thêm nhiễu dần ở chiều thuận và học mạng Transformer khử nhiễu song song toàn bộ câu $Y_K \rightarrow Y_{K-1} \rightarrow \dots \rightarrow Y_0$ có điều kiện trên đặc trưng ảnh $V$. Hướng phát triển mới nhất là kết hợp khuếch tán mặt nạ rời rạc với tinh chỉnh chỉ dẫn thị giác (như LLaDA-V~\cite{you2026lladav}). Dù giàu tiềm năng tăng tốc song song và sửa lỗi hai chiều toàn câu, hướng này hiện vẫn cần nhiều bước khử nhiễu lặp và có độ trôi chảy câu dài kém ổn định hơn VLM/MLLM tự hồi quy, sẽ được triển khai thực nghiệm chi tiết ở giai đoạn sau của đồ án.
+Trong phạm vi ưu tiên hiện tại của đồ án là hai trụ cột tự hồi quy BLIP-2 và LLaVA, nhánh thứ ba trong tên đề tài --- \textbf{Mô hình khuếch tán cho sinh chú thích ảnh (Diffusion Captioning)} --- được định vị gọn như phần mở rộng kế tiếp ở Công đoạn 3. Khác với giải mã tuần tự từng từ $y_1 \rightarrow \dots \rightarrow y_T$ có độ trễ $\mathcal{O}(T)$, đại diện tiêu biểu là LaDiC~\cite{wang2024ladic} ánh xạ chuỗi token văn bản rời rạc sang không gian nhúng liên tục, thêm nhiễu dần ở chiều thuận và học mạng Transformer khử nhiễu song song toàn bộ câu $Y_K \rightarrow Y_{K-1} \rightarrow \dots \rightarrow Y_0$ có điều kiện trên đặc trưng ảnh $V$. Hướng phát triển mới nhất kết hợp khuếch tán mặt nạ rời rạc với tinh chỉnh chỉ dẫn thị giác như LLaDA-V~\cite{you2026lladav}. Dù giàu tiềm năng tăng tốc song song và sửa lỗi hai chiều toàn câu, hướng này hiện vẫn cần nhiều bước khử nhiễu lặp và có độ trôi chảy câu dài kém ổn định hơn VLM/MLLM tự hồi quy, sẽ được triển khai thực nghiệm chi tiết ở giai đoạn sau của đồ án.
 
 
 %% =====================================================================
@@ -711,7 +706,7 @@ Sự tương phản giữa hai chiến lược xây dựng dữ liệu học lý
 \subsubsection{Độ đo chất lượng chú thích và độ phức tạp tính toán}
 Hệ thống đánh giá trong báo cáo kết hợp đồng thời hai nhóm chỉ số:
 \begin{itemize}
-    \item \textbf{Độ đo chất lượng câu chú thích:} (i) Nhóm truyền thống dựa trên câu tham chiếu gồm \textbf{BLEU-4}~\cite{papineni2002bleu}, \textbf{METEOR}~\cite{banerjee2005meteor}, \textbf{CIDEr}~\cite{vedantam2015cider} (đo độ tương đồng cosine TF-IDF của các $n$-gram nhằm đề cao từ ngữ đồng thuận giữa 5 câu người viết) và \textbf{SPICE}~\cite{anderson2016spice} (khớp đồ thị mệnh đề đối tượng--thuộc tính--quan hệ); (ii) Nhóm học biểu diễn đa phương thức hiện đại đo trực tiếp độ khớp ngữ nghĩa ảnh--văn bản gồm \textbf{CLIP-S}~\cite{hessel2021clipscore}, \textbf{PAC-S++}~\cite{sarto2023pacs,sarto2024pacspp} và \textbf{BRIDGE}~\cite{sarto2024bridge}; (iii) Nhóm đánh giá ảo giác và suy luận gồm \textbf{CHAIR}~\cite{rohrbach2018chair}, \textbf{ALOHa}~\cite{petryk2024aloha} và điểm chấm tương đối bằng GPT-4 trên LLaVA-Bench (bên cạnh các tập kiểm định độ nhạy ảo giác của bản thân độ đo như FOIL~\cite{shekhar2017foil,sarto2025evaluation}).
+    \item \textbf{Độ đo chất lượng câu chú thích:} (i) Nhóm truyền thống dựa trên câu tham chiếu gồm \textbf{BLEU-4}~\cite{papineni2002bleu}, \textbf{METEOR}~\cite{banerjee2005meteor}, \textbf{CIDEr}~\cite{vedantam2015cider} (đo độ tương đồng cosine TF-IDF của các $n$-gram nhằm đề cao từ ngữ đồng thuận giữa 5 câu người viết) và \textbf{SPICE}~\cite{anderson2016spice} (khớp đồ thị mệnh đề đối tượng--thuộc tính--quan hệ); (ii) Nhóm học biểu diễn đa phương thức hiện đại đo trực tiếp độ khớp ngữ nghĩa ảnh--văn bản gồm \textbf{CLIP-S}~\cite{hessel2021clipscore}, \textbf{PAC-S++}~\cite{sarto2024pacspp} và \textbf{BRIDGE}~\cite{sarto2024bridge}; (iii) Nhóm đánh giá ảo giác và suy luận gồm \textbf{CHAIR}~\cite{rohrbach2018chair}, \textbf{ALOHa}~\cite{petryk2024aloha} và điểm chấm tương đối bằng GPT-4 trên LLaVA-Bench (cùng các kiểm định độ nhạy ảo giác của độ đo trong~\cite{sarto2025evaluation}).
     \item \textbf{Độ đo độ phức tạp tính toán:} Gồm tổng số tham số, số tham số huấn luyện (\emph{\#Trainable}), số token thị giác $M$ nạp vào LLM (quyết định độ phức tạp tự chú ý bậc hai $\mathcal{O}((M+L)^2)$ và bộ nhớ KV-cache), dung lượng VRAM suy luận và chi phí ngày--GPU huấn luyện.
 \end{itemize}
 
@@ -769,9 +764,9 @@ BLIP~\cite{li2022blip} & 446M & 577 & 114,9 & 112,1 & 115,3 & 113,2 (14,8) & LLa
 SimVLM~\cite{wang2022simvlm} & $\sim$1,4B & 256 & 113,7 & 110,9 & 115,2 & 112,2 (--) & LLaVA (không Stage 2) & 45,5 & 56,5 & 44,5 \\
 \cmidrule(lr){8-11}
 \textbf{BLIP-2} OPT-2.7B & 1,1B / 3,8B & \textbf{32} & 123,0 & 117,8 & 123,4 & 119,7 (15,4) & \multicolumn{4}{l}{\textit{LLaVA-Bench (In-the-Wild, 24 ảnh -- 60 mẫu):}} \\
-\textbf{BLIP-2} OPT-6.7B & 1,1B / 7,8B & \textbf{32} & \textbf{123,7} & 119,2 & 124,4 & 121,0 (15,3) & OpenFlamingo~\cite{alayrac2022flamingo} & -- & -- & 21,5 \\
-\textbf{BLIP-2} FlanT5-XL & 1,1B / 4,1B & \textbf{32} & \textbf{123,7} & \textbf{120,2} & \textbf{124,8} & \textbf{121,6 (15,8)} & \textbf{BLIP-2} (FlanT5-XXL) & -- & -- & 38,1 \\
-\textbf{LLaVA-1.5} (7B) & 7B (S2) & 576 & -- & -- & -- & -- & \textbf{LLaVA} (Vicuna-13B) & -- & -- & \textbf{67,3} \\
+\textbf{BLIP-2} OPT-6.7B & 1,1B / 7,8B & \textbf{32} & \textbf{123,7} & 119,2 & 124,4 & 121,0 (15,3) & \textbf{BLIP-2} (FlanT5-XXL) & -- & -- & 38,1 \\
+\textbf{BLIP-2} FlanT5-XL & 1,1B / 4,1B & \textbf{32} & \textbf{123,7} & \textbf{120,2} & \textbf{124,8} & \textbf{121,6 (15,8)} & \textbf{LLaVA} (Vicuna-13B) & -- & -- & \textbf{67,3} \\
+\textbf{LLaVA-1.5} (7B) & 7B (S2) & 576 & -- & -- & -- & -- & & & & \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -811,7 +806,7 @@ Những kết luận cốt lõi và khuyến nghị lựa chọn kiến trúc g�
 \subsection{Hướng phát triển tiếp theo}
 Tiếp nối kết quả khảo sát hiện tại, đồ án xác định ba hướng mở rộng cụ thể cho giai đoạn tiếp theo:
 \begin{enumerate}
-    \item \textbf{Khảo sát sâu và thực nghiệm nhánh Mô hình Khuếch tán (Diffusion Captioning):} Triển khai phân tích chi tiết cơ chế khử nhiễu song song phi tự hồi quy (Bit Diffusion, SCD-Net, LaDiC và LLaDA-V) và đối chiếu trực tiếp tốc độ suy luận, độ đa dạng từ vựng với BLIP-2 và LLaVA nhằm hoàn thiện trọn vẹn cả ba trụ cột trong tên Đề tài 2.4.
+    \item \textbf{Khảo sát sâu và thực nghiệm nhánh Mô hình Khuếch tán (Diffusion Captioning):} Triển khai phân tích chi tiết cơ chế khử nhiễu song song phi tự hồi quy (như LaDiC và LLaDA-V) và đối chiếu trực tiếp tốc độ suy luận, độ đa dạng từ vựng với BLIP-2 và LLaVA nhằm hoàn thiện trọn vẹn cả ba trụ cột trong tên Đề tài 2.4.
     \item \textbf{Giảm ảo giác đối tượng và nén token thị giác cho MLLM:} Nghiên cứu các cơ chế nén token giữ chi tiết cục bộ (giảm từ 576 token xuống mức gọn nhẹ) kết hợp giải mã tương phản (\emph{contrastive decoding}) nhằm hạn chế ảo giác tổ hợp khi mô tả ảnh phức tạp.
     \item \textbf{Thử nghiệm thích nghi miền thực tế cho Tiếng Việt:} Áp dụng quy trình Domain Adaptation 3 bước đã đề xuất ở Mục~\ref{sec:method-domain} để tinh chỉnh LoRA sinh câu chú thích ảnh Tiếng Việt trên miền dữ liệu giao thông hoặc thương mại điện tử, và đánh giá song song bằng các độ đo đa phương thức hiện đại.
 \end{enumerate}
