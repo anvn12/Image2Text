@@ -33,4 +33,15 @@ Nạp cả ba model cần khoảng 25 GB VRAM. GPU nhỏ hơn thì chạy từng
 
 Máy không có GPU vẫn chạy được riêng LaDiC: thêm `--models ladic` vào một trong hai lệnh trên.
 
+## Đánh giá
+
+Chấm BLEU-4, METEOR, CIDEr, CLIP-S, RefCLIP-S và PAC-S++ trên 20 ảnh COCO Karpathy test:
+
+```bash
+pip install -e ".[eval]"     # cần thêm Java
+python experiments/evaluate.py --output experiments/results/eval_smoke.json
+```
+
+Trên Colab thì dùng `notebooks/evaluate.ipynb`. Không có BRIDGE vì tác giả chưa công bố code và trọng số.
+
 `notebooks/smoke_test.ipynb` là bản chạy thử ban đầu, dùng code gốc của LaDiC. Kết quả của nó là `experiments/results/smoke_test.json`.

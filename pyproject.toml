@@ -19,5 +19,9 @@ dependencies = [
     "transformers==5.27.1",
 ]
 
+[project.optional-dependencies]
+# Cần thêm Java để chạy PTB tokenizer và METEOR.
+eval = ["pycocoevalcap==1.2"]
+
 [tool.setuptools.packages.find]
 where = ["src"]
