@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex main"] 1798106807.40611 "main.aux" "main.bbl" "main" 1798106810.99294 0
+["bibtex main"] 1798107760.93135 "main.aux" "main.bbl" "main" 1798107764.73828 0
   "./ACM-Reference-Format.bst" 1797755624 90332 18dc4e5c9b5c2ddd337e9f97727d04f1 ""
   "./references.bib" 1798106566 17756 23bae213bc234cb1604e079ef0c43a3f ""
-  "main.aux" 1798106809 28056 48414ce2848e7ef1aa962e6211643d54 "pdflatex"
+  "main.aux" 1798107763 28415 5997e2b9e87d8469b3d0a60781ed5ded "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1798106807.84467 "d:/uni-2026/Image2Text/report/main.tex" "main.pdf" "main" 1798106810.99355 0
+["pdflatex"] 1798107761.24578 "d:/uni-2026/Image2Text/report/main.tex" "main.pdf" "main" 1798107764.73907 0
   "C:/Users/An/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1797759043 234040 e3a9927eaad93362e134e83f750ec784 ""
   "C:/Users/An/AppData/Local/MiKTeX/miktex/data/le/pdftex/pdflatex.fmt" 1782287869 13348820 b2772296007bfe0ee471b9e2c662a198 ""
   "C:/Users/An/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/libertine/lbtn_oexx6f.enc" 1497089888 2807 3bc923a7d38598e901b235df221224cb ""
@@ -298,13 +298,13 @@
   "C:/Users/An/AppData/Local/Programs/MiKTeX/tex/latex/xkeyval/xkeyval.sty" 1656236919 4937 4ce600ce9bd4ec84d0250eb6892fcf4f ""
   "C:/Users/An/AppData/Local/Programs/MiKTeX/tex/latex/xstring/xstring.sty" 1693735632 123 a302f2c651a95033260db60e51527ae8 ""
   "acmart.cls" 1797755624 119402 7d3e43c6942ada4777b1e2cee00dd44b ""
-  "d:/uni-2026/Image2Text/report/main.tex" 1798106802 112512 126da7eb9204dd50598764eb4fd60ff2 ""
+  "d:/uni-2026/Image2Text/report/main.tex" 1798107755 112404 05f739faadc7c03abcfb5d3469db1630 ""
   "images/sample_capfilt_blip.jpg" 1797760856 20113 23b28606455f1bb83f5908fab6b38cd6 ""
   "images/sample_coco_llava.jpg" 1797760856 190264 78bc2ae1921f973ca2f98ab1a157224d ""
-  "main.aux" 1798106809 28056 48414ce2848e7ef1aa962e6211643d54 "pdflatex"
-  "main.bbl" 1798106807 29520 606991a12b3c792653d9296cef545a5f "bibtex main"
-  "main.out" 1798106810 7207 1d7895509e67fbeb33d6197b174d77d4 "pdflatex"
-  "main.tex" 1798106802 112512 126da7eb9204dd50598764eb4fd60ff2 ""
+  "main.aux" 1798107763 28415 5997e2b9e87d8469b3d0a60781ed5ded "pdflatex"
+  "main.bbl" 1798107761 29520 606991a12b3c792653d9296cef545a5f "bibtex main"
+  "main.out" 1798107763 7205 45f03c30c6e87cf2e10960458890ca05 "pdflatex"
+  "main.tex" 1798107755 112404 05f739faadc7c03abcfb5d3469db1630 ""
   (generated)
   "main.aux"
   "main.log"
