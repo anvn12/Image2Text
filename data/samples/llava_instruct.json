@@ -1,0 +1,18 @@
+[
+  {
+    "sample_id": "000000442786",
+    "source_dataset": "LLaVA-Instruct-158K (detail_23k.json — GPT-4 Detailed Description)",
+    "image_file": "llava_instruct.jpg",
+    "coco_image_url": "http://images.cocodataset.org/train2014/COCO_train2014_000000442786.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "What do you see happening in this image?\n<image>"
+      },
+      {
+        "from": "gpt",
+        "value": "The scene depicts a lively plaza area with several people walking and enjoying their time. A man is standing in the plaza with his legs crossed, holding a kite in his hand. The kite has multiple sections attached to it, spread out in various directions as if ready for flight.\n\nNumerous people are scattered throughout the plaza, walking and interacting with others. Some of these individuals are carrying handbags, and others have backpacks. The image captures the casual, social atmosphere of a bustling plaza on a nice day."
+      }
+    ]
+  }
+]

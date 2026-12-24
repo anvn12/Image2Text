@@ -1,0 +1,11 @@
+[
+  {
+    "sample_id": "cc3m_val_01",
+    "source_dataset": "Conceptual Captions 3M (CC3M) — via pixparse/cc3m-wds (validation)",
+    "image_file": "conceptual_captions.jpg",
+    "original_key": "00000005",
+    "width": 512,
+    "height": 512,
+    "caption": "the - bedroom stone cottage can sleep people"
+  }
+]

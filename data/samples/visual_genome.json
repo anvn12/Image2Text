@@ -1,0 +1,125 @@
+[
+  {
+    "image_id": 1,
+    "source_dataset": "Visual Genome (via ljnlonoljpiljm/visual_genome)",
+    "image_file": "visual_genome.jpg",
+    "url": "https://cs.stanford.edu/people/rak248/VG_100K_2/1.jpg",
+    "width": 800,
+    "height": 600,
+    "region_phrases": [
+      {
+        "bbox": [
+          0.53,
+          0.1,
+          0.63,
+          0.33
+        ],
+        "object_id": 1382,
+        "phrase": "the clock is green in colour",
+        "type": 1
+      },
+      {
+        "bbox": [
+          0.24,
+          0.62,
+          0.47,
+          0.8
+        ],
+        "object_id": 1383,
+        "phrase": "shade is along the street ",
+        "type": 1
+      },
+      {
+        "bbox": [
+          0.3,
+          0.82,
+          0.38,
+          0.87
+        ],
+        "object_id": 1384,
+        "phrase": "man is wearing sneakers",
+        "type": 1
+      },
+      {
+        "bbox": [
+          0.77,
+          0.63,
+          0.82,
+          0.69
+        ],
+        "object_id": 1385,
+        "phrase": "cars headlights are off",
+        "type": 1
+      },
+      {
+        "bbox": [
+          0.4,
+          0.5,
+          0.45,
+          0.58
+        ],
+        "object_id": 1386,
+        "phrase": "bikes are parked at the far edge",
+        "type": 1
+      }
+    ],
+    "objects": [
+      {
+        "attributes": [
+          "green",
+          "tall"
+        ],
+        "bbox": [
+          0.53,
+          0.15,
+          0.62,
+          0.72
+        ],
+        "labels": [
+          "clock"
+        ],
+        "object_id": 1058498,
+        "synsets": [
+          "clock.n.01"
+        ],
+        "type": 0
+      },
+      {
+        "attributes": [
+          "sidewalk"
+        ],
+        "bbox": [
+          0.1,
+          0.55,
+          0.99,
+          0.98
+        ],
+        "labels": [
+          "street"
+        ],
+        "object_id": 5046,
+        "synsets": [
+          "street.n.01"
+        ],
+        "type": 0
+      },
+      {
+        "attributes": null,
+        "bbox": [
+          0.15,
+          0.56,
+          0.49,
+          0.88
+        ],
+        "labels": [
+          "shade"
+        ],
+        "object_id": 5045,
+        "synsets": [
+          "shade.n.01"
+        ],
+        "type": 0
+      }
+    ]
+  }
+]

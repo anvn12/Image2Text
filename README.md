@@ -13,6 +13,7 @@ XLAV project: khảo sát sinh câu chú thích từ ảnh (Đồ án 2.4) với
 | `src/captioning/` | Package dùng chung: nạp và chạy LaDiC, BLIP-2, LLaVA-1.5 |
 | `app/` | App Gradio so sánh ba model |
 | `experiments/` | Script thực nghiệm được báo cáo trích dẫn, kết quả ở `results/` |
+| `data/` | Mục 1.5 Data: tập dữ liệu mẫu (ảnh + nhãn gốc), đường link dữ liệu và ảnh kết quả |
 | `notebooks/` | Notebook chạy trên Colab hoặc Kaggle |
 | `papers/` | Các paper tham khảo |
 | `docs/` | Hướng dẫn, tiêu chí của giảng viên và kế hoạch viết báo cáo |
