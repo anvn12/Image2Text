@@ -35,13 +35,14 @@ Máy không có GPU vẫn chạy được riêng LaDiC: thêm `--models ladic` v
 
 ## Đánh giá
 
-Chấm LaDiC (5 và 30 bước) và câu của người bằng BLEU-4, METEOR, CIDEr, CLIP-S, RefCLIP-S và PAC-S++ trên 5.000 ảnh COCO Karpathy test:
+Script mẫu tính độ dài, BLEU-4, METEOR, CIDEr, CLIP-S, RefCLIP-S và PAC-S++ cho LaDiC, BLIP-2, LLaVA-1.5 và câu của người, trên 20 ảnh COCO Karpathy test:
 
 ```bash
 pip install -e ".[eval]"     # cần thêm Java
-python experiments/evaluate.py --output experiments/results/eval_ladic.json
+python experiments/evaluate.py
+python experiments/evaluate.py --configs human ladic-5 ladic-30     # không cần GPU
 ```
 
-Trên Colab thì dùng `notebooks/evaluate.ipynb`. Không có BRIDGE vì tác giả chưa công bố code và trọng số.
+Trên Colab thì dùng `notebooks/evaluate.ipynb`. Không có BRIDGE vì tác giả chưa công bố code và trọng số. Số trong báo cáo trích từ paper, không lấy từ script này.
 
 `notebooks/smoke_test.ipynb` là bản chạy thử ban đầu, dùng code gốc của LaDiC. Kết quả của nó là `experiments/results/smoke_test.json`.

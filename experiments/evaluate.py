@@ -1,11 +1,12 @@
 """
-Chấm caption trên COCO Karpathy test (5.000 ảnh) bằng các độ đo của bảng kết quả COCO trong
-Chương 4 (trừ BRIDGE, xem captioning/metrics.py). Mặc định chấm câu của người và LaDiC 5, 30 bước.
+Minh họa cách tính các độ đo của bảng kết quả COCO trong Chương 4 (trừ BRIDGE, xem
+captioning/metrics.py) cho LaDiC, BLIP-2, LLaVA-1.5 và câu của người, trên 20 ảnh COCO Karpathy test.
 
-    python experiments/evaluate.py --output experiments/results/eval_ladic.json
-    python experiments/evaluate.py --num-images 20     # chạy thử
+    python experiments/evaluate.py
+    python experiments/evaluate.py --configs human ladic-5 ladic-30     # không cần GPU
 
-CIDEr tính IDF trên chính tập ảnh được chấm, nên chỉ so với số trong paper khi chạy đủ 5.000 ảnh.
+Số trong báo cáo trích từ paper. Điểm trên mẫu nhỏ không so được với số đó: paper chấm 5.000 ảnh,
+và CIDEr tính IDF trên chính tập ảnh được chấm.
 """
 
 import argparse
@@ -33,8 +34,6 @@ LLAVA_DEFAULT_PROMPT = "What is the content of the image?"
 LLAVA_MAX_TOKENS = 180
 
 HUMAN = "human"
-DEFAULT_CONFIGS = [HUMAN, "ladic-5", "ladic-30"]
-TEST_SIZE = 5000
 DOWNLOAD_THREADS = 16
 MODEL_CONFIGS: dict[str, Callable[[ModelPool, Image.Image], CaptionResult]] = {
     "ladic-5": lambda pool, image: pool.ladic.caption(image, steps=5),
@@ -47,6 +46,9 @@ MODEL_CONFIGS: dict[str, Callable[[ModelPool, Image.Image], CaptionResult]] = {
         image, prompt=LLAVA_DEFAULT_PROMPT, max_new_tokens=LLAVA_MAX_TOKENS
     ),
 }
+
+
+CONFIG_NAMES = [HUMAN, *MODEL_CONFIGS]
 
 
 def load_samples(count: int, seed: int) -> list[dict]:
@@ -73,8 +75,8 @@ def print_table(metrics: dict[str, dict[str, float]]) -> None:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--configs", nargs="+", choices=[HUMAN, *MODEL_CONFIGS], default=DEFAULT_CONFIGS)
-    parser.add_argument("--num-images", type=int, default=TEST_SIZE)
+    parser.add_argument("--configs", nargs="+", choices=CONFIG_NAMES, default=CONFIG_NAMES)
+    parser.add_argument("--num-images", type=int, default=20)
     parser.add_argument("--seed", type=int, default=0, help="Seed chọn ảnh.")
     parser.add_argument("--load-4bit", action="store_true", default=None, help="Ép LLaVA chạy 4-bit.")
     parser.add_argument("--output", type=Path, help="File JSON lưu điểm và mọi caption.")
