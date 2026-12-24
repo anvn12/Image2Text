@@ -342,10 +342,11 @@ Bám sát khung bài toán 3 công đoạn ở Mục~\ref{sec:intro-problem}, ch
 \subsection{Sơ đồ tổng quát ánh xạ vào Framework 3 công đoạn}
 \label{sec:method-overview}
 
-Hình~\ref{fig:blip2-vs-llava} đặt song song dòng chảy tensor và trạng thái tham số (\emph{đóng băng} so với \emph{huấn luyện}) của BLIP-2 và LLaVA-1.5 trên cùng hệ trục 3 công đoạn. LaDiC không dùng LLM tự hồi quy nên được trình bày riêng ở Mục~\ref{sec:method-diffusion}. Điểm khác biệt bản chất nằm ở Công đoạn 2 và Công đoạn 3:
+Hình~\ref{fig:blip2-vs-llava} đặt song song dòng chảy tensor và trạng thái tham số (\emph{đóng băng} so với \emph{huấn luyện}) của BLIP-2, LLaVA-1.5 và LaDiC trên cùng hệ trục 3 công đoạn. Điểm khác biệt bản chất nằm ở Công đoạn 2 và Công đoạn 3:
 \begin{itemize}
     \item \textbf{BLIP-2} đóng băng cả bộ mã hóa ảnh lẫn LLM, sử dụng \textbf{Q-Former} như một nút cổ chai thông tin nén $N_v$ mảnh ảnh xuống cố định $M = 32$ vector truy vấn ngữ nghĩa trước khi ghép vào LLM.
     \item \textbf{LLaVA-1.5} đóng băng bộ mã hóa ảnh nhưng giữ nguyên toàn bộ lưới đặc trưng độ phân giải $336^2$ ($M = N_v = 576$ token) qua bộ chiếu MLP 2 tầng, đồng thời mở khóa tinh chỉnh LLM theo chỉ dẫn hội thoại để điều khiển câu chú thích bằng câu lệnh \emph{prompt} $X_q$ (trong bài toán Image Captioning, $X_q$ được cố định theo định dạng mong muốn để tách bạch với tác vụ hỏi đáp VQA).
+    \item \textbf{LaDiC} đóng băng bộ mã hóa ảnh và không dùng LLM. Đặc trưng ảnh $V$ được đưa vào \textbf{Diffuser} qua chú ý chéo để khử nhiễu biểu diễn của cả câu trong $K$ bước, sau đó 6 tầng trên của BERT và \texttt{LM-head} giải mã mọi vị trí cùng lúc. Diffuser vừa căn chỉnh ảnh với câu vừa sinh câu, nên nối liền Công đoạn 2 và Công đoạn 3 (chi tiết ở Mục~\ref{sec:method-diffusion}).
 \end{itemize}
 
 \begin{figure*}[t]
@@ -367,7 +368,7 @@ Hình~\ref{fig:blip2-vs-llava} đặt song song dòng chảy tensor và trạng 
 %% Nhánh BLIP-2 (hàng trên)
 \node[io] (b_in) at (0, 1.35) {\textbf{BLIP-2}\\Ảnh $I$\\($224^2$ / $364^2$)};
 \node[frozen] (b_vit) at (2.8, 1.35) {\textbf{Frozen ViT-g/14}\\(EVA-CLIP)\\$V \in \mathbb{R}^{N_v \times 1408}$};
-\node[train] (b_qf) at (6.5, 1.35) {\textbf{Q-Former + FC ($W_{\text{FC}}$)}\\$K=32$ truy vấn học được\\$H_v \in \mathbb{R}^{32 \times d_{\text{LLM}}}$};
+\node[train] (b_qf) at (6.5, 1.35) {\textbf{Q-Former + FC ($W_{\text{FC}}$)}\\$M=32$ truy vấn học được\\$H_v \in \mathbb{R}^{32 \times d_{\text{LLM}}}$};
 \node[frozen] (b_llm) at (10.7, 1.35) {\textbf{Frozen LLM}\\(OPT / FlanT5)\\Giải mã Beam Search};
 \node[io] (b_out) at (13.85, 1.35) {Chú thích ngắn\\chuẩn COCO\\($\sim$10 từ)};
 \node[prompt] (b_pr) at (10.7, 0.25) {Tiền tố mồi: \emph{``a photo of''} (tùy chọn)};
@@ -395,12 +396,32 @@ Hình~\ref{fig:blip2-vs-llava} đặt song song dòng chảy tensor và trạng 
 \draw[arr] (l_pr) -- (l_llm);
 \draw[arr] (l_llm) -- (l_out);
 
+%% Đường phân cách
+\draw[dotted, gray] (-1.0, -3.0) -- (14.9, -3.0);
+
+%% Nhánh LaDiC (hàng cuối)
+\node[io] (d_in) at (0, -4.35) {\textbf{LaDiC}\\Ảnh $I$\\($224 \times 224$)};
+\node[frozen] (d_vit) at (2.8, -4.35) {\textbf{Frozen ViT-B/16}\\(BLIP-base)\\$V \in \mathbb{R}^{197 \times 768}$};
+\node[train] (d_dif) at (6.5, -4.35) {\textbf{Diffuser} (12 tầng)\\Chú ý chéo với $V$\\$\hat{x}_0 \in \mathbb{R}^{24 \times 768}$};
+\node[frozen, text width=1.35cm] (d_bert) at (9.8, -4.35) {\textbf{Frozen BERT}\\6 tầng trên};
+\node[train, text width=1.35cm] (d_lm) at (11.7, -4.35) {\textbf{LM-head}\\Giải mã song song};
+\node[io] (d_out) at (13.85, -4.35) {Chú thích ngắn\\kiểu COCO\\(tối đa 24 vị trí)};
+\node[prompt] (d_noise) at (6.5, -5.5) {Nhiễu Gauss $x_{t_1} \in \mathbb{R}^{24 \times 768}$};
+
+\draw[arr] (d_in) -- (d_vit);
+\draw[arr] (d_vit) -- node[above, font=\tiny]{$V$} (d_dif);
+\draw[arr] (d_noise) -- (d_dif);
+\draw[arr] ([xshift=0.75cm]d_dif.north) -- ++(0, 0.3) -| node[pos=0.25, above, font=\tiny]{lặp $K$ bước khử nhiễu} ([xshift=-0.75cm]d_dif.north);
+\draw[arr] (d_dif) -- node[above, font=\tiny]{$\hat{x}_0$} (d_bert);
+\draw[arr] (d_bert) -- (d_lm);
+\draw[arr] (d_lm) -- (d_out);
+
 %% Chú giải màu sắc
-\node[frozen, minimum height=0.45cm, text width=2.2cm] (leg1) at (3.6, -2.45) {Đóng băng (Frozen)};
-\node[train, minimum height=0.45cm, text width=2.6cm] (leg2) at (6.6, -2.45) {Huấn luyện (Trainable)};
+\node[frozen, minimum height=0.45cm, text width=2.2cm] (leg1) at (0.4, -5.5) {Đóng băng (Frozen)};
+\node[train, minimum height=0.45cm, text width=2.6cm] (leg2) at (3.2, -5.5) {Huấn luyện (Trainable)};
 \end{tikzpicture}
-\caption{Đối chiếu kiến trúc và dòng chảy tensor của BLIP-2 và LLaVA-1.5 cho bài toán Image Captioning trên cùng Framework 3 công đoạn (Mục~\ref{sec:intro-problem}). Ở bước tinh chỉnh COCO của BLIP-2, ViT được mở khóa cùng Q-Former trong khi LLM vẫn giữ đóng băng.}
-\Description{Sơ đồ khối hai hàng so sánh kiến trúc BLIP-2 và LLaVA-1.5 qua 3 công đoạn, phân biệt bằng màu sắc giữa khối đóng băng và khối huấn luyện, kèm kích thước tensor và vị trí đầu vào tiền tố hoặc prompt.}
+\caption{Đối chiếu kiến trúc và dòng chảy tensor của BLIP-2, LLaVA-1.5 và LaDiC cho bài toán Image Captioning trên cùng Framework 3 công đoạn (Mục~\ref{sec:intro-problem}). Ở bước tinh chỉnh COCO của BLIP-2, ViT được mở khóa cùng Q-Former trong khi LLM vẫn giữ đóng băng. Với LaDiC, hình vẽ quá trình suy luận; bộ mã hóa văn bản (6 tầng dưới của BERT) chỉ dùng khi huấn luyện nên không vẽ.}
+\Description{Sơ đồ khối ba hàng so sánh kiến trúc BLIP-2, LLaVA-1.5 và LaDiC qua 3 công đoạn, phân biệt bằng màu sắc giữa khối đóng băng và khối huấn luyện, kèm kích thước tensor và vị trí đầu vào tiền tố hoặc prompt.}
 \label{fig:blip2-vs-llava}
 \end{figure*}
 
@@ -884,7 +905,7 @@ Môi trường chạy gồm một GPU NVIDIA A100 40GB trên Google Colab, PyTor
 \begin{itemize}
     \item \textbf{BLIP-2}: checkpoint \texttt{\small Salesforce/blip2-\allowbreak flan-t5-xl-\allowbreak coco}, tiền tố \emph{``a photo of''}, giải mã Beam Search $B=5$.
     \item \textbf{LLaVA-1.5}: checkpoint \texttt{\small llava-hf/llava-1.5-\allowbreak 7b-hf}, giải mã tham lam. Prompt ngắn là \emph{``Provide a one-sentence caption for the provided image.''}, prompt chi tiết là \emph{``Describe this image in detail, including main objects, their attributes, spatial relationships, and background context.''}
-    \item \textbf{LaDiC}: trọng số do tác giả công bố, phần suy luận do nhóm viết lại theo mã nguồn của tác giả. Mã nguồn này có vài điểm khác bài báo, chẳng hạn lịch nhiễu tuyến tính thay vì cosine và không bật Back\&Refine.
+    \item \textbf{LaDiC}: trọng số do tác giả công bố, phần suy luận do nhóm viết lại theo mã nguồn của tác giả. Mã nguồn này có vài điểm khác bài báo, chẳng hạn lịch nhiễu tuyến tính thay vì cosine, không bật Back\&Refine, và bước giải mã chỉ dùng \texttt{LM-head}, bỏ qua 6 tầng trên của BERT ở Hình~\ref{fig:blip2-vs-llava}.
 \end{itemize}
 
 \subsection{Kết quả chạy}
