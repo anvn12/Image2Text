@@ -13,6 +13,8 @@
 - App, script và notebook đều gọi model qua `captioning.ModelPool`. Không viết lại phần nạp model ở nơi khác.
 - `src/captioning/ladic.py` viết lại phần suy luận của LaDiC và đã được đối chiếu khớp với code gốc. Text decoder chỉ gồm `lm_head`, khác paper, là cố ý.
 - Khi so độ trễ, chạy từng model một và gọi `warm_up` trước. Không trộn độ trễ LaDiC trong `smoke_test.json` (code gốc) với số của bản viết lại.
+- `src/captioning/metrics.py` đã được đối chiếu với code gốc của CLIP-S và PAC-S++. PAC-S++ dùng `w=2.5` theo paper, không phải `2.0` trong code của tác giả.
+- CIDEr trên mẫu nhỏ chỉ dùng để so các cấu hình trong cùng một lần chạy.
 
 ## Tiêu chí chấm
 
