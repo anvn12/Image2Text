@@ -791,7 +791,7 @@ Bảng~\ref{tab:exp-coco} so sánh ba phương pháp trọng tâm với các mô
 
 \begin{table*}[t]
 \centering
-\caption{Kết quả trên tập kiểm thử COCO Karpathy. \emph{Độ dài} là số từ trung bình mỗi câu; ``--'' là chưa có số liệu công bố; in đậm là cao nhất mỗi cột.}
+\caption{Kết quả trên tập kiểm thử COCO Karpathy. \emph{Độ dài} là số từ trung bình mỗi câu; ``--'' là chưa có số liệu; in đậm là cao nhất mỗi cột.}
 \label{tab:exp-coco}
 \footnotesize
 \begin{tabular}{@{}lrrrrrrrr@{}}
@@ -844,11 +844,30 @@ Từ hai bảng trên, ta rút ra năm nhận xét:
 \end{enumerate}
 
 \subsubsection{Phân tích định tính và các ca thất bại điển hình}
-Đối chiếu định tính giữa BLIP-2 và LLaVA-1.5 trên các tình huống tiêu biểu, trong đó hai ví dụ cuối lấy từ~\cite{liu2023llava,liu2024llava15}:
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\columnwidth]{sample_extreme_ironing.jpg}\\[4pt]
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{5.6cm}@{}}
+\toprule
+Mô hình & Câu sinh ra \\
+\midrule
+\textbf{BLIP-2}~\cite{liu2023llava} & \emph{a man is sitting on the back of a yellow cab} \\
+\textbf{LLaVA-1.5}~\cite{liu2024llava15} & \emph{A man is ironing clothes in the back of a car.} \\
+\textbf{LaDiC}, 5 bước & \emph{a man on a taxi a taxi on a taxi.} \\
+\textbf{LaDiC}, 30 bước & \emph{a man sitting on a pole on top of a car.} \\
+\bottomrule
+\end{tabular}
+\caption{Ảnh \emph{Extreme Ironing} (nguồn: Bảng 3 của bài báo LLaVA~\cite{liu2023llava}) và câu sinh ra của ba phương pháp. BLIP-2 và LLaVA-1.5 được hỏi ảnh có gì bất thường, câu trả lời trích từ bài báo. LaDiC không nhận câu hỏi, kết quả do nhóm chạy (seed 0).}
+\label{fig:ironing}
+\end{figure}
+
+Đối chiếu định tính giữa ba phương pháp trên các tình huống tiêu biểu. Ví dụ thứ hai và thứ ba lấy từ~\cite{liu2023llava,liu2024llava15}, ví dụ cuối do nhóm chạy:
 \begin{itemize}
     \item \textbf{Ảnh đời sống nhiều vật thể:} BLIP-2 tạo ra một câu gọn ghẽ, đúng trọng tâm vật thể chính (phù hợp gán thẻ tìm kiếm/SEO), trong khi LLaVA-1.5 có thể xuất câu ngắn tương đương khi được yêu cầu hoặc mở rộng thành đoạn văn mô tả chi tiết màu sắc, vị trí trái--phải và bối cảnh nền.
-    \item \textbf{Ảnh bất thường đòi hỏi suy luận (\emph{Extreme Ironing}):} Ảnh chụp một người đàn ông ủi quần áo phía sau một chiếc taxi vàng trên phố. Khi được hỏi điều gì bất thường, BLIP-2 chỉ trả lời \emph{``a man is sitting on the back of a yellow cab''}~\cite{liu2023llava}, bỏ sót hành động ủi đồ. LLaVA-1.5 thể hiện rõ khả năng điều khiển theo định dạng: khi được yêu cầu trả lời bằng một câu, mô hình xuất \emph{``A man is ironing clothes in the back of a car.''}; khi được yêu cầu giải thích chi tiết hơn, mô hình nêu thêm chiếc bàn gấp, xe taxi, đường phố và lý do cảnh này bất thường~\cite{liu2024llava15}.
+    \item \textbf{Ảnh bất thường đòi hỏi suy luận (\emph{Extreme Ironing}, Hình~\ref{fig:ironing}):} Ảnh chụp một người đàn ông ủi quần áo phía sau một chiếc taxi vàng trên phố. Khi được hỏi điều gì bất thường, BLIP-2 chỉ trả lời \emph{``a man is sitting on the back of a yellow cab''}~\cite{liu2023llava}, bỏ sót hành động ủi đồ. LLaVA-1.5 thể hiện rõ khả năng điều khiển theo định dạng: khi được yêu cầu trả lời bằng một câu, mô hình xuất \emph{``A man is ironing clothes in the back of a car.''}; khi được yêu cầu giải thích chi tiết hơn, mô hình nêu thêm chiếc bàn gấp, xe taxi, đường phố và lý do cảnh này bất thường~\cite{liu2024llava15}.
     \item \textbf{Hiện tượng ảo giác chi tiết và tổ hợp (\emph{Hallucination}):} Nhờ tăng độ phân giải lên $336^2$ và bổ sung dữ liệu định dạng, LLaVA-1.5 cải thiện khả năng kiểm chứng câu hỏi đánh lừa so với LLaVA-1.0~\cite{liu2024llava15}. Tuy vậy, MLLM vẫn có xu hướng suy diễn theo xác suất ngôn ngữ quen thuộc. Ví dụ, với ảnh tủ lạnh có sữa chua và dâu tây để riêng, LLaVA-1.0 trả lời ``có'' khi được hỏi trong tủ có sữa chua vị dâu hay không (lỗi \emph{bag of patches})~\cite{liu2023llava}.
+    \item \textbf{LaDiC lặp từ và bỏ sót hành động khi gặp cảnh lạ:} Nhóm chạy LaDiC trên đúng ảnh ủi đồ ở Hình~\ref{fig:ironing}, với 5 và 30 bước, mỗi mức 5 seed. Cả 10 câu đều không nhắc tới việc ủi đồ, một số câu còn thấy nhầm xe đạp. Ở 5 bước, câu có thể lặp từ (\emph{``a man on a taxi a taxi on a taxi''}); tăng lên 30 bước, câu thường trôi chảy hơn nhưng nội dung vẫn sai. Lỗi nhẹ hơn cũng xuất hiện với ảnh đời thường: ở ảnh hai con mèo (Mục~\ref{sec:exp-demo}), LaDiC chỉ nhắc một chiếc điều khiển trong khi ảnh có hai. Trong đánh giá của người dùng, LaDiC cũng kém BLIP về độ trôi chảy (4,5 so với 4,9 trên thang 5)~\cite{wang2024ladic}.
 \end{itemize}
 
 

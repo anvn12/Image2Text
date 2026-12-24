@@ -1,0 +1,165 @@
+{
+  "image": "extreme_ironing.jpg",
+  "image_source": "LLaVA (NeurIPS 2023), Table 3",
+  "environment": {
+    "gpu": null,
+    "vram_gb": null,
+    "dtype": "torch.float32",
+    "llava_4bit": false,
+    "python": "3.14.11",
+    "torch": "2.16.0+cpu",
+    "transformers": "5.27.1"
+  },
+  "results": [
+    {
+      "model": "LaDiC",
+      "settings": {
+        "steps": 5,
+        "seed": 0
+      },
+      "caption": "a man on a taxi a taxi on a taxi.",
+      "word_count": 10,
+      "latency_sec": 0.805
+    },
+    {
+      "model": "LaDiC",
+      "settings": {
+        "steps": 5,
+        "seed": 1
+      },
+      "caption": "a man sitting on a mobile on a taxi cab.",
+      "word_count": 10,
+      "latency_sec": 0.812
+    },
+    {
+      "model": "LaDiC",
+      "settings": {
+        "steps": 5,
+        "seed": 2
+      },
+      "caption": "a man on a tramped a taxi on a taxi.",
+      "word_count": 10,
+      "latency_sec": 0.826
+    },
+    {
+      "model": "LaDiC",
+      "settings": {
+        "steps": 5,
+        "seed": 3
+      },
+      "caption": "a man riding a bicycle with a taxi on a street.",
+      "word_count": 11,
+      "latency_sec": 0.902
+    },
+    {
+      "model": "LaDiC",
+      "settings": {
+        "steps": 5,
+        "seed": 4
+      },
+      "caption": "a man on a bicycle with a taxi on taxi.",
+      "word_count": 10,
+      "latency_sec": 0.827
+    },
+    {
+      "model": "LaDiC",
+      "settings": {
+        "steps": 10,
+        "seed": 0
+      },
+      "caption": "a man on a trolleyer on a van on a street.",
+      "word_count": 11,
+      "latency_sec": 1.533
+    },
+    {
+      "model": "LaDiC",
+      "settings": {
+        "steps": 10,
+        "seed": 1
+      },
+      "caption": "a man sitting on a cart in a taxi car.",
+      "word_count": 10,
+      "latency_sec": 1.539
+    },
+    {
+      "model": "LaDiC",
+      "settings": {
+        "steps": 10,
+        "seed": 2
+      },
+      "caption": "a man on a bike with a cart on a street.",
+      "word_count": 11,
+      "latency_sec": 1.457
+    },
+    {
+      "model": "LaDiC",
+      "settings": {
+        "steps": 10,
+        "seed": 3
+      },
+      "caption": "a man sitting on a taxibike on a street.",
+      "word_count": 9,
+      "latency_sec": 1.5
+    },
+    {
+      "model": "LaDiC",
+      "settings": {
+        "steps": 10,
+        "seed": 4
+      },
+      "caption": "a man sitting on a van on a rack on a street.",
+      "word_count": 12,
+      "latency_sec": 1.613
+    },
+    {
+      "model": "LaDiC",
+      "settings": {
+        "steps": 34,
+        "seed": 0
+      },
+      "caption": "a man sitting on a pole on top of a car.",
+      "word_count": 11,
+      "latency_sec": 5.312
+    },
+    {
+      "model": "LaDiC",
+      "settings": {
+        "steps": 34,
+        "seed": 1
+      },
+      "caption": "a man sitting on a car on a busy street.",
+      "word_count": 10,
+      "latency_sec": 5.069
+    },
+    {
+      "model": "LaDiC",
+      "settings": {
+        "steps": 34,
+        "seed": 2
+      },
+      "caption": "a man riding a bike on the back of a car.",
+      "word_count": 11,
+      "latency_sec": 4.99
+    },
+    {
+      "model": "LaDiC",
+      "settings": {
+        "steps": 34,
+        "seed": 3
+      },
+      "caption": "a man sitting on a car mot in a.",
+      "word_count": 9,
+      "latency_sec": 4.728
+    },
+    {
+      "model": "LaDiC",
+      "settings": {
+        "steps": 34,
+        "seed": 4
+      },
+      "caption": "a man sits on aooter on a street.",
+      "word_count": 8,
+      "latency_sec": 4.938
+    }
+  ]
+}
