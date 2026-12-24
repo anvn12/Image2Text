@@ -691,27 +691,28 @@ Thao tác khi chạy Image Captioning & Truyền ảnh ($224^2/364^2$) + chuỗi
 \subsection{Chiến lược huấn luyện thích nghi sang miền dữ liệu khác (Domain Adaptation)}
 \label{sec:method-domain}
 
-Khi cần triển khai sinh câu chú thích ảnh trên một \textbf{miền dữ liệu mới} khác biệt với ảnh đời sống tiếng Anh của MS-COCO (ví dụ: mô tả ảnh y tế X-quang/CT, ảnh giao thông đường bộ Việt Nam, ảnh vệ tinh viễn thám hay sản phẩm thương mại điện tử), việc huấn luyện lại từ đầu trên hàng trăm triệu ảnh là bất khả thi. Dựa trên cấu trúc mô-đun của BLIP-2 và LLaVA-1.5, quy trình chuyển miền chuẩn gồm \textbf{3 bước thực tiễn}:
+Khi cần triển khai sinh câu chú thích ảnh trên một \textbf{miền dữ liệu mới} khác biệt với ảnh đời sống tiếng Anh của MS-COCO (ví dụ: mô tả ảnh y tế X-quang/CT, ảnh giao thông đường bộ Việt Nam, ảnh vệ tinh viễn thám hay sản phẩm thương mại điện tử), việc huấn luyện lại từ đầu trên hàng trăm triệu ảnh là bất khả thi. Dựa trên cấu trúc mô-đun của BLIP-2, LLaVA-1.5 và LaDiC, quy trình chuyển miền gồm \textbf{3 bước thực tiễn}. Riêng với LaDiC, bài báo gốc~\cite{wang2024ladic} chưa thử nghiệm chuyển miền, nên các đề xuất dưới đây do nhóm suy ra từ kiến trúc và cách huấn luyện của mô hình:
 
 \paragraph{Bước 1 -- Chuẩn bị và định dạng dữ liệu miền đích.}
 \begin{itemize}
     \item \emph{Đối với BLIP-2:} Thu thập tập cặp (\emph{Ảnh miền đích}, \emph{Chú thích chuẩn}) và chọn một tiền tố ngữ cảnh phù hợp miền (ví dụ \emph{``a chest X-ray showing''} cho ảnh X-quang). Nếu dữ liệu thu thập bán tự động có độ nhiễu cao, có thể lọc nhãn tương tự cơ chế CapFilt bằng mô hình đối chiếu ảnh--chữ cùng miền.
     \item \emph{Đối với LLaVA-1.5:} Bắt buộc chuyển dữ liệu miền đích sang định dạng JSON hội thoại chỉ dẫn gồm cặp (\texttt{<image>} + \emph{Prompt miền đích} $\rightarrow$ \emph{Chú thích chuyên ngành}). Khi miền đích đã có siêu dữ liệu hoặc báo cáo chuyên gia sẵn có (như mô tả bệnh án trong LLaVA-Med~\cite{li2023llavamed}, hay thông số sản phẩm), có thể dùng LLM sinh song song hai loại nhãn từ cùng một ảnh: \emph{chú thích tóm tắt ngắn} (1 câu) và \emph{mô tả chi tiết có cấu trúc}, gắn kèm câu lệnh quy định định dạng tương ứng.
+    \item \emph{Đối với LaDiC:} Chỉ cần tập cặp (\emph{Ảnh miền đích}, \emph{Chú thích chuẩn}), không cần tiền tố hay prompt. Độ dài câu cố định 24 vị trí, nên nếu chú thích miền đích dài hơn thì phải tăng độ dài này khi huấn luyện. Bài báo đã làm tương tự khi sinh đoạn văn, với độ dài 60~\cite{wang2024ladic}.
 \end{itemize}
 
 \paragraph{Bước 2 -- Chọn thành phần cập nhật và PEFT/LoRA theo độ lệch miền.}
 Chiến lược đóng băng/mở khóa tham số được quyết định theo hai kịch bản chính:
 \begin{enumerate}
-    \item \emph{Kịch bản A -- Miền gần ảnh tự nhiên, dữ liệu vừa/nhỏ ($10^3$--$10^4$ ảnh, ví dụ giao thông, thương mại điện tử, du lịch):} Các đặc trưng hình học và vật thể cơ bản của ViT đóng băng vẫn còn giá trị cao nên \textbf{giữ đóng băng Visual Encoder}. Trên \textbf{BLIP-2}, đóng băng cả ViT lẫn LLM và \textbf{chỉ tinh chỉnh Q-Former + $W_{\text{FC}}$} ($\sim$107M tham số) để thích nghi từ vựng miền mới mà không làm quá khớp (\emph{overfitting}). Trên \textbf{LLaVA-1.5}, cập nhật toàn bộ bộ chiếu \textbf{MLP 2 tầng} kết hợp gắn bộ thích nghi hạng thấp \textbf{LoRA / QLoRA}~\cite{hu2022lora} (hạng $r \in \{16, 64\}$) lên các ma trận chiếu attention/FFN của LLM: chỉ cần cập nhật $<2\%$ tổng tham số (chạy được trên một GPU 16--24GB VRAM) mà vẫn học trọn vẹn văn phong và thuật ngữ miền mới.
+    \item \emph{Kịch bản A -- Miền gần ảnh tự nhiên, dữ liệu vừa/nhỏ ($10^3$--$10^4$ ảnh, ví dụ giao thông, thương mại điện tử, du lịch):} Các đặc trưng hình học và vật thể cơ bản của ViT đóng băng vẫn còn giá trị cao nên \textbf{giữ đóng băng Visual Encoder}. Trên \textbf{BLIP-2}, đóng băng cả ViT lẫn LLM và \textbf{chỉ tinh chỉnh Q-Former + $W_{\text{FC}}$} ($\sim$107M tham số) để thích nghi từ vựng miền mới mà không làm quá khớp (\emph{overfitting}). Trên \textbf{LLaVA-1.5}, cập nhật toàn bộ bộ chiếu \textbf{MLP 2 tầng} kết hợp gắn bộ thích nghi hạng thấp \textbf{LoRA / QLoRA}~\cite{hu2022lora} (hạng $r \in \{16, 64\}$) lên các ma trận chiếu attention/FFN của LLM: chỉ cần cập nhật $<2\%$ tổng tham số (chạy được trên một GPU 16--24GB VRAM) mà vẫn học trọn vẹn văn phong và thuật ngữ miền mới. Trên \textbf{LaDiC}, giữ đóng băng ViT và BERT, huấn luyện tiếp \textbf{Diffuser và \texttt{LM-head}} từ trọng số đã công bố, tức là đúng các thành phần được cập nhật khi huấn luyện gốc.
     \item \emph{Kịch bản B -- Miền lệch xa ảnh tự nhiên (y tế X-quang/MRI, viễn thám) hoặc chuyển sang ngôn ngữ mới (chú thích Tiếng Việt):}
     \begin{itemize}
-        \item \emph{Xử lý lệch miền thị giác (Công đoạn 1):} CLIP ViT huấn luyện trên ảnh web dễ bỏ sót dấu hiệu bệnh lý tinh vi hoặc phổ ảnh vệ tinh. Cần mở khóa tinh chỉnh các tầng cuối của ViT với tốc độ học nhỏ ($\sim 10^{-5}$, tương tự bước fine-tune COCO của BLIP-2) hoặc thay trực tiếp bằng bộ mã hóa tiền huấn luyện cùng miền (như BiomedCLIP cho y sinh).
-        \item \emph{Xử lý ngôn ngữ mới (Công đoạn 3, ví dụ Tiếng Việt):} Thay LLM gốc bằng LLM hỗ trợ tốt Tiếng Việt. Lưu ý quan trọng: bất kỳ khi nào \textbf{thay đổi Visual Encoder hoặc thay LLM mới}, hệ thống \textbf{bắt buộc phải chạy lại Giai đoạn 1 (Feature Alignment)} --- đóng băng cả hai mạng nền và chỉ huấn luyện cầu nối (MLP 2 tầng hoặc Q-Former) trên tập cặp ảnh--câu miền/ngôn ngữ đích --- trước khi chuyển sang Giai đoạn 2 (tinh chỉnh LoRA theo chỉ dẫn).
+        \item \emph{Xử lý lệch miền thị giác (Công đoạn 1):} CLIP ViT huấn luyện trên ảnh web dễ bỏ sót dấu hiệu bệnh lý tinh vi hoặc phổ ảnh vệ tinh. Cần mở khóa tinh chỉnh các tầng cuối của ViT với tốc độ học nhỏ ($\sim 10^{-5}$, tương tự bước fine-tune COCO của BLIP-2) hoặc thay trực tiếp bằng bộ mã hóa tiền huấn luyện cùng miền (như BiomedCLIP cho y sinh). Với LaDiC, Diffuser đọc đặc trưng ảnh qua chú ý chéo, nên khi thay ViT cần huấn luyện lại Diffuser.
+        \item \emph{Xử lý ngôn ngữ mới (Công đoạn 3, ví dụ Tiếng Việt):} Thay LLM gốc bằng LLM hỗ trợ tốt Tiếng Việt. Lưu ý quan trọng: bất kỳ khi nào \textbf{thay đổi Visual Encoder hoặc thay LLM mới}, hệ thống \textbf{bắt buộc phải chạy lại Giai đoạn 1 (Feature Alignment)} --- đóng băng cả hai mạng nền và chỉ huấn luyện cầu nối (MLP 2 tầng hoặc Q-Former) trên tập cặp ảnh--câu miền/ngôn ngữ đích --- trước khi chuyển sang Giai đoạn 2 (tinh chỉnh LoRA theo chỉ dẫn). LaDiC không có LLM và chỉ có một giai đoạn huấn luyện: cần thay BERT tiếng Anh bằng BERT hỗ trợ Tiếng Việt, rồi huấn luyện lại Diffuser và \texttt{LM-head} từ đầu, vì không gian biểu diễn câu $x_0$ đã thay đổi.
     \end{itemize}
 \end{enumerate}
 
 \paragraph{Bước 3 -- Kiểm soát quá khớp và ảo giác thuật ngữ chuyên ngành.}
-Ở miền chuyên biệt (đặc biệt là y tế hoặc kiểm lỗi công nghiệp), hiện tượng mô hình ``bịa'' thêm chi tiết quen thuộc theo xác suất ngôn ngữ gây hậu quả nghiêm trọng hơn lỗi ngữ pháp. Do đó, cần áp dụng dừng sớm (\emph{early stopping}) theo độ chính xác thực thể chuyên ngành trên tập kiểm định độc lập, giữ tỷ lệ dữ liệu phủ định/bình thường cân bằng trong tập học, và cố định nhiệt độ giải mã thấp ($\tau \in [0;\, 0,2]$) khi suy luận. Bảng~\ref{tab:domain-adapt} tóm tắt nhanh ma trận ra quyết định khi thích nghi mô hình sang từng nhóm miền dữ liệu mới.
+Ở miền chuyên biệt (đặc biệt là y tế hoặc kiểm lỗi công nghiệp), hiện tượng mô hình ``bịa'' thêm chi tiết quen thuộc theo xác suất ngôn ngữ gây hậu quả nghiêm trọng hơn lỗi ngữ pháp. Do đó, cần áp dụng dừng sớm (\emph{early stopping}) theo độ chính xác thực thể chuyên ngành trên tập kiểm định độc lập, giữ tỷ lệ dữ liệu phủ định/bình thường cân bằng trong tập học, và cố định nhiệt độ giải mã thấp ($\tau \in [0;\, 0,2]$) khi suy luận với BLIP-2 và LLaVA-1.5. Bảng~\ref{tab:domain-adapt} tóm tắt nhanh ma trận ra quyết định khi thích nghi mô hình sang từng nhóm miền dữ liệu mới.
 
 \begin{table*}[t]
 \centering
@@ -720,11 +721,11 @@ Chiến lược đóng băng/mở khóa tham số được quyết định theo 
 \footnotesize
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{5.5cm}>{\raggedright\arraybackslash}p{3.5cm}@{}}
 \toprule
-Kịch bản miền đích & Dữ liệu cần chuẩn bị & Thành phần cập nhật (BLIP-2 / LLaVA-1.5) & Cần chạy lại Stage 1 Alignment? \\
+Kịch bản miền đích & Dữ liệu cần chuẩn bị & Thành phần cập nhật (BLIP-2 / LLaVA-1.5 / LaDiC) & Cần chạy lại Stage 1 Alignment? \\
 \midrule
-\textbf{Miền gần ảnh tự nhiên}, dữ liệu vừa/nhỏ (giao thông, sản phẩm) & Cặp (\emph{Ảnh}, \emph{Caption}) hoặc JSON Prompt miền đích ($10^3$--$10^4$ mẫu). & Khóa ViT. \textbf{BLIP-2:} mở Q-Former+$W_{\text{FC}}$ (khóa LLM). \textbf{LLaVA-1.5:} mở MLP 2 tầng + gắn \textbf{LoRA/QLoRA} ($r=16$--$64$) lên LLM. & \textbf{Không} (giữ nguyên căn chỉnh sẵn có). \\
-\textbf{Miền lệch thị giác mạnh} (X-quang/CT, ảnh vệ tinh viễn thám) & Báo cáo chuyên gia chuẩn hóa thành cặp mô tả ngắn và chi tiết (như LLaVA-Med~\cite{li2023llavamed}). & Mở khóa tầng cuối ViT (lr $\sim 10^{-5}$) hoặc \textbf{thay ViT chuyên miền} (vd. BiomedCLIP) + cầu nối + LoRA LLM. & \textbf{Có} nếu thay Visual Encoder mới. \\
-\textbf{Đổi ngôn ngữ đầu ra} (vd. chú thích Tiếng Việt chuyên ngành) & Tập cặp ảnh--chú thích Tiếng Việt + bộ mẫu Prompt Tiếng Việt. & Thay backbone sang \textbf{LLM Tiếng Việt} + mở cầu nối (MLP / Q-Former) + tinh chỉnh LoRA ở Stage 2. & \textbf{Bắt buộc Có} (căn chỉnh sang không gian từ vựng mới). \\
+\textbf{Miền gần ảnh tự nhiên}, dữ liệu vừa/nhỏ (giao thông, sản phẩm) & Cặp (\emph{Ảnh}, \emph{Caption}) hoặc JSON Prompt miền đích ($10^3$--$10^4$ mẫu). & Khóa ViT. \textbf{BLIP-2:} mở Q-Former+$W_{\text{FC}}$ (khóa LLM). \textbf{LLaVA-1.5:} mở MLP 2 tầng + gắn \textbf{LoRA/QLoRA} ($r=16$--$64$) lên LLM. \textbf{LaDiC:} mở Diffuser + \texttt{LM-head} (khóa BERT). & \textbf{Không} (giữ nguyên căn chỉnh sẵn có). \\
+\textbf{Miền lệch thị giác mạnh} (X-quang/CT, ảnh vệ tinh viễn thám) & Báo cáo chuyên gia chuẩn hóa thành cặp mô tả ngắn và chi tiết (như LLaVA-Med~\cite{li2023llavamed}). & Mở khóa tầng cuối ViT (lr $\sim 10^{-5}$) hoặc \textbf{thay ViT chuyên miền} (vd. BiomedCLIP) + cầu nối + LoRA LLM. \textbf{LaDiC:} như trên, thay cầu nối và LLM bằng Diffuser + \texttt{LM-head}. & \textbf{Có} nếu thay Visual Encoder mới (LaDiC: huấn luyện lại Diffuser). \\
+\textbf{Đổi ngôn ngữ đầu ra} (vd. chú thích Tiếng Việt chuyên ngành) & Tập cặp ảnh--chú thích Tiếng Việt + bộ mẫu Prompt Tiếng Việt. & Thay backbone sang \textbf{LLM Tiếng Việt} + mở cầu nối (MLP / Q-Former) + tinh chỉnh LoRA ở Stage 2. \textbf{LaDiC:} thay sang \textbf{BERT Tiếng Việt} + huấn luyện Diffuser và \texttt{LM-head} từ đầu. & \textbf{Bắt buộc Có} (căn chỉnh sang không gian từ vựng mới; LaDiC: huấn luyện lại từ đầu). \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -899,7 +900,7 @@ Mô hình & Câu sinh ra \\
 \label{sec:app}
 
 \subsection{Cài đặt}
-Nhóm xây dựng một ứng dụng web bằng Gradio để so sánh trực tiếp ba phương pháp (file \texttt{app/\allowbreak gradio\_app.py}). Người dùng tải lên một ảnh, ứng dụng lần lượt chạy ba mô hình, rồi hiển thị câu chú thích kèm số từ và độ trễ của từng mô hình. Người dùng có thể đổi số bước khử nhiễu của LaDiC và câu lệnh mô tả chi tiết của LLaVA-1.5. Kịch bản dòng lệnh \texttt{experiments/demo\_captioning.py} dùng chung phần nạp mô hình với ứng dụng và lưu kết quả ra file.
+Nhóm xây dựng một ứng dụng web bằng Gradio để so sánh trực tiếp ba phương pháp (file \texttt{app/\allowbreak gradio\_app.py}). Người dùng tải lên một ảnh, ứng dụng lần lượt chạy ba mô hình, rồi hiển thị câu chú thích kèm số từ và độ trễ của từng mô hình (Hình~\ref{fig:app}). Người dùng có thể đổi số bước khử nhiễu và seed của LaDiC, cùng câu lệnh mô tả chi tiết của LLaVA-1.5. Kịch bản dòng lệnh \texttt{experiments/\allowbreak demo\_\allowbreak captioning.py} dùng chung phần nạp mô hình với ứng dụng và lưu kết quả ra file.
 
 Môi trường chạy gồm một GPU NVIDIA A100 40GB trên Google Colab, PyTorch 2.14.1 và Transformers 5.27.1. Cấu hình từng mô hình:
 \begin{itemize}
@@ -907,6 +908,23 @@ Môi trường chạy gồm một GPU NVIDIA A100 40GB trên Google Colab, PyTor
     \item \textbf{LLaVA-1.5}: checkpoint \texttt{\small llava-hf/llava-1.5-\allowbreak 7b-hf}, giải mã tham lam. Prompt ngắn là \emph{``Provide a one-sentence caption for the provided image.''}, prompt chi tiết là \emph{``Describe this image in detail, including main objects, their attributes, spatial relationships, and background context.''}
     \item \textbf{LaDiC}: trọng số do tác giả công bố, phần suy luận do nhóm viết lại theo mã nguồn của tác giả. Mã nguồn này có vài điểm khác bài báo, chẳng hạn lịch nhiễu tuyến tính thay vì cosine, không bật Back\&Refine, và bước giải mã chỉ dùng \texttt{LM-head}, bỏ qua 6 tầng trên của BERT ở Hình~\ref{fig:blip2-vs-llava}.
 \end{itemize}
+
+\begin{figure*}[t]
+\centering
+\begin{minipage}[t]{0.41\textwidth}
+\centering\vspace{0pt}
+\includegraphics[width=\linewidth]{app_start.jpg}\\[3pt]
+\footnotesize (a) Màn hình ban đầu
+\end{minipage}\hfill
+\begin{minipage}[t]{0.57\textwidth}
+\centering\vspace{0pt}
+\includegraphics[width=\linewidth]{app_result.jpg}\\[3pt]
+\footnotesize (b) Kết quả trên ảnh cửa hàng, phần Tùy chọn đang mở
+\end{minipage}
+\caption{Giao diện ứng dụng minh họa. Người dùng tải ảnh lên ở cột trái, bốn câu chú thích hiện ở cột phải kèm số từ và độ trễ.}
+\Description{Hai ảnh chụp màn hình ứng dụng Gradio: màn hình ban đầu chưa có ảnh, và màn hình kết quả với ảnh một cửa hàng tạp hóa cùng bốn câu chú thích của LaDiC, BLIP-2 và LLaVA-1.5.}
+\label{fig:app}
+\end{figure*}
 
 \subsection{Kết quả chạy}
 \label{sec:exp-demo}
@@ -939,6 +957,8 @@ Kết quả cho thấy ba điểm:
     \item \textbf{Chi phí của LLaVA-1.5 tăng theo độ dài câu:} chuyển từ prompt ngắn (8 từ) sang prompt chi tiết (82 từ) làm độ trễ tăng từ 0,555 lên 4,197 giây, đúng với đặc điểm giải mã tuần tự.
     \item \textbf{Chi tiết phụ dễ sai hoặc bị bỏ qua:} chỉ BLIP-2 dùng số nhiều cho điều khiển (\emph{remotes}). LaDiC và LLaVA-1.5 ở prompt chi tiết chỉ nhắc một chiếc, còn LLaVA-1.5 ở prompt ngắn không nhắc tới. Câu chi tiết còn suy đoán chủ nhà đang xem TV, điều không thấy được trong ảnh.
 \end{itemize}
+
+Hình~\ref{fig:app}(b) cho thấy xu hướng tương tự trên ảnh cửa hàng. LaDiC sinh câu chung nhất (\emph{``a store filled with lots of food''}), còn BLIP-2 và LLaVA-1.5 với prompt ngắn nêu thêm đồ uống. LLaVA-1.5 với prompt chi tiết viết 110 từ, nhưng tả cửa hàng như một khu chợ nhộn nhịp (\emph{``bustling marketplace''}) dù trong ảnh không có người.
 
 
 %% =====================================================================
