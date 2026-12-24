@@ -1,8 +1,19 @@
 an/
+# LaTeX: file phụ khi build. report/main.pdf vẫn được theo dõi.
 *.aux
 *.bbl
 *.blg
 *.out
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.synctex(busy)
+*.xdv
+*.toc
+*.lof
+*.lot
+*.bcf
+*.run.xml
 
 # Byte-compiled / optimized / DLL files
 __pycache__/

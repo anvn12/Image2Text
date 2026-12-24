@@ -91,10 +91,10 @@
 \renewcommand{\shortauthors}{Nguyễn Tuấn An và cộng sự}
 
 \begin{abstract}
-Sinh câu chú thích từ ảnh (\emph{Image Captioning} hay \emph{Image2Text}) là bài toán giao thoa cốt lõi giữa Thị giác Máy tính và Xử lý Ngôn ngữ Tự nhiên, nhằm chuyển đổi nội dung thị giác thành câu mô tả mạch lạc, trung thực và giàu ngữ cảnh. Trước sự phát triển nhanh của trí tuệ nhân tạo tạo sinh, lĩnh vực này đã vượt khỏi mô hình mã hóa--giải mã truyền thống sang ba hướng tiếp cận hiện đại: mô hình ngôn ngữ trực quan (\emph{Vision-Language Model -- VLM}) tiêu biểu là \textbf{BLIP-2}, mô hình ngôn ngữ lớn đa phương thức (\emph{Multimodal LLM -- MLLM}) tiêu biểu là \textbf{LLaVA}, và mô hình khuếch tán (\emph{Diffusion Models}) giải mã phi tự hồi quy. Báo cáo này xây dựng khung bài toán tổng quát 3 công đoạn kèm hệ thống ẩn số cần xác định, hệ thống hóa tiến trình phát triển từ năm 2015 đến nay, và tập trung phân tích sâu hai phương pháp trọng tâm cho bài toán chú thích ảnh là \textbf{BLIP-2} và \textbf{LLaVA} (định vị sẵn nhánh Diffusion cho mở rộng kế tiếp). Trọng tâm phân tích làm sáng tỏ bản chất dữ liệu và quy trình huấn luyện qua từng giai đoạn, thao tác chuẩn bị đầu vào và thiết kế câu lệnh (\emph{prompt}) khi thực thi suy luận chú thích ảnh, cũng như chiến lược huấn luyện thích nghi sang miền dữ liệu mới (\emph{Domain Adaptation}). Cuối cùng, báo cáo tổng hợp thực nghiệm trên các tập chuẩn (MS-COCO, NoCaps, LLaVA-Bench), phân tích thách thức dữ liệu, độ phức tạp tính toán, hiện tượng ảo giác và mối liên hệ giữa hàm mất mát với độ đo đánh giá.
+Sinh câu chú thích từ ảnh (\emph{Image Captioning} hay \emph{Image2Text}) là bài toán giao thoa cốt lõi giữa Thị giác Máy tính và Xử lý Ngôn ngữ Tự nhiên, nhằm chuyển đổi nội dung thị giác thành câu mô tả mạch lạc, trung thực và giàu ngữ cảnh. Trước sự phát triển nhanh của trí tuệ nhân tạo tạo sinh, lĩnh vực này đã vượt khỏi mô hình mã hóa--giải mã truyền thống sang ba hướng tiếp cận hiện đại: mô hình ngôn ngữ trực quan (\emph{Vision-Language Model -- VLM}) tiêu biểu là \textbf{BLIP-2}, mô hình ngôn ngữ lớn đa phương thức (\emph{Multimodal LLM -- MLLM}) tiêu biểu là \textbf{LLaVA}, và mô hình khuếch tán (\emph{Diffusion Models}) giải mã phi tự hồi quy. Báo cáo này xây dựng khung bài toán tổng quát 3 công đoạn kèm hệ thống ẩn số cần xác định, hệ thống hóa tiến trình phát triển từ năm 2015 đến nay, và tập trung phân tích sâu ba phương pháp trọng tâm cho bài toán chú thích ảnh là \textbf{BLIP-2}, \textbf{LLaVA} và \textbf{LaDiC} (khuếch tán). Trọng tâm phân tích làm sáng tỏ bản chất dữ liệu và quy trình huấn luyện qua từng giai đoạn, thao tác chuẩn bị đầu vào và thiết kế câu lệnh (\emph{prompt}) khi thực thi suy luận chú thích ảnh, cũng như chiến lược huấn luyện thích nghi sang miền dữ liệu mới (\emph{Domain Adaptation}). Cuối cùng, báo cáo tổng hợp thực nghiệm trên các tập chuẩn (MS-COCO, NoCaps, LLaVA-Bench), phân tích thách thức dữ liệu, độ phức tạp tính toán, hiện tượng ảo giác và mối liên hệ giữa hàm mất mát với độ đo đánh giá.
 \end{abstract}
 
-\keywords{Image2Text, Image Captioning, BLIP-2, LLaVA, Vision-Language Models, Multimodal LLM, Domain Adaptation}
+\keywords{Image2Text, Image Captioning, BLIP-2, LLaVA, LaDiC, Diffusion, Vision-Language Models, Multimodal LLM, Domain Adaptation}
 
 \maketitle
 
@@ -134,7 +134,7 @@ Về mặt kiến trúc, lĩnh vực Image2Text đã dịch chuyển qua ba giai
 \subsubsection*{Đầu vào và Đầu ra}
 Bài toán được xác định ở hai cấp độ:
 \begin{enumerate}
-    \item \textbf{Cấp độ khảo sát đồ án:} Đầu vào là các công trình nền tảng, kiến trúc mô hình và chuẩn đánh giá hiện đại trong lĩnh vực Image2Text (ưu tiên trọng tâm BLIP-2 và LLaVA, định vị khung cho Diffusion); đầu ra là bức tranh có hệ thống về nguyên lý, dữ liệu huấn luyện, quy trình suy luận, chiến lược chuyển miền và đối chiếu thực nghiệm.
+    \item \textbf{Cấp độ khảo sát đồ án:} Đầu vào là các công trình nền tảng, kiến trúc mô hình và chuẩn đánh giá hiện đại trong lĩnh vực Image2Text (trọng tâm là BLIP-2, LLaVA và LaDiC); đầu ra là bức tranh có hệ thống về nguyên lý, dữ liệu huấn luyện, quy trình suy luận, chiến lược chuyển miền và đối chiếu thực nghiệm.
     \item \textbf{Cấp độ bài toán ứng dụng (Image2Text):}
     \begin{itemize}
         \item \textbf{Đầu vào:} Một ảnh số $I \in \mathbb{R}^{H \times W \times C}$ (với $H, W, C$ là chiều cao, chiều rộng và số kênh màu) kèm câu lệnh văn bản tùy chọn (\emph{prompt}) $P$ quy định độ dài, phong cách hoặc khía cạnh cần mô tả.
@@ -194,8 +194,8 @@ Báo cáo tập trung vào bốn đóng góp chính, ngắn gọn và có trọn
 \begin{itemize}
     \item \textbf{Chuẩn hóa khung bài toán và hệ ẩn số:} Xác lập framework tổng quát 3 công đoạn kèm ẩn số toán học ở từng công đoạn làm trục so sánh thống nhất xuyên suốt toàn bài.
     \item \textbf{Hệ thống hóa tiến hóa và nút thắt của các giải pháp SOTA:} Đối chiếu các thế hệ mô hình từ giai đoạn 2015--2022 đến các hướng hiện đại (BLIP-2, LLaVA, Diffusion) theo cả độ chính xác ngữ nghĩa lẫn độ phức tạp tính toán.
-    \item \textbf{Phân tích sâu BLIP-2 và LLaVA cho bài toán Image Captioning:} Làm rõ cấu trúc dữ liệu và quy trình huấn luyện từng giai đoạn, thao tác vận hành và thiết kế \emph{prompt} khi thực hiện chú thích ảnh, đồng thời xây dựng quy trình 3 bước huấn luyện thích nghi sang miền dữ liệu mới (\emph{Domain Adaptation}).
-    \item \textbf{Đánh giá thực nghiệm đa chiều và mã nguồn minh họa:} Phân tích mối liên hệ giữa hàm mất mát và độ đo đánh giá (lý giải hiện tượng sụp đổ CIDEr ở câu dài), đánh giá ảo giác và cung cấp kịch bản Python minh họa thực thi BLIP-2 và LLaVA-1.5.
+    \item \textbf{Phân tích sâu BLIP-2, LLaVA và LaDiC cho bài toán Image Captioning:} Làm rõ cấu trúc dữ liệu và quy trình huấn luyện từng giai đoạn, thao tác vận hành và thiết kế \emph{prompt} khi thực hiện chú thích ảnh, đồng thời xây dựng quy trình 3 bước huấn luyện thích nghi sang miền dữ liệu mới (\emph{Domain Adaptation}).
+    \item \textbf{Đánh giá thực nghiệm đa chiều và mã nguồn minh họa:} Phân tích mối liên hệ giữa hàm mất mát và độ đo đánh giá (lý giải hiện tượng sụp đổ CIDEr ở câu dài), phân tích định tính các ca ảo giác và cung cấp ứng dụng minh họa chạy BLIP-2, LLaVA-1.5 và LaDiC.
 \end{itemize}
 
 %% =====================================================================
@@ -276,7 +276,7 @@ GĐ & Tên công trình & Nguyên lý cốt lõi & CĐ 1: Mã hóa ($f_{\phi_v}$
 \midrule
 5 & \textbf{BLIP-2}~\cite{li2023blip2} & Đóng băng cả ViT lẫn LLM; dùng cầu nối nén Q-Former làm nút cổ chai. & \textbf{Frozen ViT-g/14} ($N_v=257$ / $677$ mảnh ảnh). & \textbf{Q-Former + FC} nén xuống cố định $M=32$ truy vấn học được. & \textbf{Frozen LLM} (OPT / FlanT5) tự hồi quy; VLP 2 bước + FT XE. \\
 5 & \textbf{LLaVA-1.5}~\cite{liu2024llava15} & Tinh chỉnh theo chỉ dẫn thị giác (VIT) sinh mô tả điều khiển bởi \emph{prompt}. & \textbf{Frozen CLIP ViT-L/14} ($N_v=576$ ở $336^2$). & \textbf{MLP 2 tầng} chiếu trực tiếp toàn bộ $M=576$ mảnh sang LLM. & \textbf{Instruction LLM} (Vicuna-7B/13B) tự hồi quy; căn chỉnh $W$ + VIT (XE). \\
-5 & \textbf{LaDiC}~\cite{wang2024ladic} & Chuyển sinh câu tuần tự thành khử nhiễu song song trong không gian ẩn. & Mảnh ảnh ViT (BLIP/CLIP đóng băng). & Chú ý chéo nối đặc trưng ảnh vào mạng khử nhiễu văn bản. & \textbf{Diffusion Transformer phi tự hồi quy}; khử nhiễu song song $K$ bước. \\
+5 & \textbf{LaDiC}~\cite{wang2024ladic} & Chuyển sinh câu tuần tự thành khử nhiễu song song trong không gian ẩn. & Mảnh ảnh ViT-B/16 của BLIP (đóng băng). & Chú ý chéo nối đặc trưng ảnh vào mạng khử nhiễu văn bản. & \textbf{Diffusion Transformer phi tự hồi quy}; khử nhiễu song song $K$ bước. \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -324,7 +324,7 @@ Giai đoạn 2015--2022 ghi nhận mức tăng vượt bậc về chất lượn
 \paragraph{Định hướng trọng tâm của đồ án.}
 Trên cơ sở các khoảng trống trên, đồ án tập trung vào bốn mục tiêu trọng tâm cho bài toán \textbf{Image Captioning}:
 \begin{enumerate}
-    \item Phân tích sâu nguyên lý và thiết kế kiến trúc của hai đại diện tiêu biểu giải quyết trực tiếp hai nút thắt lớn nhất hiện nay: \textbf{BLIP-2} (tối ưu hiệu quả tham số và nén token thị giác) và \textbf{LLaVA / LLaVA-1.5} (tối ưu tính linh hoạt và mô tả chi tiết theo chỉ dẫn), đồng thời đặt khung định vị gọn cho nhánh \textbf{Diffusion} ở giai đoạn mở rộng kế tiếp;
+    \item Phân tích sâu nguyên lý và thiết kế kiến trúc của ba đại diện tiêu biểu, mỗi đại diện giải quyết trực tiếp một nút thắt ở trên: \textbf{BLIP-2} (tối ưu hiệu quả tham số và nén token thị giác), \textbf{LLaVA / LLaVA-1.5} (tối ưu tính linh hoạt và mô tả chi tiết theo chỉ dẫn) và \textbf{LaDiC} (thay giải mã tuần tự bằng khử nhiễu song song);
     \item Làm rõ tường minh \textbf{cấu trúc dữ liệu huấn luyện, quy trình gán nhãn/làm sạch, trạng thái đóng băng--mở khóa tham số và hàm mất mát} qua từng giai đoạn học;
     \item Chỉ rõ \textbf{quy trình vận hành thực tế khi thực hiện sinh chú thích ảnh} (đặc biệt là vai trò của tiền tố/câu lệnh \emph{prompt}) và \textbf{chiến lược huấn luyện thích nghi sang một miền dữ liệu khác} (\emph{Domain Adaptation});
     \item Tổng hợp thực nghiệm đối chiếu định lượng--định tính, phân tích quan hệ giữa hàm mất mát với hệ thống độ đo mới và cung cấp kịch bản mã nguồn minh họa.
@@ -336,12 +336,12 @@ Trên cơ sở các khoảng trống trên, đồ án tập trung vào bốn m�
 \section{Phương pháp}
 \label{sec:method}
 
-Bám sát khung bài toán 3 công đoạn ở Mục~\ref{sec:intro-problem}, chương này đi sâu phân tích hai đại diện tiêu biểu cho hai triết lý thiết kế đối lập nhưng bổ trợ nhau trong bài toán \textbf{sinh câu chú thích từ ảnh (Image Captioning)}: \textbf{BLIP-2}~\cite{li2023blip2} (mô hình ngôn ngữ trực quan dùng cầu nối nén Q-Former giữa hai mạng đóng băng) và \textbf{LLaVA / LLaVA-1.5}~\cite{liu2023llava,liu2024llava15} (mô hình ngôn ngữ lớn đa phương thức dùng tinh chỉnh theo chỉ dẫn thị giác). Toàn bộ trình bày bám chặt mạch \emph{sơ đồ hệ thống $\rightarrow$ nguyên lý \& kiến trúc 3 công đoạn $\rightarrow$ dữ liệu \& quy trình huấn luyện $\rightarrow$ quy trình thực thi suy luận (prompting) $\rightarrow$ chiến lược thích nghi miền mới}, tập trung thuần túy vào bài toán Image Captioning.
+Bám sát khung bài toán 3 công đoạn ở Mục~\ref{sec:intro-problem}, chương này đi sâu phân tích ba đại diện tiêu biểu cho ba triết lý thiết kế khác nhau trong bài toán \textbf{sinh câu chú thích từ ảnh (Image Captioning)}: \textbf{BLIP-2}~\cite{li2023blip2} (mô hình ngôn ngữ trực quan dùng cầu nối nén Q-Former giữa hai mạng đóng băng), \textbf{LLaVA / LLaVA-1.5}~\cite{liu2023llava,liu2024llava15} (mô hình ngôn ngữ lớn đa phương thức dùng tinh chỉnh theo chỉ dẫn thị giác) và \textbf{LaDiC}~\cite{wang2024ladic} (mô hình khuếch tán sinh cả câu song song). Toàn bộ trình bày bám chặt mạch \emph{sơ đồ hệ thống $\rightarrow$ nguyên lý \& kiến trúc 3 công đoạn $\rightarrow$ dữ liệu \& quy trình huấn luyện $\rightarrow$ quy trình thực thi suy luận (prompting) $\rightarrow$ chiến lược thích nghi miền mới}, tập trung thuần túy vào bài toán Image Captioning.
 
 \subsection{Sơ đồ tổng quát ánh xạ vào Framework 3 công đoạn}
 \label{sec:method-overview}
 
-Hình~\ref{fig:blip2-vs-llava} đặt song song dòng chảy tensor và trạng thái tham số (\emph{đóng băng} so với \emph{huấn luyện}) của BLIP-2 và LLaVA trên cùng hệ trục 3 công đoạn. Điểm khác biệt bản chất nằm ở Công đoạn 2 và Công đoạn 3:
+Hình~\ref{fig:blip2-vs-llava} đặt song song dòng chảy tensor và trạng thái tham số (\emph{đóng băng} so với \emph{huấn luyện}) của BLIP-2 và LLaVA trên cùng hệ trục 3 công đoạn. LaDiC không dùng LLM tự hồi quy nên được trình bày riêng ở Mục~\ref{sec:method-diffusion}. Điểm khác biệt bản chất nằm ở Công đoạn 2 và Công đoạn 3:
 \begin{itemize}
     \item \textbf{BLIP-2} đóng băng cả bộ mã hóa ảnh lẫn LLM, sử dụng \textbf{Q-Former} như một nút cổ chai thông tin nén $N_v$ mảnh ảnh xuống cố định $M = 32$ vector truy vấn ngữ nghĩa trước khi ghép vào LLM.
     \item \textbf{LLaVA / LLaVA-1.5} đóng băng bộ mã hóa ảnh nhưng giữ nguyên toàn bộ lưới đặc trưng ($M = N_v = 256$ hoặc $576$ token) qua phép chiếu nhẹ $W$/MLP, đồng thời mở khóa tinh chỉnh LLM theo chỉ dẫn hội thoại để điều khiển câu chú thích bằng câu lệnh \emph{prompt} $X_q$ (với bài toán Image Captioning thì prompt cần cố định trước để tránh nhầm lẫn với tác vụ hỏi đáp trên ảnh - VQA).
@@ -614,6 +614,61 @@ Thao tác khi chạy Image Captioning & Truyền ảnh ($224^2/364^2$) + chuỗi
 \end{tabular}
 \end{table*}
 
+\subsection{Sinh câu chú thích ảnh bằng khuếch tán với LaDiC}
+\label{sec:method-diffusion}
+
+\subsubsection{Nguyên lý và kiến trúc theo 3 công đoạn}
+BLIP-2 và LLaVA sinh câu lần lượt từng từ $y_1 \rightarrow \dots \rightarrow y_T$, nên số bước giải mã tăng theo độ dài câu và từ sinh sai không sửa lại được. LaDiC~\cite{wang2024ladic} sinh cả câu cùng lúc: bắt đầu từ nhiễu Gauss, mô hình khử nhiễu dần dưới sự hướng dẫn của ảnh cho đến khi thu được biểu diễn của câu hoàn chỉnh. Ba công đoạn gồm:
+\begin{enumerate}
+    \item \textbf{Công đoạn 1 ($f_{\phi_v}$):} Bộ mã hóa ảnh ViT-B/16 của BLIP~\cite{li2022blip} (bản \emph{base}), \textbf{đóng băng}, nhận ảnh $224^2$ và xuất lưới đặc trưng $V$.
+    \item \textbf{Công đoạn 2 ($g_{\phi_b}$):} Ảnh được đưa vào mạng khử nhiễu (\emph{Diffuser}) bằng \textbf{chú ý chéo} ở mọi tầng: biểu diễn câu làm \emph{query}, đặc trưng ảnh $V$ làm \emph{key} và \emph{value}. Khác với BLIP-2 và LLaVA, token ảnh không được ghép vào chuỗi văn bản.
+    \item \textbf{Công đoạn 3 ($h_{\phi_l}$):} Diffuser gồm 12 tầng Transformer, dự đoán biểu diễn của cả câu với độ dài cố định 24 vị trí. $\text{BERT}_{\text{base}}$~\cite{devlin2019bert} được tách đôi: 6 tầng dưới làm bộ mã hóa văn bản khi huấn luyện, 6 tầng trên cùng \texttt{LM-head} làm bộ giải mã, chuyển biểu diễn thành từ ở mọi vị trí song song.
+\end{enumerate}
+
+\subsubsection{Dữ liệu, nhãn xác thực và hàm mất mát}
+LaDiC huấn luyện trên COCO Karpathy (113.287 ảnh, 5 câu người viết mỗi ảnh) trong 60 epoch trên 8 GPU V100. Chỉ Diffuser và \texttt{LM-head} được cập nhật. Nhãn xác thực là câu chú thích của người, được dùng ở hai dạng: biểu diễn $x_0$ (câu qua bộ mã hóa văn bản và chuẩn hóa) và chuỗi từ gốc $w_1, \dots, w_n$. Các token đặc biệt như \texttt{[PAD]} được gán vector 0 để mô hình tự học vị trí kết thúc câu.
+
+Ở mỗi bước huấn luyện, $x_0$ được cộng nhiễu theo thời điểm $t$:
+\begin{equation}
+    x_t = \sqrt{\bar{\alpha}_t}\, x_0 + \sqrt{1-\bar{\alpha}_t}\, \epsilon, \quad \epsilon \sim \mathcal{N}(0, I).
+    \label{eq:ladic-noise}
+\end{equation}
+Diffuser $f_\phi$ dự đoán trực tiếp biểu diễn sạch $\hat{x}_0 = f_\phi(x_t, V, t)$ và được tối ưu bằng hai thành phần:
+\begin{equation}
+    \mathcal{L} = \underbrace{\lVert \hat{x}_0 - x_0 \rVert^2}_{\mathcal{L}_{\text{latent}}} \; + \; \lambda \underbrace{\Bigl(-\sum_{i=1}^{n} \log p_\theta(w_i \mid \hat{x}_0^{\,i})\Bigr)}_{\mathcal{L}_{\text{caption}}}, \quad \lambda = 0{,}2.
+    \label{eq:ladic-loss}
+\end{equation}
+$\mathcal{L}_{\text{latent}}$ kéo biểu diễn dự đoán về gần biểu diễn của câu thật, còn $\mathcal{L}_{\text{caption}}$ buộc biểu diễn đó giải mã ra đúng từ và đồng thời huấn luyện \texttt{LM-head}. Trong lúc huấn luyện, ảnh được bỏ ngẫu nhiên với xác suất 0,1 để dùng \emph{classifier-free guidance} khi suy luận.
+
+\subsubsection{Quy trình thực hiện Image Captioning khi suy luận với LaDiC}
+LaDiC không cần prompt: đầu vào chỉ gồm ảnh và nhiễu ngẫu nhiên (Giải thuật~\ref{alg:ladic-infer}). Mỗi bước khử nhiễu kết hợp dự đoán có ảnh và không có ảnh với hệ số $w = 1$:
+\begin{equation}
+    \hat{x}_0 = (1+w)\, f_\phi(x_t, V, t) - w\, f_\phi(x_t, \varnothing, t).
+    \label{eq:ladic-cfg}
+\end{equation}
+Bài báo còn đề xuất kỹ thuật \emph{Back\&Refine}: ở giữa quá trình, mô hình giữ lại nửa số token có độ tin cậy cao nhất, thay nửa còn lại bằng nhiễu rồi khử nhiễu lại từ đầu. Các từ khó nhờ vậy được sửa dựa trên các từ đã chắc chắn. Kỹ thuật này nâng CIDEr từ 121,5 lên 126,2~\cite{wang2024ladic}.
+
+\begin{algorithm}[t]
+\caption{Tiến trình suy luận sinh chú thích ảnh của LaDiC}
+\label{alg:ladic-infer}
+\footnotesize
+\begin{algorithmic}[1]
+\Require Ảnh $I$, số bước khử nhiễu $K$, hệ số hướng dẫn $w$.
+\Ensure Câu chú thích $\hat{Y}$.
+\State Đưa ảnh $I$ về $224^2$, trích xuất đặc trưng $V \gets \text{ViT}_{\phi_v}(I)$.
+\State Khởi tạo nhiễu $x_{t_1} \sim \mathcal{N}(0, I)$ cho 24 vị trí; chọn dãy thời điểm giảm dần $t_1 > \dots > t_K$.
+\For{$k = 1, \dots, K$}
+    \State Dự đoán $\hat{x}_0$ cho cả câu theo công thức~\eqref{eq:ladic-cfg}.
+    \State \textbf{Nếu} $k = K/2$ (lần đầu): áp dụng Back\&Refine rồi quay lại $k = 1$.
+    \State \textbf{Nếu} $k < K$: tính $x_{t_{k+1}}$ từ $\hat{x}_0$ theo lịch nhiễu.
+\EndFor
+\State Giải mã song song mọi vị trí: $\hat{Y} \gets \text{LM-head}(\text{BERT}_{\text{trên}}(\hat{x}_0))$, chọn từ có xác suất cao nhất.
+\State Hậu xử lý: bỏ \texttt{[PAD]} và token đặc biệt $\rightarrow \hat{Y}$.
+\end{algorithmic}
+\end{algorithm}
+
+Chi phí suy luận của LaDiC phụ thuộc số bước $K$ thay vì số từ $T$, nên người dùng chọn được điểm cân bằng giữa chất lượng và tốc độ (so sánh $K=5$ và $K=30$ ở Mục~\ref{sec:exp-results}). Đổi lại, mô hình chỉ sinh câu ngắn kiểu COCO và không điều khiển được bằng câu lệnh. Hướng mở rộng như LLaDA-V~\cite{you2026lladav} kết hợp khuếch tán mặt nạ rời rạc với tinh chỉnh theo chỉ dẫn thị giác để khắc phục điểm này.
+
 \subsection{Chiến lược huấn luyện thích nghi sang miền dữ liệu khác (Domain Adaptation)}
 \label{sec:method-domain}
 
@@ -654,11 +709,6 @@ Kịch bản miền đích & Dữ liệu cần chuẩn bị & Thành phần cậ
 \bottomrule
 \end{tabular}
 \end{table*}
-
-\subsection{Khung định vị mở rộng cho Mô hình Khuếch tán (Diffusion)}
-\label{sec:method-diffusion}
-
-Trong phạm vi ưu tiên hiện tại của đồ án là hai trụ cột tự hồi quy BLIP-2 và LLaVA, nhánh thứ ba trong tên đề tài --- \textbf{Mô hình khuếch tán cho sinh chú thích ảnh (Diffusion Captioning)} --- được định vị gọn như phần mở rộng kế tiếp ở Công đoạn 3. Khác với giải mã tuần tự từng từ $y_1 \rightarrow \dots \rightarrow y_T$ có độ trễ $\mathcal{O}(T)$, đại diện tiêu biểu là LaDiC~\cite{wang2024ladic} ánh xạ chuỗi token văn bản rời rạc sang không gian nhúng liên tục, thêm nhiễu dần ở chiều thuận và học mạng Transformer khử nhiễu song song toàn bộ câu $Y_K \rightarrow Y_{K-1} \rightarrow \dots \rightarrow Y_0$ có điều kiện trên đặc trưng ảnh $V$. Hướng phát triển mới nhất kết hợp khuếch tán mặt nạ rời rạc với tinh chỉnh chỉ dẫn thị giác như LLaDA-V~\cite{you2026lladav}. Dù giàu tiềm năng tăng tốc song song và sửa lỗi hai chiều toàn câu, hướng này hiện vẫn cần nhiều bước khử nhiễu lặp và có độ trôi chảy câu dài kém ổn định hơn VLM/MLLM tự hồi quy, sẽ được triển khai thực nghiệm chi tiết ở giai đoạn sau của đồ án.
 
 
 %% =====================================================================
@@ -730,7 +780,7 @@ Hệ thống đánh giá trong báo cáo kết hợp đồng thời hai nhóm ch
 Một sai lầm phổ biến trong đánh giá Image Captioning là áp dụng máy móc độ đo truyền thống mà không xét sự tương thích với hàm mất mát lúc học (\emph{``học một đằng, đánh giá một nẻo''}):
 \begin{enumerate}
     \item \textbf{Lệch pha độ dài giữa Cross-Entropy ($\mathcal{L}_{\text{XE}}$) trên nhãn dài và CIDEr:} Cả BLIP-2 và LLaVA-1.5 đều tối ưu hàm Cross-Entropy mức từ ($\mathcal{L}_{\text{LM}}$ / $\mathcal{L}_{\text{LLaVA}}$), ép phân phối độ dài và từ vựng của câu sinh bám sát dữ liệu huấn luyện. Vì BLIP-2 tinh chỉnh trên nhãn COCO ($\sim$10,4 từ), câu sinh có độ dài trung bình \textbf{9,6 từ} khớp khít với CIDEr (đạt \textbf{146,0}, thậm chí cao hơn điểm đồng thuận giữa chính các câu người viết là 87,6~\cite{sarto2025evaluation}). Ngược lại, LLaVA-1.5 học trên mô tả chi tiết của GPT-4 nên khi dùng prompt mặc định sẽ sinh đoạn văn trung bình \textbf{49,5 từ}: lúc chấm với câu tham chiếu ngắn COCO, cơ chế phạt chênh lệch độ dài và tỷ lệ $n$-gram của CIDEr kéo điểm sụp đổ xuống \textbf{0,3}~\cite{sarto2025evaluation} dù câu mô tả chi tiết hơn.
-    \item \textbf{Hàm mất mát hai thành phần của LaDiC:} LaDiC tối ưu $\mathcal{L} = \mathcal{L}_{\text{latent}} + \lambda\,\mathcal{L}_{\text{caption}}$ với $\lambda = 0{,}2$~\cite{wang2024ladic}. $\mathcal{L}_{\text{latent}}$ là sai số bình phương giữa biểu diễn câu dự đoán $\hat{x}_0$ và biểu diễn câu thật $x_0$ trong không gian BERT, nên không gắn trực tiếp với độ đo $n$-gram. $\mathcal{L}_{\text{caption}}$ là Cross-Entropy trên từng vị trí từ, kéo câu sinh về đúng từ vựng của nhãn COCO. Thí nghiệm loại bỏ thành phần trong bài báo cho thấy thêm $\mathcal{L}_{\text{caption}}$ làm CIDEr tăng từ 59,1 lên 76,3 (tập con COCO, 5 bước). Do nhãn học và câu tham chiếu cùng kiểu, CIDEr là độ đo phù hợp với LaDiC, giống BLIP-2 và khác LLaVA.
+    \item \textbf{Hàm mất mát hai thành phần của LaDiC:} Trong công thức~\eqref{eq:ladic-loss}, $\mathcal{L}_{\text{latent}}$ là sai số bình phương giữa biểu diễn câu dự đoán $\hat{x}_0$ và biểu diễn câu thật $x_0$ trong không gian BERT, nên không gắn trực tiếp với độ đo $n$-gram. $\mathcal{L}_{\text{caption}}$ là Cross-Entropy trên từng vị trí từ, kéo câu sinh về đúng từ vựng của nhãn COCO. Thí nghiệm loại bỏ thành phần trong bài báo cho thấy thêm $\mathcal{L}_{\text{caption}}$ làm CIDEr tăng từ 59,1 lên 76,3 (tập con COCO, 5 bước)~\cite{wang2024ladic}. Do nhãn học và câu tham chiếu cùng kiểu, CIDEr là độ đo phù hợp với LaDiC, giống BLIP-2 và khác LLaVA.
     \item \textbf{Tương thích của độ đo đa phương thức hiện đại:} Hàm mất mát tương phản $\mathcal{L}_{\text{ITC}}$ (trong BLIP-2) hay việc căn chỉnh trực tiếp đặc trưng CLIP ViT (trong LLaVA) tương đồng về bản chất với các độ đo nhúng ảnh--chữ không phụ thuộc tham chiếu ngắn như CLIP-S, PAC-S++ và BRIDGE. Nhờ đó, trên bảng kết quả của Sarto và cộng sự~\cite{sarto2025evaluation}, các độ đo này phản ánh đúng chất lượng mô tả dài của LLaVA-1.5 mà không bị thiên lệch độ dài như CIDEr.
     \item \textbf{Đánh đổi khi tối ưu trực tiếp CIDEr bằng RL (SCST):} Như đã thấy ở Chương~\ref{sec:related}, dùng RL tối ưu trực tiếp phần thưởng CIDEr giúp đẩy cao điểm n-gram nhưng lại bóp nghẹt sự đa dạng từ vựng; ngược lại, BLIP-2 chỉ dùng Cross-Entropy kết hợp tiền huấn luyện chất lượng cao vẫn vượt trội hoàn toàn cả về CIDEr lẫn khả năng tổng quát hóa.
 \end{enumerate}
@@ -860,19 +910,20 @@ Kết quả cho thấy ba điểm:
 \label{sec:conclusion}
 
 \subsection{Kết luận}
-Báo cáo đã hoàn thành khảo sát có trọng tâm bài toán sinh câu chú thích từ ảnh (\emph{Image2Text}) theo khung tổng quát 3 công đoạn gắn với các ẩn số toán học ở từng công đoạn, hệ thống hóa tiến trình phát triển từ mạng CNN--RNN truyền thống đến thế hệ mô hình nền tảng hiện đại, và đi sâu phân tích hai đại diện tiêu biểu cho bài toán Image Captioning là \textbf{BLIP-2} và \textbf{LLaVA / LLaVA-1.5}.
+Báo cáo đã hoàn thành khảo sát có trọng tâm bài toán sinh câu chú thích từ ảnh (\emph{Image2Text}) theo khung tổng quát 3 công đoạn gắn với các ẩn số toán học ở từng công đoạn, hệ thống hóa tiến trình phát triển từ mạng CNN--RNN truyền thống đến thế hệ mô hình nền tảng hiện đại, và đi sâu phân tích ba đại diện tiêu biểu cho bài toán Image Captioning là \textbf{BLIP-2}, \textbf{LLaVA / LLaVA-1.5} và \textbf{LaDiC}.
 
 Những kết luận cốt lõi và khuyến nghị lựa chọn kiến trúc gồm:
 \begin{itemize}
     \item \textbf{BLIP-2 (VLM với Q-Former)} là lựa chọn tối ưu khi bài toán yêu cầu \emph{câu chú thích ngắn chuẩn mực, tốc độ suy luận nhanh và chi phí huấn luyện thấp}: cơ chế đóng băng ViT + LLM cùng nút cổ chai 32 truy vấn đạt hiệu năng dẫn đầu trên MS-COCO (146,0 CIDEr) và tổng quát hóa xuất sắc sang đối tượng mới trên NoCaps (124,8 CIDEr ở miền \emph{out-of-domain}).
     \item \textbf{LLaVA / LLaVA-1.5 (MLLM theo chỉ dẫn)} là lựa chọn ưu tiên khi bài toán cần \emph{chú thích linh hoạt theo yêu cầu người dùng (từ 1 câu ngắn đến mô tả giàu chi tiết và suy luận ngữ cảnh)}: thành công đến từ dữ liệu chỉ dẫn tổng hợp chất lượng cao kết hợp câu lệnh định dạng, nhưng đòi hỏi bắt buộc phải cung cấp Chat Template cùng Prompt tường minh khi suy luận và chịu chi phí 256--576 visual tokens cùng rủi ro ảo giác chi tiết.
+    \item \textbf{LaDiC (Diffusion)} phù hợp khi cần \emph{câu ngắn kiểu COCO với độ trễ ổn định, không phụ thuộc độ dài câu}: chỉ huấn luyện trên 113K ảnh COCO, mô hình đạt 126,2 CIDEr ở 30 bước và 115,2 CIDEr ở 5 bước. Điểm yếu là chất lượng còn thấp hơn BLIP-2 và chưa điều khiển được bằng câu lệnh.
     \item \textbf{Chuyển miền hiệu quả và đánh giá đúng đắn:} Khi đưa vào miền chuyên biệt, việc kết hợp đóng băng/mở khóa chọn lọc với \textbf{LoRA/QLoRA} (và chạy lại bước căn chỉnh đặc trưng nếu đổi Visual Encoder hoặc đổi sang LLM Tiếng Việt) giúp thích nghi với nguồn lực hạn chế. Đồng thời, đánh giá MLLM sinh câu dài bắt buộc phải bổ sung độ đo học biểu diễn đa phương thức (CLIP-S, PAC-S++, BRIDGE) và độ đo ảo giác (CHAIR, ALOHa) bên cạnh CIDEr.
 \end{itemize}
 
 \subsection{Hướng phát triển tiếp theo}
 Tiếp nối kết quả khảo sát hiện tại, đồ án xác định ba hướng mở rộng cụ thể cho giai đoạn tiếp theo:
 \begin{enumerate}
-    \item \textbf{Khảo sát sâu và thực nghiệm nhánh Mô hình Khuếch tán (Diffusion Captioning):} Triển khai phân tích chi tiết cơ chế khử nhiễu song song phi tự hồi quy (như LaDiC và LLaDA-V) và đối chiếu trực tiếp tốc độ suy luận, độ đa dạng từ vựng với BLIP-2 và LLaVA nhằm hoàn thiện trọn vẹn cả ba trụ cột trong tên Đề tài 2.4.
+    \item \textbf{Mở rộng nhánh khuếch tán:} Khảo sát mô hình khuếch tán điều khiển được bằng câu lệnh như LLaDA-V, và đánh giá cả ba phương pháp trên cùng một tập ảnh với cùng bộ độ đo, gồm cả các độ đo còn thiếu của LaDiC (PAC-S++, BRIDGE).
     \item \textbf{Giảm ảo giác đối tượng và nén token thị giác cho MLLM:} Nghiên cứu các cơ chế nén token giữ chi tiết cục bộ (giảm từ 576 token xuống mức gọn nhẹ) kết hợp giải mã tương phản (\emph{contrastive decoding}) nhằm hạn chế ảo giác tổ hợp khi mô tả ảnh phức tạp.
     \item \textbf{Thử nghiệm thích nghi miền thực tế cho Tiếng Việt:} Áp dụng quy trình Domain Adaptation 3 bước đã đề xuất ở Mục~\ref{sec:method-domain} để tinh chỉnh LoRA sinh câu chú thích ảnh Tiếng Việt trên miền dữ liệu giao thông hoặc thương mại điện tử, và đánh giá song song bằng các độ đo đa phương thức hiện đại.
 \end{enumerate}
