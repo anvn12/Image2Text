@@ -250,7 +250,7 @@ Giai đoạn 4 để lại hai nút thắt: chi phí tiền huấn luyện toàn
 \subsection{So sánh các công trình theo Framework 3 công đoạn}
 \label{sec:related-comparison}
 
-Để đối chiếu đồng bộ trên khổ hai cột, 11 công trình đại diện (in đậm ở Mục~\ref{sec:related-evolution}) được so sánh qua hai bảng ghép cặp phủ trọn 7 trục tiêu chí: Bảng~\ref{tab:pipeline} phân tích \textbf{Giai đoạn, Tên công trình, Nguyên lý cốt lõi và 3 công đoạn} của Framework tổng quát (Mục~\ref{sec:intro-problem}); Bảng~\ref{tab:contrib} đối chiếu \textbf{Hiệu suất (Tập dữ liệu / Độ đo / Kết quả \& Quy mô tham số), Đóng góp chính và Hạn chế -- Hướng phát triển}.
+Để đối chiếu đồng bộ trên khổ hai cột, 11 công trình đại diện (in đậm ở Mục~\ref{sec:related-evolution}) được so sánh qua hai bảng ghép cặp phủ trọn 7 trục tiêu chí: Bảng~\ref{tab:pipeline} phân tích \textbf{Giai đoạn, Tên công trình, Nguyên lý cốt lõi và 3 công đoạn} của Framework tổng quát (Mục~\ref{sec:intro-problem}); Bảng~\ref{tab:contrib} đối chiếu \textbf{Hiệu suất (Tập dữ liệu / Độ đo / Kết quả \& Quy mô tham số), Đóng góp chính và Hạn chế -- Hướng phát triển}. Số liệu trong Bảng~\ref{tab:contrib} tổng hợp từ~\cite{stefanini2023showtotell,li2023blip2,liu2024llava15,wang2024ladic,sarto2025evaluation}.
 
 \begin{table*}[t]
 \centering
@@ -283,7 +283,7 @@ GĐ & Tên công trình & Nguyên lý cốt lõi & CĐ 1: Mã hóa ($f_{\phi_v}$
 
 \begin{table*}[t]
 \centering
-\caption{So sánh hiệu suất (Tập dữ liệu / Độ đo / Kết quả \& Quy mô tham số), Đóng góp chính và Hạn chế -- Hướng phát triển của 11 công trình đại diện (đồng bộ hàng theo Bảng~\ref{tab:pipeline}). Số liệu tổng hợp từ~\cite{stefanini2023showtotell,li2023blip2,liu2024llava15,wang2024ladic,sarto2025evaluation}; B-4 = BLEU-4, C = CIDEr.}
+\caption{So sánh hiệu suất (Tập dữ liệu / Độ đo / Kết quả \& Quy mô tham số), Đóng góp chính và Hạn chế -- Hướng phát triển của 11 công trình đại diện (đồng bộ hàng theo Bảng~\ref{tab:pipeline}). B-4 = BLEU-4, C = CIDEr.}
 \label{tab:contrib}
 \footnotesize
 \setlength{\tabcolsep}{3.5pt}
@@ -661,19 +661,30 @@ Trong phạm vi ưu tiên hiện tại của đồ án là hai trụ cột tự 
 \subsection{Mục đích thử nghiệm và môi trường cài đặt}
 \label{sec:exp-setup}
 
-Thực nghiệm được thiết kế xoay quanh ba mục tiêu trọng tâm của bài toán Image Captioning:
+Thực nghiệm được thiết kế xoay quanh bốn mục tiêu của bài toán Image Captioning:
 \begin{enumerate}
     \item Kiểm chứng chất lượng sinh chú thích ngắn chuẩn mực (in-domain) và khả năng tổng quát hóa sang đối tượng mới (out-of-domain) của BLIP-2 so với các thế hệ trước;
     \item Đánh giá khả năng điều khiển độ dài, mức độ chi tiết theo câu lệnh (\emph{prompt}) của LLaVA / LLaVA-1.5, đồng thời làm rõ sự sụp đổ của độ đo $n$-gram truyền thống trên câu mô tả dài;
-    \item Đối chiếu sự đánh đổi giữa chất lượng mô tả, độ nhạy ảo giác đối tượng và độ phức tạp tính toán (số tham số huấn luyện, số visual tokens và tài nguyên suy luận).
+    \item Đối chiếu sự đánh đổi giữa chất lượng mô tả và độ phức tạp tính toán (số tham số huấn luyện, số visual tokens và tài nguyên suy luận);
+    \item Xác định vị trí của giải mã khuếch tán (LaDiC) so với các mô hình tự hồi quy, và mức chất lượng mất đi khi giảm số bước khử nhiễu $K$ để tăng tốc.
 \end{enumerate}
+Ảo giác đối tượng chỉ được phân tích định tính qua các ca thất bại, chưa đo bằng độ đo riêng.
 
-Để minh họa quy trình vận hành thực tế đã trình bày ở Mục~\ref{sec:method-blip2}--\ref{sec:method-llava}, nhóm xây dựng kịch bản thực nghiệm Python mã nguồn mở (\texttt{experiments/demo\_captioning.py}) sử dụng thư viện \texttt{PyTorch} và HuggingFace \texttt{transformers} trên hai checkpoint công khai đại diện: \texttt{\small Salesforce/blip2-\allowbreak opt-2.7b} (truyền tiền tố \emph{``a photo of''}, giải mã Beam Search $B=5$) và \texttt{\small llava-hf/llava-1.5-\allowbreak 7b-hf} (đóng gói đúng Chat Template kèm hai câu lệnh prompt ngắn và chi tiết, giải mã tham lam $\tau=0$). Kịch bản hỗ trợ nạp trọng số FP16 hoặc lượng tử hóa 4-bit (\texttt{bitsandbytes}), cho phép chạy minh họa trực tiếp trên 1 GPU phổ thông (12--16GB VRAM) và tự động đo độ trễ suy luận cùng độ dài câu sinh.
+Các mục tiêu này được trả lời bằng hai nguồn số liệu. Kết quả định lượng ở Bảng~\ref{tab:exp-coco} và Bảng~\ref{tab:exp-nocaps-cost} trích từ các bài báo gốc. Kết quả chạy minh họa ở Bảng~\ref{tab:exp-demo} do nhóm tự đo.
+
+Để minh họa quy trình suy luận ở Chương~\ref{sec:method}, nhóm viết kịch bản Python \texttt{experiments/demo\_captioning.py} dùng \texttt{PyTorch} và HuggingFace \texttt{transformers}, chạy ba mô hình qua cùng một giao diện:
+\begin{itemize}
+    \item \textbf{LaDiC}~\cite{wang2024ladic}: trọng số do tác giả công bố, chạy với $K = 5$, $10$ và $34$ bước khử nhiễu. Nhóm viết lại phần suy luận theo mã nguồn của tác giả. Mã nguồn này khác bài báo ở ít nhất ba điểm: bộ giải mã văn bản chỉ gồm \texttt{lm\_head}, lịch nhiễu là tuyến tính thay vì cosine, và bước Back\&Refine bị tắt. Ngoài ra, nhóm chỉ sinh một mẫu với một seed cố định, còn bài báo chọn câu theo tiêu chí Minimum Bayes Risk. Vì vậy, kết quả chạy của nhóm không dùng để kiểm chứng điểm số trong bài báo.
+    \item \textbf{BLIP-2}: checkpoint \texttt{\small Salesforce/blip2-\allowbreak flan-t5-xl-\allowbreak coco} đã tinh chỉnh trên COCO, tiền tố \emph{``a photo of''}, giải mã Beam Search $B=5$.
+    \item \textbf{LLaVA-1.5}: checkpoint \texttt{\small llava-hf/llava-1.5-\allowbreak 7b-hf}, đúng Chat Template, hai câu lệnh (ngắn và chi tiết), giải mã tham lam.
+\end{itemize}
+
+Nhóm đo trên Google Colab với một GPU NVIDIA A100 40GB, dùng Python 3.13, PyTorch 2.14.1 và thư viện Transformers 5.27.1. BLIP-2 và LLaVA-1.5 chạy ở \texttt{bfloat16}, LaDiC ở \texttt{float32} như bản gốc. Mỗi mô hình được chạy nháp một lần trước khi đo để độ trễ không gồm chi phí khởi động. Trên GPU dưới 20 GB VRAM, kịch bản tự nạp LLaVA-1.5 ở dạng lượng tử hóa 4-bit (\texttt{bitsandbytes}).
 
 \subsection{Tập dữ liệu học, tập kiểm thử và các thách thức}
 \label{sec:exp-datasets}
 
-Bảng~\ref{tab:datasets} đặc tả quy mô, công tác gán nhãn, tiêu chí xây dựng và thách thức cốt lõi của hai nhóm dữ liệu trọng tâm trong báo cáo: nhóm dữ liệu huấn luyện nền tảng của BLIP-2 và LLaVA, cùng ba bộ dữ liệu đánh giá có đối chiếu định lượng ở Mục~\ref{sec:exp-results}.
+Bảng~\ref{tab:datasets} đặc tả quy mô, công tác gán nhãn, tiêu chí xây dựng và thách thức cốt lõi của hai nhóm dữ liệu trọng tâm trong báo cáo: nhóm dữ liệu huấn luyện của BLIP-2, LLaVA và LaDiC, cùng ba bộ dữ liệu đánh giá có đối chiếu định lượng ở Mục~\ref{sec:exp-results}.
 
 \begin{table*}[t]
 \centering
@@ -689,6 +700,7 @@ Tập dữ liệu & Quy mô mẫu & Công tác đánh nhãn \& Tiêu chí xây d
 \textbf{Kho tiền huấn luyện BLIP-2}~\cite{li2023blip2} & 129M ảnh (COCO, VG~\cite{krishna2017visualgenome}, CC3M/12M~\cite{sharma2018cc3m}, SBU, LAION-115M~\cite{schuhmann2021laion}) & Kết hợp nhãn thủ công với \texttt{alt-text} web được làm sạch bằng \textbf{CapFilt}~\cite{li2022blip} (sinh 10 câu $\rightarrow$ CLIP giữ Top-2); ưu tiên độ phủ khái niệm rộng. & Nhiễu mô tả web lệch nội dung ảnh, câu ngắn ít chi tiết không gian và thiên lệch ngôn ngữ tiếng Anh. \\
 \textbf{CC-595K / LCS-558K} (LLaVA S1)~\cite{liu2023llava,liu2024llava15} & 595K (v1.0) / 558K (v1.5) cặp ảnh--chú thích & Lọc cân bằng tần suất cụm danh từ từ CC3M (loại $<3$, cắt $>100$) hoặc dùng nhãn BLIP; định dạng hội thoại 1 lượt. & Cân bằng độ phủ khái niệm đuôi dài với chi phí căn chỉnh gọn nhẹ chỉ qua tầng chiếu $W$/MLP. \\
 \textbf{LLaVA-Instruct} (LLaVA S2)~\cite{liu2023llava,liu2024llava15} & 158K (23K mô tả chi tiết) / 665K (v1.5, gồm 22K TextCaps~\cite{sidorov2020textcaps}) & Text-only GPT-4 sinh từ 5 câu COCO và tọa độ khung bao; bản v1.5 trộn dữ liệu học thuật kèm câu lệnh định dạng ngắn/dài. & Nguy cơ suy diễn vượt nội dung ảnh do GPT-4 không quan sát trực tiếp điểm ảnh; cần kiểm soát độ dài và tính trung thực. \\
+\textbf{COCO Karpathy train} (LaDiC)~\cite{wang2024ladic} & 113.287 ảnh, 5 câu/ảnh & Nhãn là các câu do người viết của COCO, không dùng dữ liệu web hay nhãn tổng hợp. Bộ mã hóa ảnh (BLIP-base) và không gian văn bản (BERT-base) lấy từ mô hình đã tiền huấn luyện. & Ít hơn kho BLIP-2 khoảng 1.000 lần, chỉ phủ khái niệm của COCO; độ dài câu thay đổi nên mô hình khuếch tán phải tự học vị trí kết thúc câu. \\
 \midrule
 \multicolumn{4}{@{}l}{\textit{Nhóm 2: Tập dữ liệu đánh giá chuẩn (Benchmark)}} \\
 \textbf{MS-COCO}~\cite{lin2014coco} (Karpathy~\cite{karpathy2015deep}) & 113.287 train / 5.000 val / 5.000 test (80 lớp) & Crowdsourcing (Amazon Mechanical Turk), 5 câu/ảnh; mô tả khách quan nội dung chính, không suy diễn tên riêng ($\sim$10,4 từ/câu). & Cảnh đông vật thể bị che khuất (\emph{clutter/occlusion}), đếm số lượng và tương tác đa đối tượng; trục đối chiếu chung của mọi thế hệ mô hình. \\
@@ -698,7 +710,7 @@ Tập dữ liệu & Quy mô mẫu & Công tác đánh nhãn \& Tiêu chí xây d
 \end{tabular}
 \end{table*}
 
-Sự tương phản giữa hai chiến lược xây dựng dữ liệu học lý giải trực tiếp đặc trưng đầu ra của từng mô hình: BLIP-2 tối ưu độ phủ khái niệm ngắn trên quy mô 129M ảnh, trong khi LLaVA ưu tiên phân phối khái niệm cân bằng ở Giai đoạn 1 và cấu trúc mô tả đa dạng theo câu lệnh ở Giai đoạn 2.
+Khác biệt về dữ liệu học giải thích đặc trưng đầu ra của từng mô hình: BLIP-2 tối ưu độ phủ khái niệm ngắn trên quy mô 129M ảnh, trong khi LLaVA ưu tiên phân phối khái niệm cân bằng ở Giai đoạn 1 và cấu trúc mô tả đa dạng theo câu lệnh ở Giai đoạn 2. LaDiC chỉ học từ câu COCO nên sinh câu ngắn cùng kiểu với câu tham chiếu và không điều khiển được bằng câu lệnh.
 
 \subsection{Độ đo đánh giá và mối liên hệ với hàm mất mát}
 \label{sec:exp-metrics}
@@ -706,14 +718,15 @@ Sự tương phản giữa hai chiến lược xây dựng dữ liệu học lý
 \subsubsection{Độ đo chất lượng chú thích và độ phức tạp tính toán}
 Hệ thống đánh giá trong báo cáo kết hợp đồng thời hai nhóm chỉ số:
 \begin{itemize}
-    \item \textbf{Độ đo chất lượng câu chú thích:} (i) Nhóm truyền thống dựa trên câu tham chiếu gồm \textbf{BLEU-4}~\cite{papineni2002bleu}, \textbf{METEOR}~\cite{banerjee2005meteor}, \textbf{CIDEr}~\cite{vedantam2015cider} (đo độ tương đồng cosine TF-IDF của các $n$-gram nhằm đề cao từ ngữ đồng thuận giữa 5 câu người viết) và \textbf{SPICE}~\cite{anderson2016spice} (khớp đồ thị mệnh đề đối tượng--thuộc tính--quan hệ); (ii) Nhóm học biểu diễn đa phương thức hiện đại đo trực tiếp độ khớp ngữ nghĩa ảnh--văn bản gồm \textbf{CLIP-S}~\cite{hessel2021clipscore}, \textbf{PAC-S++}~\cite{sarto2024pacspp} và \textbf{BRIDGE}~\cite{sarto2024bridge}; (iii) Nhóm đánh giá ảo giác và suy luận gồm \textbf{CHAIR}~\cite{rohrbach2018chair}, \textbf{ALOHa}~\cite{petryk2024aloha} và điểm chấm tương đối bằng GPT-4 trên LLaVA-Bench (cùng các kiểm định độ nhạy ảo giác của độ đo trong~\cite{sarto2025evaluation}).
-    \item \textbf{Độ đo độ phức tạp tính toán:} Gồm tổng số tham số, số tham số huấn luyện (\emph{\#Trainable}), số token thị giác $M$ nạp vào LLM (quyết định độ phức tạp tự chú ý bậc hai $\mathcal{O}((M+L)^2)$ và bộ nhớ KV-cache), dung lượng VRAM suy luận và chi phí ngày--GPU huấn luyện.
+    \item \textbf{Độ đo chất lượng câu chú thích:} (i) Nhóm truyền thống dựa trên câu tham chiếu gồm \textbf{BLEU-4}~\cite{papineni2002bleu}, \textbf{METEOR}~\cite{banerjee2005meteor}, \textbf{CIDEr}~\cite{vedantam2015cider} (đo độ tương đồng cosine TF-IDF của các $n$-gram nhằm đề cao từ ngữ đồng thuận giữa 5 câu người viết) và \textbf{SPICE}~\cite{anderson2016spice} (khớp đồ thị mệnh đề đối tượng--thuộc tính--quan hệ); (ii) Nhóm học biểu diễn đa phương thức hiện đại đo trực tiếp độ khớp ngữ nghĩa ảnh--văn bản gồm \textbf{CLIP-S}~\cite{hessel2021clipscore}, \textbf{PAC-S++}~\cite{sarto2024pacspp} và \textbf{BRIDGE}~\cite{sarto2024bridge}; (iii) Nhóm đánh giá ảo giác và suy luận gồm \textbf{CHAIR}~\cite{rohrbach2018chair}, \textbf{ALOHa}~\cite{petryk2024aloha} và điểm chấm tương đối bằng GPT-4 trên LLaVA-Bench (cùng các kiểm định độ nhạy ảo giác của độ đo trong~\cite{sarto2025evaluation}); CHAIR và ALOHa được giới thiệu để tham khảo, báo cáo chưa có số đo.
+    \item \textbf{Độ đo độ phức tạp tính toán:} Gồm tổng số tham số, số tham số huấn luyện (\emph{\#Trainable}), số token thị giác $M$ nạp vào LLM (quyết định độ phức tạp tự chú ý bậc hai $\mathcal{O}((M+L)^2)$ và bộ nhớ KV-cache), dung lượng VRAM suy luận và chi phí ngày--GPU huấn luyện. Với mô hình khuếch tán, chi phí suy luận tỷ lệ với số bước khử nhiễu $K$ thay vì số từ $T$, nên cần báo cáo thêm $K$ và độ trễ mỗi ảnh.
 \end{itemize}
 
 \subsubsection{Mối liên hệ giữa hàm mất mát và độ đo đánh giá}
 Một sai lầm phổ biến trong đánh giá Image Captioning là áp dụng máy móc độ đo truyền thống mà không xét sự tương thích với hàm mất mát lúc học (\emph{``học một đằng, đánh giá một nẻo''}):
 \begin{enumerate}
-    \item \textbf{Lệch pha độ dài giữa Cross-Entropy ($\mathcal{L}_{\text{XE}}$) trên nhãn dài và CIDEr:} Cả BLIP-2 và LLaVA-1.5 đều tối ưu hàm Cross-Entropy mức từ ($\mathcal{L}_{\text{LM}}$ / $\mathcal{L}_{\text{LLaVA}}$), ép phân phối độ dài và từ vựng của câu sinh bám sát dữ liệu huấn luyện. Vì BLIP-2 tinh chỉnh trên nhãn COCO ($\sim$10,4 từ), câu sinh có độ dài trung bình \textbf{9,6 từ} khớp khít với CIDEr (đạt \textbf{146,0}, thậm chí cao hơn điểm đồng thuận giữa chính các câu người viết là 87,6). Ngược lại, LLaVA-1.5 học trên mô tả chi tiết của GPT-4 nên khi dùng prompt mặc định sẽ sinh đoạn văn trung bình \textbf{49,5 từ}: lúc chấm với câu tham chiếu ngắn COCO, cơ chế phạt chênh lệch độ dài và tỷ lệ $n$-gram của CIDEr kéo điểm sụp đổ xuống \textbf{0,3}~\cite{sarto2025evaluation} dù nội dung mô tả chính xác và chi tiết hơn nhiều!
+    \item \textbf{Lệch pha độ dài giữa Cross-Entropy ($\mathcal{L}_{\text{XE}}$) trên nhãn dài và CIDEr:} Cả BLIP-2 và LLaVA-1.5 đều tối ưu hàm Cross-Entropy mức từ ($\mathcal{L}_{\text{LM}}$ / $\mathcal{L}_{\text{LLaVA}}$), ép phân phối độ dài và từ vựng của câu sinh bám sát dữ liệu huấn luyện. Vì BLIP-2 tinh chỉnh trên nhãn COCO ($\sim$10,4 từ), câu sinh có độ dài trung bình \textbf{9,6 từ} khớp khít với CIDEr (đạt \textbf{146,0}, thậm chí cao hơn điểm đồng thuận giữa chính các câu người viết là 87,6~\cite{sarto2025evaluation}). Ngược lại, LLaVA-1.5 học trên mô tả chi tiết của GPT-4 nên khi dùng prompt mặc định sẽ sinh đoạn văn trung bình \textbf{49,5 từ}: lúc chấm với câu tham chiếu ngắn COCO, cơ chế phạt chênh lệch độ dài và tỷ lệ $n$-gram của CIDEr kéo điểm sụp đổ xuống \textbf{0,3}~\cite{sarto2025evaluation} dù câu mô tả chi tiết hơn.
+    \item \textbf{Hàm mất mát hai thành phần của LaDiC:} LaDiC tối ưu $\mathcal{L} = \mathcal{L}_{\text{latent}} + \lambda\,\mathcal{L}_{\text{caption}}$ với $\lambda = 0{,}2$~\cite{wang2024ladic}. $\mathcal{L}_{\text{latent}}$ là sai số bình phương giữa biểu diễn câu dự đoán $\hat{x}_0$ và biểu diễn câu thật $x_0$ trong không gian BERT, nên không gắn trực tiếp với độ đo $n$-gram. $\mathcal{L}_{\text{caption}}$ là Cross-Entropy trên từng vị trí từ, kéo câu sinh về đúng từ vựng của nhãn COCO. Thí nghiệm loại bỏ thành phần trong bài báo cho thấy thêm $\mathcal{L}_{\text{caption}}$ làm CIDEr tăng từ 59,1 lên 76,3 (tập con COCO, 5 bước). Do nhãn học và câu tham chiếu cùng kiểu, CIDEr là độ đo phù hợp với LaDiC, giống BLIP-2 và khác LLaVA.
     \item \textbf{Tương thích của độ đo đa phương thức hiện đại:} Hàm mất mát tương phản $\mathcal{L}_{\text{ITC}}$ (trong BLIP-2) hay việc căn chỉnh trực tiếp đặc trưng CLIP ViT (trong LLaVA) tương đồng về bản chất với các độ đo nhúng ảnh--chữ không phụ thuộc tham chiếu ngắn như CLIP-S, PAC-S++ và BRIDGE. Nhờ đó, trên bảng kết quả của Sarto và cộng sự~\cite{sarto2025evaluation}, các độ đo này phản ánh đúng chất lượng mô tả dài của LLaVA-1.5 mà không bị thiên lệch độ dài như CIDEr.
     \item \textbf{Đánh đổi khi tối ưu trực tiếp CIDEr bằng RL (SCST):} Như đã thấy ở Chương~\ref{sec:related}, dùng RL tối ưu trực tiếp phần thưởng CIDEr giúp đẩy cao điểm n-gram nhưng lại bóp nghẹt sự đa dạng từ vựng; ngược lại, BLIP-2 chỉ dùng Cross-Entropy kết hợp tiền huấn luyện chất lượng cao vẫn vượt trội hoàn toàn cả về CIDEr lẫn khả năng tổng quát hóa.
 \end{enumerate}
@@ -722,69 +735,99 @@ Một sai lầm phổ biến trong đánh giá Image Captioning là áp dụng m
 \label{sec:exp-results}
 
 \subsubsection{Hiệu năng định lượng trên MS-COCO, NoCaps và LLaVA-Bench}
-Bảng~\ref{tab:exp-coco} tổng hợp kết quả đánh giá thống nhất trên tập kiểm thử COCO Karpathy trích từ khảo sát IJCAI 2025~\cite{sarto2025evaluation}, đặt các thế hệ mô hình truyền thống cạnh BLIP-2 và LLaVA-1.5 ở cả hai chế độ prompt (ngắn và mặc định chi tiết). Bảng~\ref{tab:exp-nocaps-cost} đối chiếu tiếp khả năng tổng quát hóa đối tượng mới trên NoCaps~\cite{li2023blip2}, chất lượng mô tả chi tiết trên LLaVA-Bench~\cite{liu2023llava} và chi phí tham số/token của các cấu hình.
+Bảng~\ref{tab:exp-coco} so sánh ba phương pháp trọng tâm với các mô hình trước đó trên tập kiểm thử COCO Karpathy. Số liệu của LaDiC lấy từ bài báo gốc~\cite{wang2024ladic}, các dòng còn lại lấy từ khảo sát IJCAI 2025~\cite{sarto2025evaluation}. CLIP-S của LaDiC đã chia 100 để cùng thang đo và chỉ nên xem là tham khảo, vì hai nguồn tính độ đo này hơi khác nhau: cùng mô hình Show and Tell, khảo sát báo cáo 0,715 còn bài báo LaDiC báo cáo 0,697. Bảng~\ref{tab:exp-nocaps-cost} đối chiếu tiếp khả năng tổng quát hóa đối tượng mới trên NoCaps cùng chi phí tham số/token~\cite{li2023blip2}, và chất lượng mô tả chi tiết trên LLaVA-Bench~\cite{liu2023llava}. LaDiC không có trong Bảng~\ref{tab:exp-nocaps-cost} vì bài báo gốc không đánh giá trên hai tập này. Bài báo SimVLM không nêu độ phân giải ảnh dùng khi sinh chú thích nên cột $M$ để trống.
 
 \begin{table*}[t]
 \centering
-\caption{Đánh giá thống nhất trên tập kiểm thử COCO Karpathy qua cả nhóm độ đo $n$-gram có tham chiếu và độ đo ngữ nghĩa đa phương thức hiện đại (nguồn: Sarto và cộng sự, IJCAI 2025~\cite{sarto2025evaluation}). Cột \emph{Độ dài} là số từ trung bình/câu chú thích.}
+\caption{Kết quả trên tập kiểm thử COCO Karpathy. \emph{Độ dài} là số từ trung bình mỗi câu; ``--'' là chưa có số liệu công bố; in đậm là cao nhất mỗi cột.}
 \label{tab:exp-coco}
 \footnotesize
 \begin{tabular}{@{}lrrrrrrrr@{}}
 \toprule
 Mô hình & Độ dài & B-4 & METEOR & CIDEr & CLIP-S & RefCLIP-S & PAC-S++ & BRIDGE \\
 \midrule
-Show and Tell~\cite{vinyals2015show} & 9,1 & 31,4 & 25,0 & 97,2 & 0,715 & 0,792 & 0,654 & 0,788 \\
-Up-Down~\cite{anderson2018updown} & 9,5 & 36,7 & 27,9 & 122,7 & 0,740 & 0,813 & 0,680 & 0,821 \\
-$\mathcal{M}^2$ Transformer~\cite{cornia2020m2} & 9,7 & 39,1 & 29,2 & 131,2 & 0,757 & 0,824 & 0,699 & 0,841 \\
+Show and Tell~\cite{vinyals2015show} & 9,1 & 31,4 & 25,0 & 97,2 & 0,715 & 0,779 & 0,654 & 0,788 \\
+Up-Down~\cite{anderson2018updown} & 9,5 & 36,7 & 27,9 & 122,7 & 0,740 & 0,804 & 0,680 & 0,821 \\
+$\mathcal{M}^2$ Transformer~\cite{cornia2020m2} & 9,7 & 39,1 & 29,2 & 131,2 & 0,757 & 0,813 & 0,699 & 0,841 \\
 VinVL~\cite{zhang2021vinvl} & 10,0 & 41,0 & 31,1 & 140,9 & 0,784 & 0,836 & 0,715 & 0,865 \\
 \midrule
-\textbf{BLIP-2} (FlanT5-XL, FT COCO)~\cite{li2023blip2} & \textbf{9,6} & \textbf{43,8} & 31,7 & \textbf{146,0} & 0,782 & \textbf{0,838} & 0,719 & 0,868 \\
-InstructBLIP (Vicuna-7B, prompt ngắn)~\cite{dai2023instructblip} & 10,2 & 41,2 & \textbf{31,8} & 142,2 & 0,786 & 0,836 & 0,721 & 0,871 \\
+\textbf{BLIP-2} (FlanT5-XL, FT COCO)~\cite{li2023blip2} & 9,6 & \textbf{43,8} & \textbf{31,7} & \textbf{146,0} & 0,782 & \textbf{0,838} & 0,719 & 0,868 \\
 \textbf{LLaVA-1.5} (Vicuna-7B, prompt ngắn)~\cite{liu2024llava15} & 14,5 & 8,1 & 28,0 & 69,6 & 0,785 & 0,828 & 0,707 & 0,867 \\
 \textbf{LLaVA-1.5} (Vicuna-7B, prompt mặc định)~\cite{liu2024llava15} & 49,5 & 8,3 & 23,0 & 0,3 & \textbf{0,813} & 0,808 & \textbf{0,722} & \textbf{0,898} \\
-\midrule
-Con người (\emph{Humans}, 1 câu đối chiếu 4 câu còn lại) & 10,4 & -- & 24,1 & 87,6 & 0,782 & 0,822 & 0,710 & 0,856 \\
+\textbf{LaDiC} (5 bước khử nhiễu)~\cite{wang2024ladic} & -- & 35,1 & 27,4 & 115,2 & 0,771 & -- & -- & -- \\
+\textbf{LaDiC} (30 bước khử nhiễu)~\cite{wang2024ladic} & -- & 38,2 & 29,5 & 126,2 & 0,773 & -- & -- & -- \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
 \begin{table*}[t]
 \centering
-\caption{Đối chiếu (a) khả năng tổng quát hóa ngoài miền trên NoCaps (zero-shot validation sau fine-tune COCO) cùng chi phí tham số/token thị giác~\cite{li2023blip2} và (b) chất lượng mô tả chi tiết--suy luận trên LLaVA-Bench (điểm tương đối theo GPT-4, \%)~\cite{liu2023llava}.}
+\caption{Đối chiếu (a) khả năng tổng quát hóa ngoài miền trên NoCaps cùng chi phí tham số/token thị giác và (b) chất lượng mô tả chi tiết--suy luận trên LLaVA-Bench (điểm tương đối theo GPT-4, \%). Cột \emph{All} của (b) gồm cả nhóm câu hỏi hội thoại.}
 \label{tab:exp-nocaps-cost}
 \footnotesize
-\begin{tabular}{@{}lrrrrrr|lrrr@{}}
+\begin{tabular}{@{}lrrrrrr|llrrr@{}}
 \toprule
-\multicolumn{7}{c|}{\textbf{(a) NoCaps Zero-shot (CIDEr / SPICE) \& Chi phí tính toán}} & \multicolumn{4}{c}{\textbf{(b) LLaVA-Bench (In-the-Wild \& COCO, \%)}} \\
-\cmidrule(lr){1-7}\cmidrule(lr){8-11}
-Mô hình & Trainable & $M$ & In & Near & Out & All (S) & Mô hình & Detail & Reason. & All \\
+\multicolumn{7}{c|}{\textbf{(a) NoCaps Zero-shot (CIDEr / SPICE) \& Chi phí tính toán}} & \multicolumn{5}{c}{\textbf{(b) LLaVA-Bench (\%)}} \\
+\cmidrule(lr){1-7}\cmidrule(lr){8-12}
+Mô hình & Trainable & $M$ & In & Near & Out & All (S) & Tập & Mô hình & Detail & Reason. & All \\
 \midrule
-VinVL~\cite{zhang2021vinvl} & 345M & Reg. & 103,1 & 96,1 & 88,3 & 95,5 (13,5) & \multicolumn{4}{l}{\textit{LLaVA-Bench (COCO, 30 ảnh -- 90 mẫu):}} \\
-BLIP~\cite{li2022blip} & 446M & 577 & 114,9 & 112,1 & 115,3 & 113,2 (14,8) & LLaVA (Vicuna-13B) & \textbf{70,7} & \textbf{96,5} & \textbf{85,1} \\
-SimVLM~\cite{wang2022simvlm} & $\sim$1,4B & 256 & 113,7 & 110,9 & 115,2 & 112,2 (--) & LLaVA (không Stage 2) & 45,5 & 56,5 & 44,5 \\
-\cmidrule(lr){8-11}
-\textbf{BLIP-2} OPT-2.7B & 1,1B / 3,8B & \textbf{32} & 123,0 & 117,8 & 123,4 & 119,7 (15,4) & \multicolumn{4}{l}{\textit{LLaVA-Bench (In-the-Wild, 24 ảnh -- 60 mẫu):}} \\
-\textbf{BLIP-2} OPT-6.7B & 1,1B / 7,8B & \textbf{32} & \textbf{123,7} & 119,2 & 124,4 & 121,0 (15,3) & \textbf{BLIP-2} (FlanT5-XXL) & -- & -- & 38,1 \\
-\textbf{BLIP-2} FlanT5-XL & 1,1B / 4,1B & \textbf{32} & \textbf{123,7} & \textbf{120,2} & \textbf{124,8} & \textbf{121,6 (15,8)} & \textbf{LLaVA} (Vicuna-13B) & -- & -- & \textbf{67,3} \\
-\textbf{LLaVA-1.5} (7B) & 7B (S2) & 576 & -- & -- & -- & -- & & & & \\
+VinVL~\cite{zhang2021vinvl} & 345M & Reg. & 103,1 & 96,1 & 88,3 & 95,5 (13,5) & COCO & LLaVA (không Stage 2) & 24,0 & 18,5 & 21,5 \\
+SimVLM~\cite{wang2022simvlm} & $\sim$1,4B & -- & 113,7 & 110,9 & 115,2 & 112,2 (--) & COCO & \textbf{LLaVA} (Vicuna-13B) & \textbf{75,3} & \textbf{96,5} & \textbf{85,1} \\
+\midrule
+\textbf{BLIP-2} OPT-2.7B & 1,1B / 3,8B & \textbf{32} & 123,0 & 117,8 & 123,4 & 119,7 (15,4) & In-the-Wild & \textbf{BLIP-2} & 29,1 & 32,9 & 38,1 \\
+\textbf{BLIP-2} OPT-6.7B & 1,1B / 7,8B & \textbf{32} & \textbf{123,7} & 119,2 & 124,4 & 121,0 (15,3) & In-the-Wild & \textbf{LLaVA} (Vicuna-13B) & \textbf{52,5} & \textbf{81,7} & \textbf{67,3} \\
+\textbf{BLIP-2} FlanT5-XL & 1,1B / 4,1B & \textbf{32} & \textbf{123,7} & \textbf{120,2} & \textbf{124,8} & \textbf{121,6 (15,8)} & & & & & \\
+\textbf{LLaVA-1.5} (7B) & 7B (S2) & 576 & -- & -- & -- & -- & & & & & \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
-Từ hai bảng thực nghiệm, ta rút ra bốn nhận xét khoa học quan trọng:
+Từ hai bảng trên, ta rút ra năm nhận xét:
 \begin{enumerate}
     \item \textbf{BLIP-2 dẫn đầu tuyệt đối trên bài toán chú thích ngắn chuẩn mực và đối tượng mới:} Nhờ tiền huấn luyện 129M ảnh với CapFilt và nút cổ chai Q-Former, BLIP-2 (FlanT5-XL) đạt \textbf{146,0 CIDEr} trên COCO và đặc biệt bứt phá trên phân vùng \emph{out-of-domain} của NoCaps (\textbf{124,8 CIDEr}, vượt VinVL tới +36,5 điểm và vượt SimVLM +9,6 điểm), trong khi ở giai đoạn tiền huấn luyện chỉ cần cập nhật tối đa 188M tham số và chỉ đưa $M=32$ token vào LLM.
-    \item \textbf{LLaVA vượt trội về độ giàu thông tin, suy luận ngữ cảnh và tính điều khiển bằng prompt:} Trên tập ảnh thực tế \emph{In-the-Wild}, LLaVA đạt điểm tổng thể \textbf{67,3\%} so với mức \textbf{38,1\%} của BLIP-2 (+29,2\%), khẳng định lợi thế rõ rệt của Visual Instruction Tuning khi cần sinh mô tả chi tiết và diễn giải bối cảnh phức tạp. Khi bỏ Stage 2 (\emph{không tinh chỉnh chỉ dẫn}), điểm LLaVA trên COCO giảm mạnh từ 85,1\% xuống 44,5\%, chứng minh vai trò quyết định của dữ liệu chỉ dẫn 158K.
-    \item \textbf{Tác động trực tiếp của câu lệnh Prompt lên hiệu năng LLaVA-1.5:} Chỉ bằng cách đổi prompt từ mặc định (\emph{``What is the content of the image?''}) sang prompt ép ngắn (\emph{``Briefly describe the image''}), độ dài câu sinh của LLaVA-1.5 giảm từ 49,5 từ xuống 14,5 từ và CIDEr tăng vọt từ 0,3 lên 69,6; ngược lại ở chế độ mô tả đầy đủ, CLIP-S (0,813) và BRIDGE (0,898) đạt mức cao nhất toàn bảng~\cite{sarto2025evaluation}.
+    \item \textbf{LLaVA vượt trội về độ giàu thông tin, suy luận ngữ cảnh và tính điều khiển bằng prompt:} Trên tập ảnh thực tế \emph{In-the-Wild}, LLaVA đạt điểm tổng thể \textbf{67,3\%} so với mức \textbf{38,1\%} của BLIP-2 (+29,2 điểm); riêng nhóm câu hỏi suy luận là 81,7\% so với 32,9\%. Kết quả này khẳng định lợi thế rõ rệt của Visual Instruction Tuning khi cần sinh mô tả chi tiết và diễn giải bối cảnh phức tạp. Khi bỏ Stage 2 (\emph{không tinh chỉnh chỉ dẫn}), điểm LLaVA trên COCO giảm mạnh từ 85,1\% xuống 21,5\%, cho thấy vai trò quyết định của dữ liệu chỉ dẫn 158K.
+    \item \textbf{Tác động trực tiếp của câu lệnh Prompt lên hiệu năng LLaVA-1.5:} Chỉ bằng cách đổi prompt từ mặc định (\emph{``What is the content of the image?''}) sang prompt ép ngắn (\emph{``Briefly describe the image''}), độ dài câu sinh của LLaVA-1.5 giảm từ 49,5 từ xuống 14,5 từ và CIDEr tăng vọt từ 0,3 lên 69,6; ngược lại ở chế độ mô tả đầy đủ, CLIP-S (0,813) và BRIDGE (0,898) cao nhất trong Bảng~\ref{tab:exp-coco}.
     \item \textbf{Đánh đổi về độ phức tạp tính toán khi suy luận:} BLIP-2 chỉ cấp $M=32$ visual tokens cho LLM (giảm $\sim$18$\times$ chiều dài tiền tố thị giác so với $M=576$ của LLaVA-1.5), giúp tiết kiệm đáng kể độ trễ bước \emph{prefill} và bộ nhớ KV-cache. Ngược lại, LLaVA-1.5 đánh đổi chi phí $576$ token và LLM 7B/13B để giữ trọn độ mịn không gian cục bộ.
+    \item \textbf{LaDiC tiệm cận các mô hình tự hồi quy huấn luyện bằng Cross-Entropy và cho phép đổi chất lượng lấy tốc độ:} Với 30 bước, LaDiC đạt \textbf{126,2 CIDEr}, thấp hơn 3,1 điểm so với VinVL khi chỉ huấn luyện bằng Cross-Entropy (129,3), theo số liệu trong bài báo LaDiC~\cite{wang2024ladic}. VinVL trong Bảng~\ref{tab:exp-coco} đạt 140,9 vì đã được tối ưu trực tiếp CIDEr~\cite{zhang2021vinvl}. So với BLIP-2 (146,0), LaDiC thấp hơn 19,8 điểm. Khoảng cách này không chỉ do cách giải mã: BLIP-2 tiền huấn luyện trên 129M ảnh, còn mạng khử nhiễu của LaDiC chỉ học trên 113K ảnh COCO. Khi giảm từ 30 xuống 5 bước, độ trễ trên A100 giảm khoảng 5 lần (từ 0,105 xuống 0,020 giây/ảnh~\cite{wang2024ladic}), CIDEr giảm 11,0 điểm nhưng CLIP-S gần như giữ nguyên (0,773 xuống 0,771). Điều này gợi ý rằng giảm số bước chủ yếu làm câu lệch khỏi cách diễn đạt của câu tham chiếu, còn độ khớp với nội dung ảnh ít bị ảnh hưởng.
 \end{enumerate}
 
+\subsubsection{Kết quả chạy minh họa của nhóm}
+Bảng~\ref{tab:exp-demo} ghi kết quả chạy ba mô hình trên cùng một ảnh COCO (\texttt{val2017/000000039769}): hai con mèo nằm trên ghế phủ chăn hồng, cạnh hai chiếc điều khiển. File kết quả đầy đủ là \texttt{experiments/\allowbreak results/\allowbreak demo\_a100.json}. Đây là minh họa quy trình trên một ảnh, không phải đánh giá chất lượng, và không so với độ trễ trong các bài báo do khác cách đo.
+
+\begin{table*}[t]
+\centering
+\caption{Câu chú thích và độ trễ suy luận trên một ảnh COCO, do nhóm đo trên GPU A100. Câu chi tiết của LLaVA-1.5 được lược bớt.}
+\label{tab:exp-demo}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{7.4cm}rr@{}}
+\toprule
+Mô hình & Cấu hình & Câu sinh ra & Số từ & Độ trễ (giây) \\
+\midrule
+\textbf{BLIP-2} FlanT5-XL & Beam Search $B=5$ & \emph{two cats laying on a pink blanket with remotes} & 9 & 0,676 \\
+\midrule
+\textbf{LLaVA-1.5} 7B & Prompt ngắn & \emph{Two cats are sleeping on a pink blanket.} & 8 & 0,555 \\
+ & Prompt chi tiết & \emph{The image features two cats lying on a pink couch, both of them sleeping peacefully. [\dots] In the background, there is a TV remote placed on the couch, indicating that the cats' owners might have been watching TV [\dots]} & 82 & 4,197 \\
+\midrule
+\textbf{LaDiC} & 5 bước & \emph{two cats laying on a couch with a remote control.} & 10 & 0,060 \\
+ & 10 bước & (giống câu trên) & 10 & 0,110 \\
+ & 34 bước & (giống câu trên) & 10 & 0,302 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Kết quả cho thấy ba điểm:
+\begin{itemize}
+    \item \textbf{Chi phí của LaDiC tăng theo số bước:} độ trễ tăng từ 0,060 giây ở 5 bước lên 0,302 giây ở 34 bước, trong khi câu sinh ra không đổi. Với ảnh đơn giản này, 5 bước đã đủ.
+    \item \textbf{Chi phí của LLaVA-1.5 tăng theo độ dài câu:} chuyển từ prompt ngắn (8 từ) sang prompt chi tiết (82 từ) làm độ trễ tăng từ 0,555 lên 4,197 giây, đúng với đặc điểm giải mã tuần tự.
+    \item \textbf{Chi tiết phụ dễ sai hoặc bị bỏ qua:} chỉ BLIP-2 dùng số nhiều cho điều khiển (\emph{remotes}). LaDiC và LLaVA-1.5 ở prompt chi tiết chỉ nhắc một chiếc, còn LLaVA-1.5 ở prompt ngắn không nhắc tới. Câu chi tiết còn suy đoán chủ nhà đang xem TV, điều không thấy được trong ảnh.
+\end{itemize}
+
 \subsubsection{Phân tích định tính và các ca thất bại điển hình}
-Đối chiếu định tính giữa BLIP-2 và LLaVA trên các tình huống tiêu biểu~\cite{liu2023llava} làm rõ bản chất hoạt động của từng mô hình:
+Các ví dụ sau, trong đó hai ví dụ cuối lấy từ bài báo LLaVA~\cite{liu2023llava}, làm rõ khác biệt giữa BLIP-2 và LLaVA:
 \begin{itemize}
     \item \textbf{Ảnh đời sống nhiều vật thể:} BLIP-2 tạo ra một câu gọn ghẽ, đúng trọng tâm vật thể chính (phù hợp gán thẻ tìm kiếm/SEO), trong khi LLaVA-1.5 có thể xuất câu ngắn tương đương khi được yêu cầu hoặc mở rộng thành đoạn văn mô tả chi tiết màu sắc, vị trí trái--phải và bối cảnh nền.
-    \item \textbf{Ảnh bối cảnh bất thường đòi hỏi suy luận (\emph{Extreme Ironing}):} Với bức ảnh người đàn ông đang đứng ủi quần áo trên bàn ủi gắn phía sau một chiếc taxi vàng đang chạy trên đường phố, BLIP-2 chỉ sinh câu bề mặt là \emph{``a man is sitting on the back of a yellow cab''} (bỏ sót hành động ủi đồ và tính bất thường); trái lại, LLaVA mô tả đầy đủ việc người đàn ông đang ủi quần áo ngay trên nóc xe taxi đang di chuyển và giải thích được yếu tố phi thường của cảnh.
-    \item \textbf{Ca thất bại ảo giác tổ hợp (\emph{Bag-of-Patches Hallucination}):} Khi gặp ảnh một khay dâu tây tươi đặt cạnh hộp sữa chua trong tủ lạnh~\cite{liu2023llava}, LLaVA có xu hướng nhận nhầm thành \emph{``sữa chua vị dâu''} do ghép nhầm thuộc tính của hai mảnh ảnh gần nhau theo xác suất ngôn ngữ quen thuộc của LLM. Đây là minh họa trực quan cho hạn chế ảo giác chi tiết ở MLLM khi sinh mô tả dài.
+    \item \textbf{Ảnh bất thường đòi hỏi suy luận (\emph{Extreme Ironing}):} Ảnh chụp một người đàn ông ủi quần áo phía sau một chiếc taxi vàng trên phố. Khi được hỏi điều gì bất thường, BLIP-2 chỉ trả lời \emph{``a man is sitting on the back of a yellow cab''}, bỏ sót hành động ủi đồ. LLaVA nhận ra hành động này và giải thích vì sao nó bất thường, nhưng gọi chiếc xe không nhất quán (\emph{``minivan or van''}, sau đó là \emph{``yellow SUV''}) và thêm chi tiết người đàn ông cầm thang (\emph{``holding a portable ladder''}).
+    \item \textbf{Ca thất bại ghép nhầm thuộc tính (\emph{bag of patches}):} Với ảnh tủ lạnh có sữa chua và dâu tây để riêng, LLaVA trả lời ``có'' khi được hỏi trong tủ có sữa chua vị dâu hay không. Mô hình nhận ra từng vật thể nhưng ghép sai quan hệ giữa chúng. Đây là rủi ro ảo giác cần lưu ý khi dùng MLLM sinh mô tả dài.
 \end{itemize}
 
 %% =====================================================================
