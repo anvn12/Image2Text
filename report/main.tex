@@ -185,12 +185,12 @@ Bài toán được xác định ở hai cấp độ:
     \emph{Ẩn số cần tìm:} Tập tham số bộ mã hóa $\phi_v$ (huấn luyện toàn phần hay kế thừa đóng băng) và cấu trúc phân rã đặc trưng $(N_v, d_v)$ sao cho bảo toàn được đối tượng, thuộc tính và quan hệ không gian của cảnh.
     \item \textbf{Công đoạn 2 -- Liên kết và căn chỉnh đa phương thức ($g_{\phi_b}$):} Chuyển đổi $V$ từ không gian thị giác chiều $d_v$ sang không gian biểu diễn tương thích với bộ giải mã ngôn ngữ: $H_v = g_{\phi_b}(V) \in \mathbb{R}^{M \times d_t}$.
     \emph{Ẩn số cần tìm:} Hàm ánh xạ/căn chỉnh $g_{\phi_b}$ với tập tham số cầu nối $\phi_b$ và độ dài biểu diễn $M$ ($M \ll N_v$ nếu nén thông tin hoặc $M = N_v$ nếu giữ nguyên phân giải) cân bằng giữa độ giàu ngữ nghĩa và chi phí tính toán.
-    \item \textbf{Công đoạn 3 -- Giải mã sinh câu chú thích có điều kiện ($h_{\phi_l}$):} Dựa vào biểu diễn đã căn chỉnh $H_v$ và câu lệnh điều khiển $P$ (nếu có) để sinh chuỗi từ $Y = (y_1, \dots, y_T)$, sau đó giải mã ngược token (\emph{detokenization}) và loại bỏ ký tự điều khiển.
+    \item \textbf{Công đoạn 3 -- Giải mã sinh câu chú thích ($h_{\phi_l}$):} Dựa vào biểu diễn đã căn chỉnh $H_v$ và câu lệnh điều khiển $P$ (nếu có) để sinh chuỗi từ $Y = (y_1, \dots, y_T)$ sau đó giải mã ngược token (\emph{detokenization}) để sinh câu chú thích đảm bảo tính tự nhiên, đúng ngữ pháp và trung thực với nội dung ảnh.
     \emph{Ẩn số cần tìm:} Tập tham số bộ giải mã ngôn ngữ $\phi_l$, hàm mất mát $\mathcal{L}(\theta)$ tối ưu hóa tham số trong giai đoạn học, và chiến lược tìm kiếm/suy luận tối ưu ra chuỗi $Y^*$ trong không gian chuỗi từ rời rạc.
 \end{enumerate}
 
 \subsubsection*{Tập dữ liệu chuẩn}
-Các hệ thống Image2Text hiện đại thường được kiểm chứng trên hai nhóm tập dữ liệu chuẩn: (i) chuẩn chú thích ngắn truyền thống gồm \textbf{MS-COCO}~\cite{lin2014coco} (nhãn ngắn chuẩn mực) và \textbf{NoCaps}~\cite{agrawal2019nocaps} (kiểm tra tổng quát hóa sang đối tượng mới ngoài miền); (ii) chuẩn mô tả chi tiết và chống ảo giác gồm \textbf{LLaVA-Bench}~\cite{liu2023llava} và \textbf{FOIL}~\cite{shekhar2017foil}. Các tập dữ liệu và thách thức đi kèm sẽ được phân tích chi tiết ở Chương~\ref{sec:exp}.
+Các hệ thống Image2Text hiện đại sử dụng hai nhóm dữ liệu chuẩn theo vai trò: (i) \emph{nhóm dữ liệu huấn luyện} gồm các kho cặp ảnh--văn bản quy mô lớn (Visual Genome~\cite{krishna2017visualgenome}, Conceptual Captions~\cite{sharma2018cc3m}, LAION~\cite{schuhmann2021laion}) phục vụ tiền huấn luyện căn chỉnh, cùng tập chỉ dẫn mô tả tổng hợp (LLaVA-Instruct~\cite{liu2023llava}, TextCaps~\cite{sidorov2020textcaps}) cho tinh chỉnh theo câu lệnh; và (ii) \emph{nhóm dữ liệu đánh giá} gồm MS-COCO~\cite{lin2014coco} (chú thích ngắn chuẩn mực trong miền), NoCaps~\cite{agrawal2019nocaps} (tổng quát hóa sang đối tượng mới ngoài miền) và LLaVA-Bench~\cite{liu2023llava} (mô tả chi tiết và suy luận ngữ cảnh theo chỉ dẫn). Đặc tả chi tiết và thách thức của từng tập được trình bày ở Chương~\ref{sec:exp}.
 
 \subsection{Đóng góp của báo cáo}
 \label{sec:intro-contrib}
@@ -199,7 +199,7 @@ Báo cáo tập trung vào bốn đóng góp chính, ngắn gọn và có trọn
 \begin{itemize}
     \item \textbf{Chuẩn hóa khung bài toán và hệ ẩn số:} Xác lập framework tổng quát 3 công đoạn kèm ẩn số toán học ở từng công đoạn làm trục so sánh thống nhất xuyên suốt toàn bài.
     \item \textbf{Hệ thống hóa tiến hóa và nút thắt của các giải pháp SOTA:} Đối chiếu các thế hệ mô hình từ giai đoạn 2015--2022 đến các hướng hiện đại (BLIP-2, LLaVA, Diffusion) theo cả độ chính xác ngữ nghĩa lẫn độ phức tạp tính toán.
-    \item \textbf{Phân tích sâu BLIP-2 và LLaVA thuần túy cho Image Captioning:} Làm rõ cấu trúc dữ liệu và quy trình huấn luyện từng giai đoạn, thao tác vận hành và thiết kế \emph{prompt} khi thực hiện chú thích ảnh, đồng thời xây dựng quy trình 3 bước huấn luyện thích nghi sang miền dữ liệu mới (\emph{Domain Adaptation}).
+    \item \textbf{Phân tích sâu BLIP-2 và LLaVA cho bài toán Image Captioning:} Làm rõ cấu trúc dữ liệu và quy trình huấn luyện từng giai đoạn, thao tác vận hành và thiết kế \emph{prompt} khi thực hiện chú thích ảnh, đồng thời xây dựng quy trình 3 bước huấn luyện thích nghi sang miền dữ liệu mới (\emph{Domain Adaptation}).
     \item \textbf{Đánh giá thực nghiệm đa chiều và mã nguồn minh họa:} Phân tích mối liên hệ giữa hàm mất mát và độ đo đánh giá (lý giải hiện tượng sụp đổ CIDEr ở câu dài), đánh giá ảo giác và cung cấp kịch bản Python minh họa thực thi BLIP-2 và LLaVA-1.5.
 \end{itemize}
 
@@ -221,41 +221,41 @@ Các công trình liên quan được tuyển chọn dựa trên ba tiêu chí n
     \item Có số liệu đánh giá đối chứng trên tập kiểm thử \emph{COCO Karpathy}~\cite{karpathy2015deep} (hoặc chuẩn đánh giá mở rộng trên cùng tập ảnh COCO).
 \end{enumerate}
 
-Dựa trên các tiêu chí trên, chúng tôi tổng hợp năm giai đoạn phát triển, chọn lọc \textbf{11 đại diện tiêu biểu} (8 đại diện giai đoạn 2015--2022 và 3 hướng SOTA hiện đại: BLIP-2, LLaVA-1.5 và Diffusion Captioning) để đối chiếu đồng bộ qua 7 trục tiêu chí trong Bảng~\ref{tab:pipeline} và Bảng~\ref{tab:contrib}.
+Dựa trên các tiêu chí trên, Mục~\ref{sec:related-evolution} hệ thống hóa tiến trình phát triển qua năm giai đoạn (điểm lược một số mốc chuyển tiếp chính), trong đó tuyển chọn \textbf{11 công trình đại diện} (in đậm) gồm 8 công trình giai đoạn 2015--2022 và 3 đại diện hiện đại (BLIP-2, LLaVA-1.5, LaDiC) để đối chiếu đồng bộ qua 7 trục tiêu chí trong Bảng~\ref{tab:pipeline} và Bảng~\ref{tab:contrib}.
 
 \subsection{Quá trình phát triển của các giải pháp}
 \label{sec:related-evolution}
 
 \subsubsection{Giai đoạn 1: Đặc trưng CNN toàn cục và bộ giải mã hồi quy (2015)}
-Các công trình tiên phong xem sinh chú thích ảnh như bài toán dịch máy từ ảnh sang văn bản. \textbf{Show and Tell}~\cite{vinyals2015show} trích xuất một vector đặc trưng toàn cục duy nhất ($N_v=1$) từ tầng cuối của GoogleNet để khởi tạo trạng thái ẩn của mạng LSTM một tầng, huấn luyện bằng hàm mất mát Cross-Entropy mức từ (\emph{XE}) và giải mã bằng \emph{beam search}. Cùng thời điểm, Karpathy và Fei-Fei~\cite{karpathy2015deep} định nghĩa chuẩn chia tập COCO Karpathy (5.000 ảnh kiểm định và 5.000 ảnh kiểm thử), trong khi m-RNN~\cite{mao2015mrnn} và LRCN~\cite{donahue2015lrcn} đưa đặc trưng VGG vào mọi bước thời gian. Hạn chế cốt lõi của giai đoạn này là nén toàn bộ ảnh vào một vector duy nhất làm mất chi tiết không gian cục bộ, đồng thời huấn luyện XE mức từ gây ra \emph{thiên lệch phơi nhiễm} (\emph{exposure bias}): lúc học mô hình luôn dựa trên từ xác thực trước đó, nhưng lúc kiểm thử phải dựa vào từ do chính nó dự đoán~\cite{ranzato2016mixer}.
+Các công trình tiên phong xem sinh chú thích ảnh như bài toán dịch chuỗi từ ảnh sang văn bản. \textbf{Show and Tell}~\cite{vinyals2015show} trích xuất một vector đặc trưng toàn cục duy nhất ($N_v=1$) từ tầng cuối GoogleNet để khởi tạo trạng thái ẩn của mạng LSTM một tầng, huấn luyện bằng hàm mất mát Cross-Entropy mức từ (\emph{XE}) và giải mã bằng \emph{beam search}. Cùng thời điểm, Karpathy và Fei-Fei~\cite{karpathy2015deep} thiết lập chuẩn chia tập \emph{COCO Karpathy} (5.000 ảnh kiểm định, 5.000 ảnh kiểm thử). Hạn chế cốt lõi của giai đoạn này là nén toàn ảnh vào một vector duy nhất làm mất thông tin không gian cục bộ, đồng thời học XE mức từ gây ra \emph{thiên lệch phơi nhiễm} (\emph{exposure bias}): khi huấn luyện mô hình dựa trên từ xác thực trước đó, còn khi suy luận phải dựa trên từ do chính nó dự đoán~\cite{ranzato2016mixer}.
 
-\subsubsection{Giai đoạn 2: Cơ chế chú ý trên lưới, vùng đối tượng và học tăng cường mức câu (2015--2018)}
-Để khắc phục việc mất thông tin không gian, \textbf{Show, Attend and Tell}~\cite{xu2015show} áp dụng cơ chế chú ý cộng (\emph{additive attention}) trên lưới đặc trưng không gian của VGG, tạo vector ngữ cảnh thay đổi động theo từng từ đang sinh. Adaptive Attention~\cite{lu2017knowing} bổ sung cổng canh thị giác (\emph{visual sentinel}) giúp bỏ qua đặc trưng ảnh khi sinh các từ chức năng phi thị giác. Tuy nhiên, lưới chia cố định không trùng khớp ranh giới vật thể thực.
+\subsubsection{Giai đoạn 2: Chú ý không gian, vùng đối tượng và học tăng cường mức câu (2015--2018)}
+Để bảo toàn thông tin không gian, \textbf{Show, Attend and Tell}~\cite{xu2015show} áp dụng cơ chế chú ý cộng (\emph{additive attention}) trên lưới đặc trưng tích chập của VGG, tạo vector ngữ cảnh thay đổi động theo từng từ đang sinh; tuy nhiên lưới chia đều không bám sát ranh giới vật thể thực.
 
-Song song đó, để xử lý \emph{exposure bias} và độ lệch giữa hàm loss mức từ với độ đo mức câu, MIXER~\cite{ranzato2016mixer} và đặc biệt là \textbf{SCST}~\cite{rennie2017scst} đề xuất tinh chỉnh mô hình bằng Học tăng cường (\emph{Reinforcement Learning -- RL}) lấy điểm CIDEr~\cite{vedantam2015cider} làm phần thưởng chuẩn hóa theo câu giải mã tham lam (\emph{greedy baseline}). Chiến lược \emph{XE + RL} giúp CIDEr trung bình tăng vọt từ 92,3 lên 125,1~\cite{stefanini2023showtotell}, nhưng đánh đổi bằng việc suy giảm mạnh sự đa dạng từ vựng (biến thể SCST-FC chỉ sử dụng 376 từ khác biệt trên toàn tập kiểm thử).
+Song song đó, nhằm khắc phục \emph{exposure bias} và độ lệch giữa hàm loss mức từ với độ đo mức câu, \textbf{SCST}~\cite{rennie2017scst} tinh chỉnh mô hình bằng Học tăng cường (\emph{Reinforcement Learning -- RL}) với phần thưởng CIDEr~\cite{vedantam2015cider} chuẩn hóa theo câu giải mã tham lam (\emph{greedy baseline}). Chiến lược \emph{XE + RL} đẩy CIDEr trung bình từ 92,3 lên 125,1~\cite{stefanini2023showtotell}, nhưng đánh đổi bằng suy giảm mạnh độ đa dạng từ vựng (biến thể SCST-FC chỉ sử dụng 376 từ khác biệt trên tập kiểm thử).
 
-Ở công đoạn mã hóa thị giác, \textbf{Up-Down}~\cite{anderson2018updown} tạo bước ngoặt khi dùng bộ phát hiện Faster R-CNN~\cite{ren2015fasterrcnn} tiền huấn luyện trên Visual Genome~\cite{krishna2017visualgenome} để trích xuất đặc trưng từng vùng đối tượng (\emph{bottom-up}), kết hợp hai tầng LSTM chú ý từ trên xuống (\emph{top-down}). Đặc trưng vùng đối tượng đẩy CIDEr trung bình từ 105,8 (lưới) lên 121,8~\cite{stefanini2023showtotell}, song vẫn lệ thuộc bộ phát hiện tách rời và chưa mô hình hóa quan hệ tương tác giữa các vật thể.
+Ở công đoạn mã hóa thị giác, \textbf{Up-Down}~\cite{anderson2018updown} dùng bộ phát hiện Faster R-CNN~\cite{ren2015fasterrcnn} tiền huấn luyện trên Visual Genome~\cite{krishna2017visualgenome} để trích xuất đặc trưng từng vùng đối tượng (\emph{bottom-up}), kết hợp hai tầng LSTM chú ý từ trên xuống (\emph{top-down}). Cách biểu diễn này nâng CIDEr trung bình từ 105,8 (lưới) lên 121,8~\cite{stefanini2023showtotell}, song phụ thuộc bộ phát hiện tách rời và xử lý các vùng độc lập nhau.
 
-\subsubsection{Giai đoạn 3: Mã hóa quan hệ bằng đồ thị, tự chú ý và giải mã phi tự hồi quy (2018--2021)}
-Nhằm khai thác quan hệ giữa các đối tượng, \textbf{GCN-LSTM}~\cite{yao2018gcnlstm} xây dựng đồ thị ngữ nghĩa và đồ thị hình học không gian trên các vùng đối tượng, còn \textbf{SGAE}~\cite{yang2019sgae} sử dụng đồ thị cảnh (\emph{scene graph}) để truyền tri thức ngôn ngữ vào bộ mã hóa ảnh. Dù tường minh về quan hệ, đồ thị thiết kế thủ công giới hạn tương tác trong các nút lân cận.
+\subsubsection{Giai đoạn 3: Đồ thị cảnh, tự chú ý và giải mã phi tự hồi quy (2018--2021)}
+Nhằm mô hình hóa quan hệ giữa các đối tượng, hướng tiếp cận đồ thị (mở đầu với GCN-LSTM~\cite{yao2018gcnlstm}) được phát triển thành \textbf{SGAE}~\cite{yang2019sgae}, sử dụng đồ thị cảnh (\emph{scene graph}) để tích hợp tri thức quan hệ ngôn ngữ vào đặc trưng vùng đối tượng. Dù tường minh về cấu trúc, đồ thị thiết kế thủ công có chi phí tham số cao và phụ thuộc mạnh bộ trích xuất quan hệ.
 
-Cơ chế tự chú ý của Transformer~\cite{vaswani2017attention} giải quyết triệt để giới hạn này bằng cách kết nối toàn phần mọi cặp vùng/mảnh ảnh (như ORT~\cite{herdade2019ort}, AoANet~\cite{huang2019aoanet}, X-Transformer~\cite{pan2020xlinear}). Tiêu biểu là \textbf{Meshed-Memory Transformer ($\mathcal{M}^2$)}~\cite{cornia2020m2} với bộ nhớ học được ở bộ mã hóa và cơ chế chú ý chéo dạng lưới (\emph{meshed cross-attention}) nối mọi tầng mã hóa vào bộ giải mã, đạt CIDEr 131,2 chỉ với 38,4M tham số và tỷ lệ câu mới cao (78,9\%). Tiếp nối là các kiến trúc loại bỏ dần bộ phát hiện vùng như RSTNet~\cite{zhang2021rstnet} hay CPTR~\cite{liu2021cptr} dùng hoàn toàn Vision Transformer (ViT). Cũng trong giai đoạn này, các công trình phi tự hồi quy sơ khai (\emph{Non-Autoregressive -- NAR})~\cite{fei2019fast,guo2020nonautoregressive} thử nghiệm sinh song song toàn bộ từ để giảm độ trễ, nhưng cần chưng cất tri thức và hậu xử lý xóa từ lặp, đặt nền móng trực tiếp cho hướng Diffusion sau này.
+Cơ chế tự chú ý của Transformer~\cite{vaswani2017attention} khắc phục giới hạn này bằng kết nối toàn phần giữa mọi cặp vùng ảnh. Tiêu biểu là \textbf{Meshed-Memory Transformer ($\mathcal{M}^2$)}~\cite{cornia2020m2} với khe bộ nhớ học được ở bộ mã hóa và chú ý chéo dạng lưới (\emph{meshed cross-attention}) nối mọi tầng mã hóa vào bộ giải mã, đạt CIDEr 131,2 chỉ với 38,4M tham số và tỷ lệ câu mới 78,9\%. Cùng giai đoạn, các mô hình phi tự hồi quy sơ khai (\emph{Non-Autoregressive -- NAR})~\cite{fei2019fast,guo2020nonautoregressive} thử nghiệm sinh song song toàn bộ câu để giảm độ trễ tuần tự, đặt tiền đề trực tiếp cho nhánh Diffusion.
 
 \subsubsection{Giai đoạn 4: Tiền huấn luyện Thị giác--Ngôn ngữ quy mô lớn (VLP, 2020--2022)}
-Do dữ liệu gán nhãn thủ công như COCO có quy mô hạn chế, các mô hình VLP chuyển sang tiền huấn luyện trên hàng triệu đến hàng trăm triệu cặp ảnh--văn bản trước khi tinh chỉnh cho Image Captioning. Oscar~\cite{li2020oscar} dùng nhãn đối tượng làm điểm neo căn chỉnh; \textbf{VinVL}~\cite{zhang2021vinvl} nâng cấp mạnh bộ trích xuất vùng đối tượng, đạt thành tích dẫn đầu trong đánh giá thống nhất của~\cite{stefanini2023showtotell} (CIDEr 140,9) nhưng nặng 369,6M tham số và còn phụ thuộc detector. Ngược lại, \textbf{SimVLM}~\cite{wang2022simvlm} loại bỏ hoàn toàn detector, tiền huấn luyện bộ mã hóa--giải mã trên mảnh ảnh ViT bằng hàm PrefixLM trên dữ liệu web khổng lồ, đạt CIDEr 143,3 không cần RL; còn BLIP~\cite{li2022blip} đưa ra cơ chế làm sạch dữ liệu web tự động \emph{CapFilt}.
+Để vượt giới hạn quy mô dữ liệu gán nhãn thủ công, các mô hình VLP tiền huấn luyện trên hàng triệu đến hàng trăm triệu cặp ảnh--văn bản trước khi tinh chỉnh cho Image Captioning. \textbf{VinVL}~\cite{zhang2021vinvl} nâng cấp bộ phát hiện vùng đối tượng kết hợp tiền huấn luyện BERT đa phương thức, đạt CIDEr 140,9~\cite{stefanini2023showtotell} nhưng đòi hỏi 369,6M tham số và vẫn phụ thuộc detector. Ngược lại, \textbf{SimVLM}~\cite{wang2022simvlm} loại bỏ hoàn toàn detector, huấn luyện kiến trúc mã hóa--giải mã trên mảnh ảnh ViT bằng mục tiêu PrefixLM trên dữ liệu web lớn, đạt CIDEr 143,3 không cần RL. Tiếp nối hướng tận dụng dữ liệu web, BLIP~\cite{li2022blip} đề xuất cơ chế làm sạch nhãn tự động \emph{CapFilt}, trở thành nền tảng dữ liệu trực tiếp cho BLIP-2.
 
 \subsubsection{Giai đoạn 5: Mô hình nền tảng đa phương thức và khuếch tán (2023--nay)}
-Giai đoạn 4 bộc lộ hai nút thắt lớn: (i) chi phí huấn luyện toàn phần (\emph{end-to-end}) quá lớn và khó tái sử dụng trực tiếp các LLM hàng tỷ tham số; (ii) câu sinh ra vẫn ngắn và đơn điệu theo khuôn mẫu COCO ($\sim$10 từ), không tuân thủ được yêu cầu mô tả chi tiết của người dùng. Từ năm 2023, ba hướng tiếp cận SOTA nổi lên giải quyết trực tiếp các nút thắt này:
+Giai đoạn 4 để lại hai nút thắt: chi phí tiền huấn luyện toàn phần quá lớn khi mở rộng sang LLM tỷ tham số, và câu sinh ra vẫn ngắn đơn điệu theo khuôn mẫu COCO ($\sim$10 từ), thiếu khả năng điều khiển theo yêu cầu người dùng. Ba hướng tiếp cận hiện đại nổi lên giải quyết trực tiếp các nút thắt này:
 \begin{itemize}
-    \item \textbf{VLM đóng băng với cầu nối nén (BLIP-2~\cite{li2023blip2}):} Giữ nguyên trạng thái đóng băng cả ViT và LLM, chỉ huấn luyện cầu nối nhẹ Q-Former (188M tham số) nén đặc trưng ảnh thành 32 truy vấn ngữ nghĩa, đạt CIDEr 145,8--146,0 trên COCO và tổng quát vượt trội trên NoCaps.
-    \item \textbf{MLLM tinh chỉnh theo chỉ dẫn thị giác (LLaVA~\cite{liu2023llava}, LLaVA-1.5~\cite{liu2024llava15}):} Chiếu trực tiếp toàn bộ lưới đặc trưng CLIP ViT sang không gian từ của LLM (Vicuna) và tinh chỉnh trên dữ liệu chỉ dẫn tổng hợp bởi GPT-4, cho phép sinh chú thích ngắn hoặc mô tả chi tiết, suy luận linh hoạt theo câu lệnh (\emph{prompt}).
-    \item \textbf{Mô hình khuếch tán phi tự hồi quy (Diffusion Captioning):} Biến đổi quá trình sinh câu thành khử nhiễu song song trên biểu diễn bit/liên tục hoặc mặt nạ rời rạc (Bit Diffusion~\cite{chen2023bitdiffusion}, SCD-Net~\cite{luo2023scdnet}, LaDiC~\cite{wang2024ladic}, LLaDA-V~\cite{you2026lladav}) nhằm phá bỏ giới hạn tuần tự của giải mã tự hồi quy.
+    \item \emph{VLM đóng băng với cầu nối nén:} \textbf{BLIP-2}~\cite{li2023blip2} giữ đóng băng cả ViT lẫn LLM, chỉ huấn luyện cầu nối Q-Former (188M tham số) nén đặc trưng ảnh thành 32 truy vấn ngữ nghĩa, đạt CIDEr 145,8--146,0 trên COCO và tổng quát vượt trội trên NoCaps.
+    \item \emph{MLLM tinh chỉnh theo chỉ dẫn thị giác:} Phát triển từ LLaVA~\cite{liu2023llava}, \textbf{LLaVA-1.5}~\cite{liu2024llava15} chiếu trực tiếp toàn bộ lưới đặc trưng CLIP ViT sang không gian từ của LLM (Vicuna) và tinh chỉnh trên dữ liệu chỉ dẫn kèm câu lệnh định dạng, cho phép điều khiển linh hoạt từ câu ngắn đến mô tả chi tiết qua \emph{prompt}.
+    \item \emph{Mô hình khuếch tán phi tự hồi quy:} Chuyển quá trình sinh câu thành khử nhiễu song song (như Bit Diffusion~\cite{chen2023bitdiffusion}, SCD-Net~\cite{luo2023scdnet}, LLaDA-V~\cite{you2026lladav}), tiêu biểu là \textbf{LaDiC}~\cite{wang2024ladic} thực hiện khử nhiễu song song trong không gian ẩn để phá bỏ độ trễ tuần tự $\mathcal{O}(T)$.
 \end{itemize}
 
 \subsection{So sánh các công trình theo Framework 3 công đoạn}
 \label{sec:related-comparison}
 
-Để đảm bảo so sánh nhất quán không trùng lặp trên khổ hai cột, 11 đại diện tiêu biểu qua 5 giai đoạn được đối chiếu đồng bộ qua hai bảng ghép cặp bao phủ trọn vẹn 7 trục tiêu chí: Bảng~\ref{tab:pipeline} phân tích \textbf{Giai đoạn, Tên công trình, Nguyên lý cốt lõi và 3 công đoạn} của Framework tổng quát (Mục~\ref{sec:intro-problem}); Bảng~\ref{tab:contrib} đối chiếu trực tiếp \textbf{Hiệu suất (Tập dữ liệu / Độ đo / Kết quả \& Quy mô tham số), Đóng góp chính và Hạn chế chưa giải quyết -- Hướng phát triển}.
+Để đối chiếu đồng bộ trên khổ hai cột, 11 công trình đại diện (in đậm ở Mục~\ref{sec:related-evolution}) được so sánh qua hai bảng ghép cặp phủ trọn 7 trục tiêu chí: Bảng~\ref{tab:pipeline} phân tích \textbf{Giai đoạn, Tên công trình, Nguyên lý cốt lõi và 3 công đoạn} của Framework tổng quát (Mục~\ref{sec:intro-problem}); Bảng~\ref{tab:contrib} đối chiếu \textbf{Hiệu suất (Tập dữ liệu / Độ đo / Kết quả \& Quy mô tham số), Đóng góp chính và Hạn chế -- Hướng phát triển}.
 
 \begin{table*}[t]
 \centering
@@ -273,7 +273,7 @@ GĐ & Tên công trình & Nguyên lý cốt lõi & CĐ 1: Mã hóa ($f_{\phi_v}$
 2 & SCST~\cite{rennie2017scst} & Tối ưu trực tiếp độ đo mức câu (CIDEr) bằng RL tự chuẩn hóa. & Toàn cục ResNet-101 hoặc lưới không gian. & Chú ý cộng (Att2in) trên lưới đặc trưng. & LSTM tự hồi quy; học XE sau đó tinh chỉnh RL (greedy baseline). \\
 2 & Up-Down~\cite{anderson2018updown} & Kết hợp đề xuất vùng vật thể (\emph{bottom-up}) với chú ý ngôn ngữ (\emph{top-down}). & Tập vùng đối tượng Faster R-CNN (Visual Genome). & Chú ý cộng trên các vùng vật thể qua LSTM tầng 1. & LSTM 2 tầng (chú ý + ngôn ngữ) tự hồi quy; học XE + RL. \\
 \midrule
-3 & GCN-LSTM~\cite{yao2018gcnlstm} / SGAE~\cite{yang2019sgae} & Mô hình hóa tường minh quan hệ ngữ nghĩa--hình học bằng đồ thị. & Vùng detector (+ đồ thị cảnh ngôn ngữ). & Mạng tích chập đồ thị (GCN) tinh chỉnh đặc trưng vùng. & LSTM 2 tầng có chú ý tự hồi quy; học XE + RL. \\
+3 & SGAE~\cite{yang2019sgae} & Mã hóa quan hệ đối tượng bằng đồ thị cảnh và truyền tri thức ngôn ngữ. & Vùng đối tượng Faster R-CNN và đồ thị cảnh. & Mạng tích chập đồ thị (GCN) tích hợp từ điển quan hệ. & LSTM 2 tầng có chú ý tự hồi quy; học XE + RL. \\
 3 & $\mathcal{M}^2$ Transformer~\cite{cornia2020m2} & Tự chú ý toàn phần có bộ nhớ và giải mã kết nối lưới mọi tầng. & Vùng detector + tự chú ý kèm khe bộ nhớ học được. & Chú ý chéo dạng lưới (\emph{meshed}) có cổng lọc qua mọi tầng. & Bộ giải mã Transformer tự hồi quy; học XE + RL. \\
 \midrule
 4 & VinVL~\cite{zhang2021vinvl} & Tiền huấn luyện VLP quy mô lớn kết hợp bộ phát hiện vùng mạnh. & Vùng đối tượng từ detector quy mô lớn + nhãn thẻ. & Hòa trộn sớm (\emph{early fusion}) từ, thẻ vật thể và vùng trong BERT. & Transformer dùng chung; tiền huấn luyện VLP (MLM) + FT RL. \\
@@ -281,14 +281,14 @@ GĐ & Tên công trình & Nguyên lý cốt lõi & CĐ 1: Mã hóa ($f_{\phi_v}$
 \midrule
 5 & \textbf{BLIP-2}~\cite{li2023blip2} & Đóng băng cả ViT lẫn LLM; dùng cầu nối nén Q-Former làm nút cổ chai. & \textbf{Frozen ViT-g/14} ($N_v=257$ / $677$ mảnh ảnh). & \textbf{Q-Former + FC} nén xuống cố định $M=32$ truy vấn học được. & \textbf{Frozen LLM} (OPT / FlanT5) tự hồi quy; VLP 2 bước + FT XE. \\
 5 & \textbf{LLaVA-1.5}~\cite{liu2024llava15} & Tinh chỉnh theo chỉ dẫn thị giác (VIT) sinh mô tả điều khiển bởi \emph{prompt}. & \textbf{Frozen CLIP ViT-L/14} ($N_v=576$ ở $336^2$). & \textbf{MLP 2 tầng} chiếu trực tiếp toàn bộ $M=576$ mảnh sang LLM. & \textbf{Instruction LLM} (Vicuna-7B/13B) tự hồi quy; căn chỉnh $W$ + VIT (XE). \\
-5 & \textbf{Diffusion} (LaDiC~\cite{wang2024ladic}) & Chuyển sinh câu tuần tự thành khử nhiễu song song trong không gian ẩn. & Mảnh ảnh ViT (BLIP/CLIP đóng băng). & Chú ý chéo nối đặc trưng ảnh vào mạng khử nhiễu văn bản. & \textbf{Diffusion Transformer phi tự hồi quy}; khử nhiễu song song $K$ bước. \\
+5 & \textbf{LaDiC}~\cite{wang2024ladic} & Chuyển sinh câu tuần tự thành khử nhiễu song song trong không gian ẩn. & Mảnh ảnh ViT (BLIP/CLIP đóng băng). & Chú ý chéo nối đặc trưng ảnh vào mạng khử nhiễu văn bản. & \textbf{Diffusion Transformer phi tự hồi quy}; khử nhiễu song song $K$ bước. \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
 \begin{table*}[t]
 \centering
-\caption{So sánh hiệu suất (Tập dữ liệu / Độ đo / Kết quả \& Quy mô tham số), Đóng góp chính và Hạn chế chưa giải quyết -- Hướng phát triển của 11 công trình đại diện (đồng bộ hàng theo Bảng~\ref{tab:pipeline}). Số liệu tổng hợp từ~\cite{stefanini2023showtotell,li2023blip2,liu2023llava,wang2024ladic,sarto2025evaluation}; B-4 = BLEU-4, C = CIDEr.}
+\caption{So sánh hiệu suất (Tập dữ liệu / Độ đo / Kết quả \& Quy mô tham số), Đóng góp chính và Hạn chế -- Hướng phát triển của 11 công trình đại diện (đồng bộ hàng theo Bảng~\ref{tab:pipeline}). Số liệu tổng hợp từ~\cite{stefanini2023showtotell,li2023blip2,liu2024llava15,wang2024ladic,sarto2025evaluation}; B-4 = BLEU-4, C = CIDEr.}
 \label{tab:contrib}
 \footnotesize
 \setlength{\tabcolsep}{3.5pt}
@@ -302,32 +302,32 @@ GĐ & Tên công trình & Hiệu suất (Data / Metrics / Kết quả \& Quy mô
 2 & SCST~\cite{rennie2017scst} & \textbf{Data:} COCO Karpathy. \textbf{B-4 / C / CLIP-S:} 35,3 / 117,4 / 0,712 (\textbf{14,5M}). & Đề xuất huấn luyện mức câu bằng RL thực tế, trở thành chuẩn mực lâu dài. & Tối ưu CIDEr làm nghèo từ vựng (chỉ 376 từ ở bản FC) $\rightarrow$ \emph{Hướng PT:} nâng chất lượng đặc trưng đầu vào thay vì chỉ ép RL. \\
 2 & Up-Down~\cite{anderson2018updown} & \textbf{Data:} COCO Karpathy. \textbf{B-4 / C / CLIP-S:} 36,7 / 122,7 / 0,740 (\textbf{52,1M}). & Phổ cập đặc trưng vùng đối tượng (\emph{bottom-up}) làm chuẩn nhiều năm. & Lệ thuộc detector Faster R-CNN nặng; các vùng xử lý độc lập $\rightarrow$ \emph{Hướng PT:} mô hình hóa quan hệ giữa các đối tượng. \\
 \midrule
-3 & GCN-LSTM~\cite{yao2018gcnlstm} / SGAE~\cite{yang2019sgae} & \textbf{Data:} COCO Karpathy. \textbf{B-4 / C / CLIP-S:} 39,0 / 129,1 / 0,734 (\textbf{125,7M} -- SGAE). & Biểu diễn tường minh quan hệ vật thể và truyền tri thức đồ thị ngôn ngữ. & Đồ thị thủ công giới hạn ở nút lân cận; nhiều tham số $\rightarrow$ \emph{Hướng PT:} tự chú ý toàn phần bằng Transformer. \\
+3 & SGAE~\cite{yang2019sgae} & \textbf{Data:} COCO Karpathy. \textbf{B-4 / C / CLIP-S:} 39,0 / 129,1 / 0,734 (\textbf{125,7M}). & Biểu diễn tường minh quan hệ vật thể và truyền tri thức đồ thị cảnh ngôn ngữ. & Đồ thị thủ công giới hạn ở nút lân cận; nhiều tham số $\rightarrow$ \emph{Hướng PT:} tự chú ý toàn phần bằng Transformer. \\
 3 & $\mathcal{M}^2$ Transformer~\cite{cornia2020m2} & \textbf{Data:} COCO (Flickr30K cross). \textbf{B-4 / C / CLIP-S:} 39,1 / 131,2 / 0,757 (\textbf{38,4M}); Flickr30K C: 47,4. & Cân bằng tối ưu hiệu năng--kích thước; tỷ lệ sinh câu mới cao (78,9\%). & Chưa tiền huấn luyện lớn nên tổng quát hóa ngoài miền kém $\rightarrow$ \emph{Hướng PT:} tiền huấn luyện quy mô lớn (VLP). \\
 \midrule
 4 & VinVL~\cite{zhang2021vinvl} & \textbf{Data:} COCO \& NoCaps-out. \textbf{B-4 / C / CLIP-S:} 41,0 / 140,9 / 0,784; NoCaps-out C: 88,3 (\textbf{369,6M}). & Chứng minh vai trò quyết định của đặc trưng thị giác mạnh kết hợp VLP. & Nặng chi phí detector và tiền huấn luyện toàn phần $\rightarrow$ \emph{Hướng PT:} loại bỏ detector sang mảnh ảnh ViT. \\
 4 & SimVLM~\cite{wang2022simvlm} & \textbf{Data:} COCO \& NoCaps-out. \textbf{B-4 / M / C:} 40,6 / \textbf{33,7} / 143,3; NoCaps-out C: 115,2 ($\sim$\textbf{1,4B}). & Đạt SOTA không cần detector và không cần RL chỉ bằng PrefixLM quy mô lớn. & Chi phí huấn luyện end-to-end khổng lồ, dữ liệu đóng; chỉ sinh câu ngắn $\rightarrow$ \emph{Hướng PT:} tái sử dụng ViT \& LLM đóng băng. \\
 \midrule
 5 & \textbf{BLIP-2}~\cite{li2023blip2} & \textbf{Data:} COCO \& NoCaps-out. \textbf{B-4 / C / CLIP-S:} \textbf{43,8 / 146,0} / 0,782; NoCaps-out C: \textbf{124,8} (188M S1; 1,1B FT / 4,1B). & Tận dụng ViT \& LLM đóng băng hiệu quả tham số; đỉnh cao chú thích ngắn \& vật thể mới. & Nén còn $M=32$ token làm mờ chi tiết nhỏ; kém linh hoạt theo chỉ dẫn phức tạp $\rightarrow$ \emph{Hướng PT:} tinh chỉnh chỉ dẫn (MLLM). \\
-5 & \textbf{LLaVA-1.5}~\cite{liu2024llava15} & \textbf{Data:} COCO \& LLaVA-Bench. \textbf{C / CLIP-S / BRIDGE:} 0,3 / \textbf{0,813 / 0,898} (49,5 từ); In-the-Wild: \textbf{67,3\%} (7B/13B, $M=576$). & Điều khiển độ dài, mô tả chi tiết \& suy luận ngữ cảnh linh hoạt qua \emph{prompt}. & Dễ ảo giác chi tiết; tốn $M=576$ visual tokens; lệch độ đo n-gram $\rightarrow$ \emph{Hướng PT:} nén token, chống ảo giác \& độ đo mới. \\
-5 & \textbf{Diffusion} (LaDiC~\cite{wang2024ladic}) & \textbf{Data:} COCO Karpathy. \textbf{B-4 / C:} 38,2 / 126,2 (giải mã song song $K$ bước). & Phá bỏ độ trễ tuần tự $\mathcal{O}(T)$ bằng giải mã khử nhiễu song song toàn câu. & Chất lượng câu dài \& CIDEr còn sau VLM/MLLM tự hồi quy; cần nhiều bước lặp $\rightarrow$ \emph{Hướng PT:} Diffusion MLLM (LLaDA-V~\cite{you2026lladav}). \\
+5 & \textbf{LLaVA-1.5}~\cite{liu2024llava15} & \textbf{Data:} COCO Karpathy. \textbf{C / CLIP-S / BRIDGE:} 69,6 / 0,785 / 0,867 (ngắn); 0,3 / \textbf{0,813 / 0,898} (49,5 từ, 7B, $M=576$). & Điều khiển độ dài, mô tả chi tiết \& suy luận ngữ cảnh linh hoạt qua \emph{prompt}. & Dễ ảo giác chi tiết; tốn $M=576$ visual tokens; lệch độ đo n-gram $\rightarrow$ \emph{Hướng PT:} nén token, chống ảo giác \& độ đo mới. \\
+5 & \textbf{LaDiC}~\cite{wang2024ladic} & \textbf{Data:} COCO Karpathy. \textbf{B-4 / C:} 38,2 / 126,2 (giải mã song song $K$ bước). & Phá bỏ độ trễ tuần tự $\mathcal{O}(T)$ bằng giải mã khử nhiễu song song toàn câu. & Chất lượng câu dài \& CIDEr còn sau VLM/MLLM tự hồi quy; cần nhiều bước lặp $\rightarrow$ \emph{Hướng PT:} Diffusion MLLM (LLaDA-V~\cite{you2026lladav}). \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
-\subsection{Tổng kết: Người ta đã làm gì và Đồ án làm gì?}
+\subsection{Khoảng trống nghiên cứu và định hướng đồ án}
 \label{sec:related-gap}
 
-\paragraph{Người ta đã làm gì rồi và còn khuyết điểm gì ở từng công đoạn?}
-Từ năm 2015 đến 2022, chất lượng sinh chú thích ngắn trên COCO tăng mạnh (BLEU-4 tăng từ 25,1 lên 42,6 và CIDEr vượt 140~\cite{stefanini2023showtotell}) nhờ ba động lực: giàu hóa đặc trưng ở Công đoạn 1, thay LSTM bằng Transformer ở Công đoạn 2--3, và tiền huấn luyện quy mô lớn. Tuy nhiên, phân tích trên Bảng~\ref{tab:pipeline} và Bảng~\ref{tab:contrib} cho thấy các nút thắt còn tồn đọng rõ rệt ở từng công đoạn:
+\paragraph{Hạn chế tồn đọng theo từng công đoạn.}
+Giai đoạn 2015--2022 ghi nhận mức tăng vượt bậc về chất lượng chú thích ngắn trên COCO Karpathy (CIDEr tăng từ 97,2 lên trên 140~\cite{stefanini2023showtotell}) nhờ giàu hóa biểu diễn ở Công đoạn 1, chuyển sang Transformer ở Công đoạn 2--3 và tiền huấn luyện quy mô lớn. Tuy nhiên, tổng hợp từ Bảng~\ref{tab:pipeline} và Bảng~\ref{tab:contrib} vẫn cho thấy ba nút thắt chính:
 \begin{itemize}
-    \item \emph{Công đoạn 1 \& 2 (Độ phức tạp tính toán):} Tiền huấn luyện toàn phần VLP tiêu tốn tài nguyên khổng lồ và gây hiện tượng quên thảm khốc (\emph{catastrophic forgetting}) khi ghép với LLM quy mô tỷ tham số.
-    \item \emph{Công đoạn 2 \& 3 (Độ chính xác ngữ nghĩa \& khả năng điều khiển):} Các mô hình truyền thống bị bó buộc trong câu ngắn 9--10 từ kiểu COCO, không thể điều chỉnh độ chi tiết hay trọng tâm theo yêu cầu người dùng; ngược lại, MLLM thế hệ mới giải quyết được khả năng điều khiển nhưng lại tốn lượng lớn token thị giác và dễ sinh ảo giác.
-    \item \emph{Công đoạn 3 (Độ phức tạp giải mã tuần tự):} Cơ chế sinh tự hồi quy từ trái sang phải có độ trễ tuyến tính theo độ dài câu $\mathcal{O}(T)$, mở ra hướng nghiên cứu mô hình khuếch tán song song.
+    \item \emph{Công đoạn 1 \& 2 (Độ phức tạp huấn luyện và độ mịn đặc trưng):} Tiền huấn luyện toàn phần VLP tiêu tốn tài nguyên lớn và dễ gây quên thảm khốc khi ghép với LLM tỷ tham số; ngược lại, độ phân giải đầu vào cố định hoặc cơ chế nén mạnh làm suy giảm khả năng nhận diện chi tiết nhỏ.
+    \item \emph{Công đoạn 2 \& 3 (Độ chính xác ngữ nghĩa và khả năng điều khiển):} Các mô hình truyền thống bị bó buộc trong câu ngắn 9--10 từ kiểu COCO, trong khi MLLM điều khiển theo chỉ dẫn lại chịu chi phí hàng trăm token thị giác và rủi ro ảo giác đối tượng.
+    \item \emph{Công đoạn 3 (Độ phức tạp giải mã tuần tự):} Cơ chế sinh tự hồi quy từ trái sang phải có độ trễ tuyến tính theo độ dài câu $\mathcal{O}(T)$, thúc đẩy hướng giải mã khử nhiễu song song bằng Diffusion.
 \end{itemize}
 
-\paragraph{Đồ án hướng tới nội dung gì?}
-Bám sát các khoảng trống trên, đồ án tập trung vào bốn mục tiêu trọng tâm cho bài toán \textbf{Image Captioning}:
+\paragraph{Định hướng trọng tâm của đồ án.}
+Trên cơ sở các khoảng trống trên, đồ án tập trung vào bốn mục tiêu trọng tâm cho bài toán \textbf{Image Captioning}:
 \begin{enumerate}
     \item Phân tích sâu nguyên lý và thiết kế kiến trúc của hai đại diện tiêu biểu giải quyết trực tiếp hai nút thắt lớn nhất hiện nay: \textbf{BLIP-2} (tối ưu hiệu quả tham số và nén token thị giác) và \textbf{LLaVA / LLaVA-1.5} (tối ưu tính linh hoạt và mô tả chi tiết theo chỉ dẫn), đồng thời đặt khung định vị gọn cho nhánh \textbf{Diffusion} ở giai đoạn mở rộng kế tiếp;
     \item Làm rõ tường minh \textbf{cấu trúc dữ liệu huấn luyện, quy trình gán nhãn/làm sạch, trạng thái đóng băng--mở khóa tham số và hàm mất mát} qua từng giai đoạn học;
@@ -349,7 +349,7 @@ Bám sát khung bài toán 3 công đoạn ở Mục~\ref{sec:intro-problem}, ch
 Hình~\ref{fig:blip2-vs-llava} đặt song song dòng chảy tensor và trạng thái tham số (\emph{đóng băng} so với \emph{huấn luyện}) của BLIP-2 và LLaVA trên cùng hệ trục 3 công đoạn. Điểm khác biệt bản chất nằm ở Công đoạn 2 và Công đoạn 3:
 \begin{itemize}
     \item \textbf{BLIP-2} đóng băng cả bộ mã hóa ảnh lẫn LLM, sử dụng \textbf{Q-Former} như một nút cổ chai thông tin nén $N_v$ mảnh ảnh xuống cố định $M = 32$ vector truy vấn ngữ nghĩa trước khi ghép vào LLM.
-    \item \textbf{LLaVA / LLaVA-1.5} đóng băng bộ mã hóa ảnh nhưng giữ nguyên toàn bộ lưới đặc trưng ($M = N_v = 256$ hoặc $576$ token) qua phép chiếu nhẹ $W$/MLP, đồng thời mở khóa tinh chỉnh LLM theo chỉ dẫn hội thoại để điều khiển câu chú thích bằng câu lệnh \emph{prompt} $X_q$.
+    \item \textbf{LLaVA / LLaVA-1.5} đóng băng bộ mã hóa ảnh nhưng giữ nguyên toàn bộ lưới đặc trưng ($M = N_v = 256$ hoặc $576$ token) qua phép chiếu nhẹ $W$/MLP, đồng thời mở khóa tinh chỉnh LLM theo chỉ dẫn hội thoại để điều khiển câu chú thích bằng câu lệnh \emph{prompt} $X_q$ (với bài toán Image Captioning thì prompt cần cố định trước để tránh nhầm lẫn với tác vụ hỏi đáp trên ảnh - VQA).
 \end{itemize}
 
 \begin{figure*}[t]
@@ -678,26 +678,32 @@ Thực nghiệm được thiết kế xoay quanh ba mục tiêu trọng tâm c�
 \subsection{Tập dữ liệu học, tập kiểm thử và các thách thức}
 \label{sec:exp-datasets}
 
-Một đánh giá có giá trị khoa học đòi hỏi tập dữ liệu kiểm thử phải chứa đựng đầy đủ thách thức thực tế của bài toán; nếu dữ liệu quá đơn giản, điểm số cao không chứng minh được tính tổng quát của mô hình. Bảng~\ref{tab:datasets} tổng hợp quy mô, cách gán nhãn, tiêu chí xây dựng và các thách thức cốt lõi của bốn bộ dữ liệu chuẩn dùng cho bài toán Image Captioning.
+Bảng~\ref{tab:datasets} đặc tả quy mô, công tác gán nhãn, tiêu chí xây dựng và thách thức cốt lõi của hai nhóm dữ liệu trọng tâm trong báo cáo: nhóm dữ liệu huấn luyện nền tảng của BLIP-2 và LLaVA, cùng ba bộ dữ liệu đánh giá có đối chiếu định lượng ở Mục~\ref{sec:exp-results}.
 
 \begin{table*}[t]
 \centering
-\caption{Đặc tả các tập dữ liệu chuẩn và thách thức đặc thù cho bài toán sinh câu chú thích ảnh (Image Captioning).}
+\caption{Đặc tả các tập dữ liệu huấn luyện nền tảng và bộ dữ liệu đánh giá chuẩn cho bài toán sinh câu chú thích ảnh (Image Captioning).}
 \label{tab:datasets}
 \footnotesize
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{6.0cm}@{}}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.95cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{5.25cm}>{\raggedright\arraybackslash}p{5.65cm}@{}}
 \toprule
 Tập dữ liệu & Quy mô mẫu & Công tác đánh nhãn \& Tiêu chí xây dựng & Thách thức cốt lõi của dữ liệu \\
 \midrule
-\textbf{MS-COCO}~\cite{lin2014coco} (Karpathy~\cite{karpathy2015deep}) & 113.287 train / 5.000 val / 5.000 test (80 lớp đối tượng) & Crowdsourcing (Amazon Mechanical Turk), 5 câu/ảnh; quy tắc mô tả khách quan nội dung chính, không suy diễn tên riêng ($\sim$10,4 từ/câu). & Cảnh đời sống đông vật thể bị che khuất một phần (\emph{clutter/occlusion}), bài toán đếm số lượng và mô tả quan hệ tương tác đa đối tượng. \\
-\textbf{NoCaps}~\cite{agrawal2019nocaps} & 4.500 val / 10.600 test ($\sim$600 lớp từ OpenImages) & 10 câu người gán nhãn/ảnh; phân tầng thành 3 miền \emph{in-domain}, \emph{near-domain}, \emph{out-of-domain} (chứa vật thể không xuất hiện trong COCO). & Thử thách khái niệm đuôi dài (\emph{long-tail novel objects}): kiểm tra mô hình có gọi đúng vật thể mới hay đánh tráo bằng lớp quen thuộc của COCO. \\
-\textbf{LLaVA-Bench}~\cite{liu2023llava} (COCO \& In-the-Wild) & 30 ảnh COCO (90 mẫu) và 24 ảnh thực tế (60 mẫu) & Chuyên gia biên soạn câu mô tả chi tiết chuẩn và câu hỏi suy luận cho ảnh đa dạng (ngoài trời, ẩm thực, chữ viết, tranh vẽ, bối cảnh bất thường). & Đòi hỏi độ phân giải nhận diện chi tiết nhỏ, suy luận logic ngữ cảnh khác thường (\emph{out-of-context}), và tránh bẫy tổ hợp thuộc tính (\emph{bag-of-patches}). \\
-\textbf{FOIL}~\cite{shekhar2017foil} & 99.480 cặp câu kiểm thử (trên tập ảnh COCO) & Lấy câu chú thích đúng từ COCO và thay thế đúng 1 danh từ đối tượng bằng 1 danh từ sai gần nghĩa/ngữ cảnh để tạo cặp đối chiếu. & Kiểm tra trực tiếp khả năng chống \emph{ảo giác đối tượng} (\emph{object hallucination}) và độ nhạy ngữ nghĩa của cả mô hình lẫn độ đo. \\
+\multicolumn{4}{@{}l}{\textit{Nhóm 1: Tập dữ liệu huấn luyện nền tảng}} \\
+\textbf{Kho tiền huấn luyện BLIP-2}~\cite{li2023blip2} & 129M ảnh (COCO, VG~\cite{krishna2017visualgenome}, CC3M/12M~\cite{sharma2018cc3m}, SBU, LAION-115M~\cite{schuhmann2021laion}) & Kết hợp nhãn thủ công với \texttt{alt-text} web được làm sạch bằng \textbf{CapFilt}~\cite{li2022blip} (sinh 10 câu $\rightarrow$ CLIP giữ Top-2); ưu tiên độ phủ khái niệm rộng. & Nhiễu mô tả web lệch nội dung ảnh, câu ngắn ít chi tiết không gian và thiên lệch ngôn ngữ tiếng Anh. \\
+\textbf{CC-595K / LCS-558K} (LLaVA S1)~\cite{liu2023llava,liu2024llava15} & 595K (v1.0) / 558K (v1.5) cặp ảnh--chú thích & Lọc cân bằng tần suất cụm danh từ từ CC3M (loại $<3$, cắt $>100$) hoặc dùng nhãn BLIP; định dạng hội thoại 1 lượt. & Cân bằng độ phủ khái niệm đuôi dài với chi phí căn chỉnh gọn nhẹ chỉ qua tầng chiếu $W$/MLP. \\
+\textbf{LLaVA-Instruct} (LLaVA S2)~\cite{liu2023llava,liu2024llava15} & 158K (23K mô tả chi tiết) / 665K (v1.5, gồm 22K TextCaps~\cite{sidorov2020textcaps}) & Text-only GPT-4 sinh từ 5 câu COCO và tọa độ khung bao; bản v1.5 trộn dữ liệu học thuật kèm câu lệnh định dạng ngắn/dài. & Nguy cơ suy diễn vượt nội dung ảnh do GPT-4 không quan sát trực tiếp điểm ảnh; cần kiểm soát độ dài và tính trung thực. \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Nhóm 2: Tập dữ liệu đánh giá chuẩn (Benchmark)}} \\
+\textbf{MS-COCO}~\cite{lin2014coco} (Karpathy~\cite{karpathy2015deep}) & 113.287 train / 5.000 val / 5.000 test (80 lớp) & Crowdsourcing (Amazon Mechanical Turk), 5 câu/ảnh; mô tả khách quan nội dung chính, không suy diễn tên riêng ($\sim$10,4 từ/câu). & Cảnh đông vật thể bị che khuất (\emph{clutter/occlusion}), đếm số lượng và tương tác đa đối tượng; trục đối chiếu chung của mọi thế hệ mô hình. \\
+\textbf{NoCaps}~\cite{agrawal2019nocaps} & 4.500 val / 10.600 test ($\sim$600 lớp OpenImages) & 10 câu người gán nhãn/ảnh; phân tầng \emph{in-domain}, \emph{near-domain}, \emph{out-of-domain} (chứa vật thể ngoài 80 lớp COCO). & Khái niệm đuôi dài (\emph{novel objects}): đánh giá khả năng gọi tên vật thể mới thay vì đánh tráo bằng lớp quen thuộc (trọng tâm kiểm chứng BLIP-2). \\
+\textbf{LLaVA-Bench}~\cite{liu2023llava} (COCO \& In-the-Wild) & 30 ảnh COCO (90 mẫu); 24 ảnh thực tế (60 mẫu) & Chuyên gia biên soạn mô tả chi tiết và câu hỏi đa bối cảnh (ngoài trời, ẩm thực, chữ viết, tranh vẽ, cảnh bất thường); chấm điểm tương đối bằng GPT-4. & Nhận diện chi tiết nhỏ, suy luận ngữ cảnh khác thường (\emph{out-of-context}) và tránh bẫy tổ hợp (\emph{bag-of-patches}); hạn chế ở quy mô mẫu nhỏ. \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
-Ngoài các tập đánh giá trên, giai đoạn tiền huấn luyện của BLIP-2 (129M ảnh với CapFilt) và LLaVA (CC-595K / LCS-558K + LLaVA-Instruct-158K / 665K) cho thấy hai tiêu chí xây dựng dữ liệu học rất khác nhau: BLIP-2 ưu tiên phủ rộng khái niệm thị giác ở quy mô lớn với nhãn ngắn đã lọc nhiễu, còn LLaVA ưu tiên cân bằng tần suất khái niệm ở Stage 1 và đa dạng hóa cấu trúc mô tả chi tiết/định dạng theo câu lệnh ở Stage 2.
+Sự tương phản giữa hai chiến lược xây dựng dữ liệu học lý giải trực tiếp đặc trưng đầu ra của từng mô hình: BLIP-2 tối ưu độ phủ khái niệm ngắn trên quy mô 129M ảnh, trong khi LLaVA ưu tiên phân phối khái niệm cân bằng ở Giai đoạn 1 và cấu trúc mô tả đa dạng theo câu lệnh ở Giai đoạn 2.
 
 \subsection{Độ đo đánh giá và mối liên hệ với hàm mất mát}
 \label{sec:exp-metrics}
@@ -705,7 +711,7 @@ Ngoài các tập đánh giá trên, giai đoạn tiền huấn luyện của BL
 \subsubsection{Độ đo chất lượng chú thích và độ phức tạp tính toán}
 Hệ thống đánh giá trong báo cáo kết hợp đồng thời hai nhóm chỉ số:
 \begin{itemize}
-    \item \textbf{Độ đo chất lượng câu chú thích:} (i) Nhóm truyền thống dựa trên câu tham chiếu gồm \textbf{BLEU-4}~\cite{papineni2002bleu}, \textbf{METEOR}~\cite{banerjee2005meteor}, \textbf{CIDEr}~\cite{vedantam2015cider} (đo độ tương đồng cosine TF-IDF của các $n$-gram nhằm đề cao từ ngữ đồng thuận giữa 5 câu người viết) và \textbf{SPICE}~\cite{anderson2016spice} (khớp đồ thị mệnh đề đối tượng--thuộc tính--quan hệ); (ii) Nhóm học biểu diễn đa phương thức hiện đại đo trực tiếp độ khớp ngữ nghĩa ảnh--văn bản gồm \textbf{CLIP-S}~\cite{hessel2021clipscore}, \textbf{PAC-S++}~\cite{sarto2023pacs,sarto2024pacspp} và \textbf{BRIDGE}~\cite{sarto2024bridge}; (iii) Nhóm đánh giá ảo giác và suy luận gồm \textbf{CHAIR}~\cite{rohrbach2018chair}, \textbf{ALOHa}~\cite{petryk2024aloha}, độ chính xác phát hiện từ sai trên FOIL và điểm chấm tương đối bằng GPT-4 trên LLaVA-Bench.
+    \item \textbf{Độ đo chất lượng câu chú thích:} (i) Nhóm truyền thống dựa trên câu tham chiếu gồm \textbf{BLEU-4}~\cite{papineni2002bleu}, \textbf{METEOR}~\cite{banerjee2005meteor}, \textbf{CIDEr}~\cite{vedantam2015cider} (đo độ tương đồng cosine TF-IDF của các $n$-gram nhằm đề cao từ ngữ đồng thuận giữa 5 câu người viết) và \textbf{SPICE}~\cite{anderson2016spice} (khớp đồ thị mệnh đề đối tượng--thuộc tính--quan hệ); (ii) Nhóm học biểu diễn đa phương thức hiện đại đo trực tiếp độ khớp ngữ nghĩa ảnh--văn bản gồm \textbf{CLIP-S}~\cite{hessel2021clipscore}, \textbf{PAC-S++}~\cite{sarto2023pacs,sarto2024pacspp} và \textbf{BRIDGE}~\cite{sarto2024bridge}; (iii) Nhóm đánh giá ảo giác và suy luận gồm \textbf{CHAIR}~\cite{rohrbach2018chair}, \textbf{ALOHa}~\cite{petryk2024aloha} và điểm chấm tương đối bằng GPT-4 trên LLaVA-Bench (bên cạnh các tập kiểm định độ nhạy ảo giác của bản thân độ đo như FOIL~\cite{shekhar2017foil,sarto2025evaluation}).
     \item \textbf{Độ đo độ phức tạp tính toán:} Gồm tổng số tham số, số tham số huấn luyện (\emph{\#Trainable}), số token thị giác $M$ nạp vào LLM (quyết định độ phức tạp tự chú ý bậc hai $\mathcal{O}((M+L)^2)$ và bộ nhớ KV-cache), dung lượng VRAM suy luận và chi phí ngày--GPU huấn luyện.
 \end{itemize}
 
@@ -799,7 +805,7 @@ Những kết luận cốt lõi và khuyến nghị lựa chọn kiến trúc g�
 \begin{itemize}
     \item \textbf{BLIP-2 (VLM với Q-Former)} là lựa chọn tối ưu khi bài toán yêu cầu \emph{câu chú thích ngắn chuẩn mực, tốc độ suy luận nhanh và chi phí huấn luyện thấp}: cơ chế đóng băng ViT + LLM cùng nút cổ chai 32 truy vấn đạt hiệu năng dẫn đầu trên MS-COCO (146,0 CIDEr) và tổng quát hóa xuất sắc sang đối tượng mới trên NoCaps (124,8 CIDEr ở miền \emph{out-of-domain}).
     \item \textbf{LLaVA / LLaVA-1.5 (MLLM theo chỉ dẫn)} là lựa chọn ưu tiên khi bài toán cần \emph{chú thích linh hoạt theo yêu cầu người dùng (từ 1 câu ngắn đến mô tả giàu chi tiết và suy luận ngữ cảnh)}: thành công đến từ dữ liệu chỉ dẫn tổng hợp chất lượng cao kết hợp câu lệnh định dạng, nhưng đòi hỏi bắt buộc phải cung cấp Chat Template cùng Prompt tường minh khi suy luận và chịu chi phí 256--576 visual tokens cùng rủi ro ảo giác chi tiết.
-    \item \textbf{Chuyển miền hiệu quả và đánh giá đúng đắn:} Khi đưa vào miền chuyên biệt, việc kết hợp đóng băng/mở khóa chọn lọc với \textbf{LoRA/QLoRA} (và chạy lại bước căn chỉnh đặc trưng nếu đổi Visual Encoder hoặc đổi sang LLM Tiếng Việt) giúp thích nghi với nguồn lực hạn chế. Đồng thời, đánh giá MLLM sinh câu dài bắt buộc phải bổ sung độ đo học biểu diễn đa phương thức (CLIP-S, PAC-S++, BRIDGE) và độ đo ảo giác (CHAIR/FOIL) bên cạnh CIDEr.
+    \item \textbf{Chuyển miền hiệu quả và đánh giá đúng đắn:} Khi đưa vào miền chuyên biệt, việc kết hợp đóng băng/mở khóa chọn lọc với \textbf{LoRA/QLoRA} (và chạy lại bước căn chỉnh đặc trưng nếu đổi Visual Encoder hoặc đổi sang LLM Tiếng Việt) giúp thích nghi với nguồn lực hạn chế. Đồng thời, đánh giá MLLM sinh câu dài bắt buộc phải bổ sung độ đo học biểu diễn đa phương thức (CLIP-S, PAC-S++, BRIDGE) và độ đo ảo giác (CHAIR, ALOHa) bên cạnh CIDEr.
 \end{itemize}
 
 \subsection{Hướng phát triển tiếp theo}
